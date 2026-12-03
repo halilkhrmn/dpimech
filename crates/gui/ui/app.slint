@@ -37,6 +37,8 @@ export component AppWindow inherits Window {
     in property <string> dns-error;
     callback set-dns(int);
     in property <string> os-name;
+    /// Flipped by the app to have the whole window drawn again (main.rs, repaint_after_restore).
+    in property <bool> repaint;
 
     // Dashboard & logs
     in property <[ProfileItem]> profiles;
@@ -643,5 +645,15 @@ export component AppWindow inherits Window {
         app-changed(i) => { root.shortcut-app-changed(i); }
         create => { root.shortcut-create(); }
         close => { shortcut-open = false; }
+    }
+
+    // Draws nothing (fully transparent either way), but a change marks the whole window as
+    // needing a new frame: the software renderer otherwise only draws what changed.
+    Rectangle {
+        x: 0;
+        y: 0;
+        width: root.width;
+        height: root.height;
+        background: root.repaint ? #ffffff00 : #00000000;
     }
 }

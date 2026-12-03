@@ -3,6 +3,10 @@
 User-facing changes per version. The app shows the new entries once after an update ("What's new"),
 and the release page on GitHub uses the English text. Translations: tr.md, ru.md, fa.md, ar.md.
 
+## 0.4.9
+- Windows: the window is drawn in full again after it comes back from minimised or the tray (parts of it stayed old, it could look see-through, and switches seemed to change when the mouse moved over them).
+- When a profile's sites do not open, DPIMech checks whether your DNS sends them to the wrong address. If your DNS is already a public service, it now says that the modem or provider redirects DNS and that encrypted DNS (in the modem or in Windows 11) is the fix.
+
 ## 0.4.8
 - VPN clients (Cloudflare WARP, WireGuard, OpenVPN, …) are named only while they are connected; their background service alone no longer causes a warning.
 - The "also running" log line is written by the service instead of under the profile's name, so it no longer looks as if the profile's app found the other tool.

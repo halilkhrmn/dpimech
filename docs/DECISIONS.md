@@ -507,3 +507,18 @@ own release), a launchd service and an unsigned universal `.dmg`. The wizard hid
   was named). A VPN is only named while the route to 1.1.1.1 goes through a virtual interface (Windows
   `GetBestInterface` + `GetIfEntry2`: not Ethernet, Wi-Fi, PPP or mobile broadband; Linux: the route's interface has
   no hardware device; macOS: `utun`). A VPN on a TAP adapter looks like Ethernet and is not named: the quiet side.
+
+## 61. Full redraw after a restore; DNS advice by the DNS in use (2026-12-03)
+
+- **Redraw:** a user (Windows 10) saw stale parts after restoring from minimised, a see-through window, and
+  switches that "changed on hover". Slint's software renderer draws only what changed; while minimised it
+  still draws into a window Windows does not show, and after the restore nothing is left to draw. The GUI
+  checks every 250 ms whether the window came back (minimised or hidden → shown) and then flips `repaint`,
+  which changes the background of a full-window, fully transparent rectangle: the whole window is drawn
+  again, once at once and once 400 ms later (after the restore animation). Not verified on Windows yet.
+- **DNS:** the same user: zapret and ByeDPI did not open sites, choosing Quad9 in DPIMech did not help,
+  forcing Quad9 for the computer in the modem did. Plain DNS to a public service can be redirected on the
+  way. A failed first connection check now runs the DNS comparison (`dnscheck`) on the failed sites, and
+  when every DNS server in use is already a listed public service the advice is encrypted DNS (modem or
+  Windows 11), not "change your DNS". Turning on Windows 11 DNS over HTTPS from DPIMech was left out: it is
+  not in Windows 10, and with no UDP fallback a blocked DoH would leave the computer without DNS.

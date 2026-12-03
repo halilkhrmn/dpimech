@@ -82,6 +82,8 @@ install -Dm644 crates/gui/assets/dpimech.png %{buildroot}%{_datadir}/icons/hicol
 %{_datadir}/icons/hicolor/256x256/apps/dpimech.png
 
 %changelog
+* Thu Dec 03 2026 Halil Kahraman <halilkahraman@yandex.com> - 0.4.9-1
+- Full redraw after restore; DNS advice when the DNS is already public
 * Wed Nov 25 2026 Halil Kahraman <halilkahraman@yandex.com> - 0.4.8-1
 - VPN clients are only named while connected
 * Wed Nov 25 2026 Halil Kahraman <halilkahraman@yandex.com> - 0.4.7-1

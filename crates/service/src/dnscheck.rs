@@ -32,6 +32,11 @@ pub async fn log_mismatches(logs: &Arc<LogBus>, source: &str, hosts: &[String]) 
         }
     }
     names.truncate(MAX_HOSTS);
+    let advice = advice(
+        tokio::task::spawn_blocking(crate::netdns::in_use)
+            .await
+            .unwrap_or_default(),
+    );
     let checks = names.into_iter().map(|name| {
         let client = client.clone();
         async move { (name, system(name).await, doh(&client, name).await) }
@@ -47,20 +52,39 @@ pub async fn log_mismatches(logs: &Arc<LogBus>, source: &str, hosts: &[String]) 
             None => logs.warn(
                 source,
                 format!(
-                    "DNS: {name} does not resolve with your DNS, but does with 1.1.1.1 ({}) — your provider may block it by DNS; set your DNS to 1.1.1.1",
+                    "DNS: {name} does not resolve with your DNS, but does with 1.1.1.1 ({}) — {advice}",
                     list(&doh)
                 ),
             ),
             Some(sys) if different_networks(&sys, &doh) => logs.warn(
                 source,
                 format!(
-                    "DNS: {name} → {} with your DNS, {} with 1.1.1.1 — if it stays blocked, your provider may block it by DNS; set your DNS to 1.1.1.1",
+                    "DNS: {name} → {} with your DNS, {} with 1.1.1.1 — if it stays blocked, {advice}",
                     list(&sys),
                     list(&doh)
                 ),
             ),
             Some(sys) => logs.debug(source, || format!("DNS: {name} → {} (matches 1.1.1.1)", list(&sys))),
         }
+    }
+}
+
+/// What to do about altered answers. Once the computer already asks a public DNS service, changing
+/// it again cannot help: the answers are rewritten on the way (the modem or the provider redirects
+/// plain DNS; a user's report: Quad9 set in DPIMech still failed, Quad9 forced in the modem
+/// worked), and only encrypted DNS gets past that.
+fn advice(in_use: Vec<dpimech_core::model::DnsInUse>) -> &'static str {
+    let servers: Vec<String> = in_use.into_iter().flat_map(|d| d.servers).collect();
+    let public = !servers.is_empty()
+        && servers.iter().all(|s| {
+            dpimech_core::catalog::PUBLIC_DNS
+                .iter()
+                .any(|(_, all)| all.iter().any(|a| a.eq_ignore_ascii_case(s)))
+        });
+    if public {
+        "your DNS is already a public service, so the modem or provider redirects DNS on the way; turn on encrypted DNS (DNS over HTTPS / TLS) in the modem, or in Windows 11's network settings"
+    } else {
+        "your provider may block it by DNS; choose a DNS service in Settings → Network (or in the modem)"
     }
 }
 
@@ -126,6 +150,22 @@ mod tests {
 
     fn set(ips: &[&str]) -> BTreeSet<IpAddr> {
         ips.iter().map(|s| s.parse().unwrap()).collect()
+    }
+
+    #[test]
+    fn advice_depends_on_the_dns_in_use() {
+        use dpimech_core::model::DnsInUse;
+        let dns = |servers: &[&str]| {
+            vec![DnsInUse {
+                connection: "Wi-Fi".into(),
+                servers: servers.iter().map(|s| s.to_string()).collect(),
+                manual: Some(true),
+            }]
+        };
+        assert!(advice(dns(&["9.9.9.9", "2620:fe::fe"])).contains("encrypted DNS"));
+        assert!(advice(dns(&["192.168.1.1"])).contains("Settings"));
+        assert!(advice(dns(&["9.9.9.9", "195.175.39.39"])).contains("Settings"));
+        assert!(advice(Vec::new()).contains("Settings"));
     }
 
     #[test]

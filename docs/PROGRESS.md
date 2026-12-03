@@ -147,6 +147,16 @@ Phases are defined in [PLAN.md](PLAN.md). Tick items as they land; add a dated l
   shortcut no longer exists." without a bar.
 - Not verified: the Windows toast (layout of the progress element, updating by tag), macOS.
 
+### 2026-12-03 (60) — 0.4.9: full redraw after restore, DNS advice
+- Why: a user's mail (Windows 10 after a reinstall): sites did not open until Quad9 was forced in the modem
+  (Quad9 chosen in DPIMech did not help); stale / see-through window after restore, switches "changing on hover".
+- Done: `repaint_after_restore` in the GUI (DECISIONS #61); first failed connection check runs `dnscheck`;
+  DNS advice depends on whether the DNS in use is already public.
+- Verified: fmt, clippy (3 targets), tests (new: advice by DNS in use); Xvfb: window hidden and shown again
+  draws the same picture, the transparent layer changes nothing visible.
+- Not verified: Windows restore from minimised (the bug does not show on X11); the DNS warning on a
+  redirected DNS.
+
 ### 2026-11-25 (59) — 0.4.8: VPN warning only while connected
 - Why: owner's report: "Also running: Cloudflare WARP" while WARP was installed but not connected.
 - Done: `foreign.rs` drops VPN clients unless the route to the internet uses a virtual interface (DECISIONS #60).

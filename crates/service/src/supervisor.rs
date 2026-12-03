@@ -1223,6 +1223,10 @@ impl Supervisor {
         if health.ok * 2 < health.total {
             health.advice = Some(NOT_WORKING_ADVICE.into());
         }
+        // A site the DNS sends to the wrong address cannot open through any engine; say so
+        // instead of leaving "try another strategy" as the only hint.
+        let (logs, source, failed) = (self.logs.clone(), name.to_owned(), failed.to_vec());
+        tokio::spawn(async move { crate::dnscheck::log_mismatches(&logs, &source, &failed).await });
     }
 
     fn pipe_output(

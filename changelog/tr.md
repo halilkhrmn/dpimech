@@ -1,5 +1,9 @@
 # Değişiklikler
 
+## 0.4.9
+- Windows: pencere simge durumundan ya da tepsiden geri geldiğinde tamamen yeniden çiziliyor (bazı bölümler eski kalıyor, pencere saydam görünebiliyor ve fare üzerine gelince düğmeler değişmiş gibi oluyordu).
+- Bir profilin siteleri açılmadığında DPIMech, DNS'inizin bu siteleri yanlış adrese gönderip göndermediğini kontrol ediyor. DNS'iniz zaten herkese açık bir servisse, artık modemin ya da operatörün DNS'i yönlendirdiğini ve çözümün şifreli DNS (modemde ya da Windows 11'de) olduğunu söylüyor.
+
 ## 0.4.8
 - VPN istemcileri (Cloudflare WARP, WireGuard, OpenVPN, …) yalnızca bağlıyken uyarıda gösteriliyor; yalnızca arka plan servislerinin çalışması artık uyarı vermiyor.
 - "Ayrıca çalışıyor" günlük satırı artık profilin adıyla değil servis tarafından yazılıyor; profilin uygulaması diğer aracı bulmuş gibi görünmüyor.

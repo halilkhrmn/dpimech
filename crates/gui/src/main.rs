@@ -862,6 +862,7 @@ fn main() -> anyhow::Result<()> {
     #[cfg(not(target_os = "macos"))]
     tray::create(ui.as_weak(), cmd_tx.clone())?;
     let _hotkey = hotkey::register(cmd_tx.clone());
+    let _repaint = repaint_after_restore(ui.as_weak());
 
     // Warm the app list so icons are ready when the editor opens.
     picker::refresh(ui.as_weak());
@@ -914,6 +915,39 @@ fn main() -> anyhow::Result<()> {
     }
     slint::run_event_loop_until_quit()?;
     Ok(())
+}
+
+/// Draws the whole window again when it comes back from minimised or hidden.
+///
+/// A user's report (Windows 10): after restoring, parts of the window kept old content until it was
+/// resized, the window was sometimes see-through, and switches "changed on hover" (the old picture
+/// of a switch was only replaced where the mouse made Slint draw). Slint's software renderer draws
+/// only what changed; while minimised it still draws into a window Windows does not show, and
+/// after the restore it has nothing left to draw, so Windows shows a stale or empty window. A
+/// window shown again is drawn in full once more, also a little later, after the restore
+/// animation.
+fn repaint_after_restore(weak: slint::Weak<AppWindow>) -> slint::Timer {
+    let away = std::cell::Cell::new(false);
+    let timer = slint::Timer::default();
+    timer.start(
+        slint::TimerMode::Repeated,
+        std::time::Duration::from_millis(250),
+        move || {
+            let Some(ui) = weak.upgrade() else { return };
+            let window = ui.window();
+            let now_away = window.is_minimized() || !window.is_visible();
+            if away.replace(now_away) && !now_away {
+                ui.set_repaint(!ui.get_repaint());
+                let weak = ui.as_weak();
+                slint::Timer::single_shot(std::time::Duration::from_millis(400), move || {
+                    if let Some(ui) = weak.upgrade() {
+                        ui.set_repaint(!ui.get_repaint());
+                    }
+                });
+            }
+        },
+    );
+    timer
 }
 
 /// Started in the tray: the window opens only when there turns out to be no tray to open it from.
