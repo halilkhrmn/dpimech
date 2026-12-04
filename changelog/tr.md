@@ -6,6 +6,7 @@
 - Uygulama servise bağlanırken yazılan günlük satırları artık iki kez görünmüyor.
 - Uygulamayla birlikte başlayan ama aynı trafiği zaten yöneten bir profilin yanında çalışamayan profiller, her biri için ayrı hata yerine tek satırla belirtiliyor.
 - Strateji Laboratuvarı'ndaki "En az bir site seçin" mesajı artık çevriliyor.
+- Windows: "Sorun bildir" penceresindeki "E-postayla gönder" ve "GitHub'da issue aç" düğmeleri yeniden e-posta programını ve tarayıcıyı açıyor (Belgeler klasörünü açıyorlardı). Bir bağlantı açılamazsa DPIMech raporun nereye kaydedildiğini ve nereye gönderileceğini söylüyor.
 
 ## 0.4.9
 - Windows: pencere simge durumundan ya da tepsiden geri geldiğinde tamamen yeniden çiziliyor (bazı bölümler eski kalıyor, pencere saydam görünebiliyor ve fare üzerine gelince düğmeler değişmiş gibi oluyordu).

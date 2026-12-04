@@ -471,7 +471,9 @@ fn main() -> anyhow::Result<()> {
             }
         }
     });
-    ui.on_open_link(|url| open_url(&url));
+    ui.on_open_link(|url| {
+        open_url(&url);
+    });
 
     // Problem report: collected when the dialog opens, re-saved with the user's note when sent.
     let report_state: std::rc::Rc<std::cell::RefCell<report::Open>> = Default::default();
@@ -512,12 +514,33 @@ fn main() -> anyhow::Result<()> {
             if let Some(path) = saved {
                 let _ = std::fs::write(path, r.text(&note));
             }
-            let url = if mailto {
-                r.mailto_url(&note, saved.as_ref())
+            let opened = if mailto {
+                open_url(&r.mailto_url(&note, saved.as_ref()))
             } else {
-                r.github_url(&note, saved.as_ref())
+                // A browser or Windows may refuse a very long link: then one with fewer log lines.
+                open_url(&r.github_url(&note, saved.as_ref(), report::MAX_ISSUE_URL))
+                    || open_url(&r.github_url(&note, saved.as_ref(), report::SHORT_ISSUE_URL))
             };
-            open_url(&url);
+            if !opened {
+                let text = match saved {
+                    Some(path) => trf!(
+                        "The link could not be opened. The report is saved as {}: send it by e-mail to {} or attach it to an issue on GitHub ({}).",
+                        path.display(),
+                        dpimech_core::catalog::SUPPORT_EMAIL,
+                        report::issues_url()
+                    ),
+                    None => trf!(
+                        "The link could not be opened. Please send the report by e-mail to {} or open an issue on GitHub ({}).",
+                        dpimech_core::catalog::SUPPORT_EMAIL,
+                        report::issues_url()
+                    ),
+                };
+                rfd::MessageDialog::new()
+                    .set_title("DPIMech")
+                    .set_description(text)
+                    .set_level(rfd::MessageLevel::Warning)
+                    .show();
+            }
         }
     };
     ui.on_report_github({
@@ -1085,16 +1108,50 @@ pub fn offer_crash_report(ui: &AppWindow, text: String) {
     bring_up(ui);
 }
 
-/// Opens a link in the user's browser.
-fn open_url(url: &str) {
-    let opener = if cfg!(windows) {
-        "explorer"
-    } else if cfg!(target_os = "macos") {
-        "open"
-    } else {
-        "xdg-open"
-    };
-    if let Err(e) = std::process::Command::new(opener).arg(url).spawn() {
-        eprintln!("could not open {url}: {e}");
+/// Opens a link in the user's browser (or mail program), or a folder; false when that failed.
+///
+/// Windows: the shell's "open", not `explorer.exe <url>`: Explorer does not take a long link
+/// (a problem report's GitHub or mail link) and opens the Documents folder instead (a user's
+/// report: both report buttons opened Documents).
+fn open_url(url: &str) -> bool {
+    #[cfg(windows)]
+    {
+        use windows_sys::Win32::UI::Shell::ShellExecuteW;
+        use windows_sys::Win32::UI::WindowsAndMessaging::SW_SHOWNORMAL;
+
+        let wide = |s: &str| s.encode_utf16().chain(Some(0)).collect::<Vec<u16>>();
+        let (verb, target) = (wide("open"), wide(url));
+        // SAFETY: both strings are NUL-terminated and outlive the call.
+        let code = unsafe {
+            ShellExecuteW(
+                std::ptr::null_mut(),
+                verb.as_ptr(),
+                target.as_ptr(),
+                std::ptr::null(),
+                std::ptr::null(),
+                SW_SHOWNORMAL,
+            )
+        } as isize;
+        // ShellExecute reports success as a value above 32.
+        if code <= 32 {
+            eprintln!("could not open {url}: shell error {code}");
+        }
+        code > 32
+    }
+    #[cfg(not(windows))]
+    {
+        let opener = if cfg!(target_os = "macos") {
+            "open"
+        } else {
+            "xdg-open"
+        };
+        // Not waited for: xdg-open can stay until the browser it started closes.
+        match std::process::Command::new(opener).arg(url).spawn() {
+            Ok(_) => true,
+            Err(e) => {
+                eprintln!("could not open {url}: {e}");
+                false
+            }
+        }
     }
 }

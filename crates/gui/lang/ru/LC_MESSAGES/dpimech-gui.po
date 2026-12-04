@@ -1152,27 +1152,35 @@ msgstr "Фоновая служба не запущена."
 msgid "Folder for DPIMech log files"
 msgstr "Папка для файлов журнала DPIMech"
 
-#: src/main.rs:660
+#: src/main.rs:524
+msgid "The link could not be opened. The report is saved as {}: send it by e-mail to {} or attach it to an issue on GitHub ({})."
+msgstr "Не удалось открыть ссылку. Отчёт сохранён как {}: отправьте его по почте на {} или приложите к issue на GitHub ({})."
+
+#: src/main.rs:530
+msgid "The link could not be opened. Please send the report by e-mail to {} or open an issue on GitHub ({})."
+msgstr "Не удалось открыть ссылку. Отправьте отчёт по почте на {} или создайте issue на GitHub ({})."
+
+#: src/main.rs:681
 msgid "The service is installed. Connecting…"
 msgstr "Служба установлена. Подключение…"
 
-#: src/main.rs:661
+#: src/main.rs:682
 msgid "Installing the service failed: {}"
 msgstr "Не удалось установить службу: {}"
 
-#: src/main.rs:675
+#: src/main.rs:696
 msgid "Installing… confirm the prompt. DPIMech connects by itself when the service is ready."
 msgstr "Установка… подтвердите запрос. DPIMech подключится сам, когда служба будет готова."
 
-#: src/main.rs:677
+#: src/main.rs:698
 msgid "Could not start the installer: {}"
 msgstr "Не удалось запустить установку: {}"
 
-#: src/main.rs:752
+#: src/main.rs:773
 msgid "Downloading online lists…"
 msgstr "Загрузка онлайн-списков…"
 
-#: src/main.rs:950
+#: src/main.rs:971
 msgid "Your network's own (no change)"
 msgstr "DNS вашей сети (без изменений)"
 

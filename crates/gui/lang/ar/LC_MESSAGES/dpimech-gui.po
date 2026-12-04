@@ -1152,27 +1152,35 @@ msgstr "الخدمة في الخلفية لا تعمل."
 msgid "Folder for DPIMech log files"
 msgstr "مجلد ملفات سجل DPIMech"
 
-#: src/main.rs:660
+#: src/main.rs:524
+msgid "The link could not be opened. The report is saved as {}: send it by e-mail to {} or attach it to an issue on GitHub ({})."
+msgstr "تعذّر فتح الرابط. حُفظ التقرير باسم {}: أرسله بالبريد إلى {} أو أرفقه بمشكلة (issue) على GitHub ‏({})."
+
+#: src/main.rs:530
+msgid "The link could not be opened. Please send the report by e-mail to {} or open an issue on GitHub ({})."
+msgstr "تعذّر فتح الرابط. يُرجى إرسال التقرير بالبريد إلى {} أو فتح مشكلة (issue) على GitHub ‏({})."
+
+#: src/main.rs:681
 msgid "The service is installed. Connecting…"
 msgstr "تم تثبيت الخدمة. جارٍ الاتصال…"
 
-#: src/main.rs:661
+#: src/main.rs:682
 msgid "Installing the service failed: {}"
 msgstr "فشل تثبيت الخدمة: {}"
 
-#: src/main.rs:675
+#: src/main.rs:696
 msgid "Installing… confirm the prompt. DPIMech connects by itself when the service is ready."
 msgstr "جارٍ التثبيت… وافق على الطلب. سيتصل DPIMech تلقائيًا عندما تجهز الخدمة."
 
-#: src/main.rs:677
+#: src/main.rs:698
 msgid "Could not start the installer: {}"
 msgstr "تعذّر تشغيل المثبّت: {}"
 
-#: src/main.rs:752
+#: src/main.rs:773
 msgid "Downloading online lists…"
 msgstr "جارٍ تنزيل القوائم عبر الإنترنت…"
 
-#: src/main.rs:950
+#: src/main.rs:971
 msgid "Your network's own (no change)"
 msgstr "DNS شبكتك (بدون تغيير)"
 

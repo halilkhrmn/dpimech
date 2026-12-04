@@ -1152,27 +1152,35 @@ msgstr "Arka plan servisi çalışmıyor."
 msgid "Folder for DPIMech log files"
 msgstr "DPIMech kayıt dosyaları için klasör"
 
-#: src/main.rs:660
+#: src/main.rs:524
+msgid "The link could not be opened. The report is saved as {}: send it by e-mail to {} or attach it to an issue on GitHub ({})."
+msgstr "Bağlantı açılamadı. Rapor {} olarak kaydedildi: e-postayla {} adresine gönderin ya da GitHub'da bir issue'ya ekleyin ({})."
+
+#: src/main.rs:530
+msgid "The link could not be opened. Please send the report by e-mail to {} or open an issue on GitHub ({})."
+msgstr "Bağlantı açılamadı. Lütfen raporu e-postayla {} adresine gönderin ya da GitHub'da bir issue açın ({})."
+
+#: src/main.rs:681
 msgid "The service is installed. Connecting…"
 msgstr "Servis kuruldu. Bağlanılıyor…"
 
-#: src/main.rs:661
+#: src/main.rs:682
 msgid "Installing the service failed: {}"
 msgstr "Servis kurulamadı: {}"
 
-#: src/main.rs:675
+#: src/main.rs:696
 msgid "Installing… confirm the prompt. DPIMech connects by itself when the service is ready."
 msgstr "Kuruluyor… izin penceresini onayla. Servis hazır olunca DPIMech kendiliğinden bağlanır."
 
-#: src/main.rs:677
+#: src/main.rs:698
 msgid "Could not start the installer: {}"
 msgstr "Kurulum başlatılamadı: {}"
 
-#: src/main.rs:752
+#: src/main.rs:773
 msgid "Downloading online lists…"
 msgstr "Çevrimiçi listeler indiriliyor…"
 
-#: src/main.rs:950
+#: src/main.rs:971
 msgid "Your network's own (no change)"
 msgstr "Ağının kendi DNS'i (değiştirme)"
 

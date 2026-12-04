@@ -9,6 +9,7 @@ and the release page on GitHub uses the English text. Translations: tr.md, ru.md
 - Log lines written while the app connected to the service no longer appear twice.
 - Profiles that start with the app but cannot run next to one that already handles the same traffic are noted in one line, not as an error for each.
 - "Pick at least one site" in the Strategy Lab is now translated.
+- Windows: "Send by e-mail" and "Open an issue on GitHub" in "Report a problem" open the mail program and the browser again (they opened the Documents folder). If a link cannot be opened, DPIMech says where the report was saved and where to send it.
 
 ## 0.4.9
 - Windows: the window is drawn in full again after it comes back from minimised or the tray (parts of it stayed old, it could look see-through, and switches seemed to change when the mouse moved over them).

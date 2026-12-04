@@ -15,7 +15,14 @@ use crate::state::PROFILES;
 /// Log lines in the report file (newest last).
 const FILE_LOG_LINES: usize = 300;
 /// A GitHub "new issue" link longer than this is rejected, so the body is trimmed to fit.
-const MAX_ISSUE_URL: usize = 7_500;
+pub const MAX_ISSUE_URL: usize = 7_500;
+/// Where people can report without the prefilled link.
+pub fn issues_url() -> String {
+    format!("https://github.com/{APP_REPO}/issues")
+}
+
+/// Tried when the long link did not open: what every browser and Windows take.
+pub const SHORT_ISSUE_URL: usize = 2_000;
 /// Some mail programs (and Windows' URL handling) cut `mailto:` links around 2 000 characters.
 const MAX_MAILTO_URL: usize = 1_800;
 
@@ -168,7 +175,7 @@ impl Report {
         Some(path)
     }
 
-    pub fn github_url(&self, note: &str, saved: Option<&PathBuf>) -> String {
+    pub fn github_url(&self, note: &str, saved: Option<&PathBuf>, max: usize) -> String {
         let title = match note.trim() {
             "" if self.crash => "Crash report".to_owned(),
             "" => "Problem report".to_owned(),
@@ -199,7 +206,7 @@ impl Report {
                 self.log[start..].join("\n")
             )
         };
-        base.clone() + &encode(&longest_fitting(&base, MAX_ISSUE_URL, self.log.len(), fit))
+        base.clone() + &encode(&longest_fitting(&base, max, self.log.len(), fit))
     }
 
     pub fn mailto_url(&self, note: &str, saved: Option<&PathBuf>) -> String {
@@ -313,8 +320,11 @@ mod tests {
     #[test]
     fn links_fit_and_keep_the_newest_lines() {
         let r = report(500);
-        let issue = r.github_url("Discord stopped", None);
+        let issue = r.github_url("Discord stopped", None, MAX_ISSUE_URL);
         assert!(issue.len() <= MAX_ISSUE_URL, "{}", issue.len());
+        let short = r.github_url("Discord stopped", None, SHORT_ISSUE_URL);
+        assert!(short.len() <= SHORT_ISSUE_URL, "{}", short.len());
+        assert!(short.starts_with("https://github.com/"));
         assert!(issue.contains("title=Discord%20stopped"));
         assert!(issue.contains(&encode("line 499 ")), "newest line kept");
         assert!(!issue.contains(&encode("line 0 ")), "oldest lines dropped");
