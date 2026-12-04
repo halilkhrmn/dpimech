@@ -211,6 +211,7 @@ async fn dispatch(supervisor: &Supervisor, request: Request) -> anyhow::Result<R
                     None => "DNS put back to the networks' own".to_owned(),
                 },
             );
+            supervisor.check_all_now().await;
             Reply::Ok
         }
         Request::DefenderStatus => Reply::DefenderStatus {

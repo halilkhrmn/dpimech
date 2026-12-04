@@ -341,6 +341,18 @@ pub struct ConnectionHealth {
     /// Set when automatic restarts did not help.
     #[serde(default)]
     pub advice: Option<String>,
+    /// The DNS sends one of the profile's sites to the wrong address: no engine can open it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub dns_blocked: Option<DnsBlocked>,
+}
+
+/// A site the DNS in use answers differently from 1.1.1.1 (DNS-over-HTTPS).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct DnsBlocked {
+    pub host: String,
+    /// The DNS in use is already a public service, so the answer was changed on the way (the
+    /// modem or the provider redirects plain DNS): choosing another service will not help.
+    pub redirected: bool,
 }
 
 fn default_true() -> bool {

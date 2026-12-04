@@ -153,7 +153,8 @@ cargo run -p dpimech-gui
 DPIMECH_DEBUG_PAGE=engines|logs|settings|editor|picker|shortcut  DPIMECH_DEBUG_PROFILE=<profile id>
 
 # Debug builds only: DPIMECH_DEBUG_PANIC=1 crashes the app / service on start (crash report test);
-# DPIMECH_DEBUG_INTERNET=127.0.0.1:PORT makes the service's internet check use that address (offline test)
+# DPIMECH_DEBUG_INTERNET=127.0.0.1:PORT makes the service's internet check use that address (offline test);
+# DPIMECH_DEBUG_DOH=https://cloudflare-dns.com/dns-query replaces the DNS check's DoH address (proxied tests)
 
 # Talk to a running service directly
 pwsh tools/ipc.ps1 -Requests '{"type":"list_packages"}' -ListenSeconds 2

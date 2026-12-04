@@ -417,6 +417,7 @@ mod tests {
             checked_unix: now,
             slow: false,
             advice: None,
+            dns_blocked: None,
         };
         assert_eq!(connecting_until(&[state(running(now, Some(checked)))]), 0);
         assert_eq!(connecting_until(&[state(ProfileStatus::Stopped)]), 0);

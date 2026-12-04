@@ -1,5 +1,10 @@
 # Değişiklikler
 
+## 0.4.9
+- Windows: pencere simge durumundan ya da tepsiden geri geldiğinde tamamen yeniden çiziliyor (bazı bölümler eski kalıyor, pencere saydam görünebiliyor ve fare üzerine gelince düğmeler değişmiş gibi oluyordu).
+- DNS'inizin yanlış adrese gönderdiği bir site (hiçbir motorun aşamadığı DNS engeli) artık profil kartında gösteriliyor; bir bildirim geliyor ve "DNS'i değiştir" düğmesi sizi DNS ayarına götürüyor. DNS'iniz zaten herkese açık bir servisse, modemin ya da operatörün DNS'i yönlendirdiğini ve çözümün modemde şifreli DNS olduğunu açıklıyor. DPIMech böyle bir site için motoru artık yeniden başlatmıyor; DNS düzelince uyarı kendiliğinden kalkıyor.
+- "Ağının kendi DNS'i" seçeneği artık çevriliyor.
+
 ## 0.4.8
 - VPN istemcileri (Cloudflare WARP, WireGuard, OpenVPN, …) yalnızca bağlıyken uyarıda gösteriliyor; yalnızca arka plan servislerinin çalışması artık uyarı vermiyor.
 - "Ayrıca çalışıyor" günlük satırı artık profilin adıyla değil servis tarafından yazılıyor; profilin uygulaması diğer aracı bulmuş gibi görünmüyor.

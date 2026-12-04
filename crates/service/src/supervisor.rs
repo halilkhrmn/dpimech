@@ -614,6 +614,14 @@ impl Supervisor {
         Ok(())
     }
 
+    /// Checks every running profile again now: after a DNS change, so a card that showed a DNS
+    /// problem shows the new result right away.
+    pub async fn check_all_now(&self) {
+        for running in self.state.lock().await.running.values() {
+            running.check_now.notify_one();
+        }
+    }
+
     pub async fn stop(&self, id: &str) -> anyhow::Result<()> {
         let running = self.state.lock().await.running.remove(id);
         if let Some(running) = running {
@@ -853,6 +861,10 @@ impl Supervisor {
         let monitor_history = Arc::new(std::sync::Mutex::new(MonitorHistory::default()));
         let mut health: Option<ConnectionHealth> = None;
         let mut offline = false;
+        // A site the DNS sends to the wrong address, and the failed sites it was found among:
+        // checked again while it lasts, so the card clears once the DNS is changed.
+        let mut dns_blocked: Option<dpimech_core::model::DnsBlocked> = None;
+        let mut dns_hosts: Vec<String> = Vec::new();
 
         let final_status = 'run: loop {
             let mut cmd = match command
@@ -983,13 +995,31 @@ impl Supervisor {
                             MonitorEvent::First(mut h, failed) => {
                                 if restarts == 0 {
                                     self.log_first_check(name, profile.engine, &mut h, &failed);
+                                    // A site the DNS sends to the wrong address cannot open
+                                    // through any engine; the card says so and where to fix it.
+                                    if !failed.is_empty() {
+                                        dns_blocked = crate::dnscheck::log_mismatches(&self.logs, name, &failed).await;
+                                        dns_hosts = failed;
+                                    }
                                 }
                                 (h, None)
                             }
                             MonitorEvent::Report(h) => (h, None),
                             MonitorEvent::Slow(h, reason) => (h, Some(reason)),
                         };
+                        if dns_blocked.is_some() && !matches!(report.advice.as_deref(), Some(crate::health::OFFLINE_ADVICE)) {
+                            let was = dns_blocked.take();
+                            if report.ok < report.total {
+                                dns_blocked = crate::dnscheck::blocked(&dns_hosts).await;
+                            }
+                            if dns_blocked.is_none() {
+                                self.logs.info(name, format!("DNS: {} resolves correctly now", was.map(|b| b.host).unwrap_or_default()));
+                            }
+                        }
+                        report.dns_blocked = dns_blocked.clone();
                         let restart = match &slow_reason {
+                            // Restarting cannot fix an address the DNS gets wrong.
+                            Some(_) if dns_blocked.is_some() => None,
                             Some(reason) if profile.reliability.on_slow == SlowAction::Restart => {
                                 if monitor_history.lock().unwrap().allow_restart() {
                                     Some(reason.clone())
@@ -1332,6 +1362,7 @@ fn offline_health(last: Option<&ConnectionHealth>) -> ConnectionHealth {
         checked_unix: now_ms() / 1000,
         slow: true,
         advice: Some(crate::health::OFFLINE_ADVICE.into()),
+        dns_blocked: last.and_then(|h| h.dns_blocked.clone()),
     }
 }
 const CRASH_WINDOW: Duration = Duration::from_secs(5 * 60);

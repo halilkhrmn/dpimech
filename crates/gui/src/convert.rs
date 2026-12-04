@@ -4,8 +4,8 @@ use crate::i18n::tr;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use dpimech_core::model::{
-    DEFAULT_PROXY_PORT, EngineKind, LogLevel, LogLine, Os, Profile, ProfileState, ProfileStatus,
-    Reliability, Routing, RoutingMode, SlowAction,
+    DEFAULT_PROXY_PORT, DnsBlocked, EngineKind, LogLevel, LogLine, Os, Profile, ProfileState,
+    ProfileStatus, Reliability, Routing, RoutingMode, SlowAction,
 };
 use dpimech_core::packages::{PackageInfo, PackageKind, PackageTask};
 use slint::Image;
@@ -296,6 +296,10 @@ pub fn profile_item(s: &ProfileState) -> ProfileItem {
                 n => format!(" · {}", trf!("{} auto-restarts", n)),
             };
             match health {
+                // Before any other advice: no strategy or restart can fix a wrong address.
+                Some(h) if h.dns_blocked.is_some() => {
+                    ("error", dns_short(h.dns_blocked.as_ref().unwrap()))
+                }
                 Some(h) if h.advice.is_some() => {
                     ("error", tr(h.advice.as_deref().unwrap_or_default()))
                 }
@@ -335,6 +339,41 @@ pub fn profile_item(s: &ProfileState) -> ProfileItem {
         status_text: status_text.into(),
         on: s.status.is_active(),
         can_check: s.status.is_active() && !p.monitored_sites().is_empty(),
+        dns_problem: dns_blocked(&s.status).is_some(),
+    }
+}
+
+fn dns_blocked(status: &ProfileStatus) -> Option<&DnsBlocked> {
+    match status {
+        ProfileStatus::Running {
+            health: Some(h), ..
+        } => h.dns_blocked.as_ref(),
+        _ => None,
+    }
+}
+
+/// The card's status line for a DNS problem: short enough for the card; what it means and what
+/// to do is in the settings (`dns_problem`) and in the notification.
+pub fn dns_short(b: &DnsBlocked) -> String {
+    trf!("DNS blocks {}", b.host)
+}
+
+/// Shown above the DNS setting while a profile has a DNS problem: what it means and what to do.
+/// Empty when no profile has one.
+pub fn dns_problem(profiles: &[ProfileState]) -> String {
+    let Some(b) = profiles.iter().find_map(|p| dns_blocked(&p.status)) else {
+        return String::new();
+    };
+    if b.redirected {
+        trf!(
+            "Your DNS is already a public service, but the answer for {} is changed on the way: your modem or internet provider redirects DNS, so choosing another service here does not help. Turn on encrypted DNS (DNS over HTTPS or DNS over TLS) in your modem's settings; on Windows 11 also in Settings → Network & internet → your connection → DNS server assignment.",
+            b.host
+        )
+    } else {
+        trf!(
+            "Your DNS sends {} to a wrong address: your internet provider blocks it by DNS, and no engine can get past that. Choose a DNS service below and press Apply, or change the DNS in your modem's settings.",
+            b.host
+        )
     }
 }
 

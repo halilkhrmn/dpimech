@@ -11,6 +11,7 @@ export struct ProfileItem {
     status-text: string,
     on: bool,
     can-check: bool, // running and has sites to check
+    dns-problem: bool, // the DNS sends a site to a wrong address: "Change DNS" leads to the setting
 }
 
 export struct LogItem {
@@ -109,6 +110,7 @@ export component ProfileCard inherits Rectangle {
     callback clicked;
     callback check;
     callback shortcut;
+    callback fix-dns;
 
     border-radius: Theme.radius;
     border-width: 1px;
@@ -192,6 +194,22 @@ export component ProfileCard inherits Rectangle {
                 overflow: elide;
                 vertical-alignment: center;
                 horizontal-stretch: 1;
+            }
+            if item.dns-problem: Rectangle {
+                width: fix-text.preferred-width + 12px;
+                height: 24px;
+                border-radius: 4px;
+                background: fix-touch.has-hover ? Theme.card-hover : transparent;
+                accessible-role: button;
+                accessible-label: fix-text.text;
+                accessible-action-default => { root.fix-dns(); }
+                fix-text := Text {
+                    text: @tr("Change DNS");
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: Palette.accent-background;
+                }
+                fix-touch := TouchArea { mouse-cursor: pointer; clicked => { root.fix-dns(); } }
             }
             if item.can-check: Rectangle {
                 width: 24px;
