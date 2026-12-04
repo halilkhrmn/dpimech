@@ -136,14 +136,6 @@ fn main() -> anyhow::Result<()> {
         }
     });
     ui.set_engine_names(string_model(engines.iter().map(|e| e.display_name())));
-    let own_dns = tr("Your network's own (no change)");
-    ui.set_dns_choices(string_model(
-        std::iter::once(own_dns.as_str()).chain(
-            dpimech_core::catalog::PUBLIC_DNS
-                .iter()
-                .map(|(name, _)| *name),
-        ),
-    ));
     ui.on_set_dns({
         let tx = cmd_tx.clone();
         let weak = ui.as_weak();
@@ -379,6 +371,7 @@ fn main() -> anyhow::Result<()> {
     // Language: the system's unless chosen in Settings; switching applies at once.
     i18n::apply(&prefs.borrow().language);
     refresh_pack_lists(&ui); // pack names can be translated
+    refresh_dns_choices(&ui);
     let language_names = || -> Vec<String> {
         i18n::choices()
             .iter()
@@ -418,6 +411,7 @@ fn main() -> anyhow::Result<()> {
             let profiles = PROFILES.with_borrow(|p| p.clone());
             apply_profiles(&ui, profiles);
             refresh_pack_lists(&ui);
+            refresh_dns_choices(&ui);
         }
     });
     let show_log_settings = {
@@ -950,6 +944,19 @@ fn repaint_after_restore(weak: slint::Weak<AppWindow>) -> slint::Timer {
     timer
 }
 
+/// The DNS choices: "your network's own" (translated, so set once the language is known and again
+/// when it changes), then the public services by name.
+fn refresh_dns_choices(ui: &AppWindow) {
+    let own_dns = tr("Your network's own (no change)");
+    ui.set_dns_choices(string_model(
+        std::iter::once(own_dns.as_str()).chain(
+            dpimech_core::catalog::PUBLIC_DNS
+                .iter()
+                .map(|(name, _)| *name),
+        ),
+    ));
+}
+
 /// Started in the tray: the window opens only when there turns out to be no tray to open it from.
 /// The Linux tray comes up on its own thread, and right after sign-in, while the desktop is still
 /// starting, that can take longer than the 3 s this used to wait (#27: the window then opened at
@@ -1033,6 +1040,7 @@ pub fn apply_profiles(ui: &AppWindow, profiles: Vec<ProfileState>) {
         }
         _ => ui.set_profiles(ModelRc::new(VecModel::from(items))),
     }
+    ui.set_dns_problem(convert::dns_problem(&profiles).into());
     tray::update_profiles(&profiles);
     appproxy::on_profiles(&profiles);
     PROFILES.set(profiles);

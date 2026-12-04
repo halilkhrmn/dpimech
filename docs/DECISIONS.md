@@ -518,7 +518,14 @@ own release), a launchd service and an unsigned universal `.dmg`. The wizard hid
   again, once at once and once 400 ms later (after the restore animation). Not verified on Windows yet.
 - **DNS:** the same user: zapret and ByeDPI did not open sites, choosing Quad9 in DPIMech did not help,
   forcing Quad9 for the computer in the modem did. Plain DNS to a public service can be redirected on the
-  way. A failed first connection check now runs the DNS comparison (`dnscheck`) on the failed sites, and
-  when every DNS server in use is already a listed public service the advice is encrypted DNS (modem or
-  Windows 11), not "change your DNS". Turning on Windows 11 DNS over HTTPS from DPIMech was left out: it is
-  not in Windows 10, and with no UDP fallback a blocked DoH would leave the computer without DNS.
+  way. A failed first connection check compares the failed sites' answers with DoH (`dnscheck`); a site
+  answered differently goes into `ConnectionHealth.dns_blocked` (host, `redirected` = every DNS server in use
+  is already a listed public service). The card says "DNS blocks <site>" with a "Change DNS" button that
+  opens Settings, scrolls to the DNS setting and outlines it; a note there says what it means and what to
+  do (another service, or, when redirected, encrypted DNS in the modem / Windows 11). One notification.
+  Owner's choice: the app points at the setting and changes nothing by itself. While the problem lasts the
+  failed sites are checked again at every connection check (and at once after a DNS change); the slow-
+  restart is skipped, since restarting cannot fix an address. Turning on Windows 11 DNS over HTTPS from
+  DPIMech was left out: Windows 10 does not have it, and with no UDP fallback a blocked DoH would leave the
+  computer without DNS. A local DNS-over-HTTPS resolver in the service (works on Windows 10 too) is the
+  candidate for a later version.

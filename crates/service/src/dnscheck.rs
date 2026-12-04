@@ -9,6 +9,8 @@ use std::time::Duration;
 
 use futures_util::future::join_all;
 
+use dpimech_core::model::DnsBlocked;
+
 use crate::logs::LogBus;
 
 /// Enough to cover a pack's main names without slowing the Lab down.
@@ -16,10 +18,73 @@ const MAX_HOSTS: usize = 4;
 const TIMEOUT: Duration = Duration::from_secs(4);
 
 /// Logs one line per checked host: a warning when the answers point at different networks,
-/// otherwise a detailed-log line.
-pub async fn log_mismatches(logs: &Arc<LogBus>, source: &str, hosts: &[String]) {
+/// otherwise a detailed-log line. Returns the first site found blocked.
+pub async fn log_mismatches(
+    logs: &Arc<LogBus>,
+    source: &str,
+    hosts: &[String],
+) -> Option<DnsBlocked> {
+    let (redirected, results) = compare(hosts).await;
+    let advice = if redirected {
+        "your DNS is already a public service, so the modem or provider redirects DNS on the way; turn on encrypted DNS (DNS over HTTPS / TLS) in the modem, or in Windows 11's network settings"
+    } else {
+        "your provider may block it by DNS; choose a DNS service in Settings → Network (or in the modem)"
+    };
+    let mut first = None;
+    for (name, system, doh) in results {
+        let Some(doh) = doh else {
+            logs.debug(source, || {
+                format!("DNS: could not ask 1.1.1.1 about {name}; not checked")
+            });
+            continue;
+        };
+        let line = match &system {
+            None => format!(
+                "DNS: {name} does not resolve with your DNS, but does with 1.1.1.1 ({}) — {advice}",
+                list(&doh)
+            ),
+            Some(sys) if different_networks(sys, &doh) => format!(
+                "DNS: {name} → {} with your DNS, {} with 1.1.1.1 — if it stays blocked, {advice}",
+                list(sys),
+                list(&doh)
+            ),
+            Some(sys) => {
+                logs.debug(source, || {
+                    format!("DNS: {name} → {} (matches 1.1.1.1)", list(sys))
+                });
+                continue;
+            }
+        };
+        logs.warn(source, line);
+        first.get_or_insert_with(|| DnsBlocked {
+            host: name.clone(),
+            redirected,
+        });
+    }
+    first
+}
+
+/// The same comparison without log lines: re-checked while a profile shows a DNS problem.
+pub async fn blocked(hosts: &[String]) -> Option<DnsBlocked> {
+    let (redirected, results) = compare(hosts).await;
+    results.into_iter().find_map(|(name, system, doh)| {
+        let doh = doh?;
+        system
+            .is_none_or(|sys| different_networks(&sys, &doh))
+            .then_some(DnsBlocked {
+                host: name,
+                redirected,
+            })
+    })
+}
+
+type Answer = Option<BTreeSet<IpAddr>>;
+
+/// Whether the DNS in use is already public, and per host the system's and 1.1.1.1's answers
+/// (`None` from 1.1.1.1: could not ask, not checked).
+async fn compare(hosts: &[String]) -> (bool, Vec<(String, Answer, Answer)>) {
     let Ok(client) = reqwest::Client::builder().timeout(TIMEOUT).build() else {
-        return;
+        return (false, Vec::new());
     };
     let mut names: Vec<&str> = Vec::new();
     for host in hosts {
@@ -32,60 +97,33 @@ pub async fn log_mismatches(logs: &Arc<LogBus>, source: &str, hosts: &[String]) 
         }
     }
     names.truncate(MAX_HOSTS);
-    let advice = advice(
+    let redirected = public_dns(
         tokio::task::spawn_blocking(crate::netdns::in_use)
             .await
             .unwrap_or_default(),
     );
     let checks = names.into_iter().map(|name| {
         let client = client.clone();
-        async move { (name, system(name).await, doh(&client, name).await) }
-    });
-    for (name, system, doh) in join_all(checks).await {
-        let Some(doh) = doh.filter(|d| !d.is_empty()) else {
-            logs.debug(source, || {
-                format!("DNS: could not ask 1.1.1.1 about {name}; not checked")
-            });
-            continue;
-        };
-        match system {
-            None => logs.warn(
-                source,
-                format!(
-                    "DNS: {name} does not resolve with your DNS, but does with 1.1.1.1 ({}) — {advice}",
-                    list(&doh)
-                ),
-            ),
-            Some(sys) if different_networks(&sys, &doh) => logs.warn(
-                source,
-                format!(
-                    "DNS: {name} → {} with your DNS, {} with 1.1.1.1 — if it stays blocked, {advice}",
-                    list(&sys),
-                    list(&doh)
-                ),
-            ),
-            Some(sys) => logs.debug(source, || format!("DNS: {name} → {} (matches 1.1.1.1)", list(&sys))),
+        async move {
+            let doh = doh(&client, name).await.filter(|d| !d.is_empty());
+            (name.to_owned(), system(name).await, doh)
         }
-    }
+    });
+    (redirected, join_all(checks).await)
 }
 
-/// What to do about altered answers. Once the computer already asks a public DNS service, changing
-/// it again cannot help: the answers are rewritten on the way (the modem or the provider redirects
-/// plain DNS; a user's report: Quad9 set in DPIMech still failed, Quad9 forced in the modem
-/// worked), and only encrypted DNS gets past that.
-fn advice(in_use: Vec<dpimech_core::model::DnsInUse>) -> &'static str {
+/// Every DNS server in use is a listed public service. Then altered answers cannot be fixed by
+/// choosing another one: they are rewritten on the way (the modem or the provider redirects plain
+/// DNS; a user's report: Quad9 set in DPIMech still failed, Quad9 forced in the modem worked), and
+/// only encrypted DNS gets past that.
+fn public_dns(in_use: Vec<dpimech_core::model::DnsInUse>) -> bool {
     let servers: Vec<String> = in_use.into_iter().flat_map(|d| d.servers).collect();
-    let public = !servers.is_empty()
+    !servers.is_empty()
         && servers.iter().all(|s| {
             dpimech_core::catalog::PUBLIC_DNS
                 .iter()
                 .any(|(_, all)| all.iter().any(|a| a.eq_ignore_ascii_case(s)))
-        });
-    if public {
-        "your DNS is already a public service, so the modem or provider redirects DNS on the way; turn on encrypted DNS (DNS over HTTPS / TLS) in the modem, or in Windows 11's network settings"
-    } else {
-        "your provider may block it by DNS; choose a DNS service in Settings → Network (or in the modem)"
-    }
+        })
 }
 
 async fn system(name: &str) -> Option<BTreeSet<IpAddr>> {
@@ -101,7 +139,7 @@ async fn system(name: &str) -> Option<BTreeSet<IpAddr>> {
 async fn doh(client: &reqwest::Client, name: &str) -> Option<BTreeSet<IpAddr>> {
     let reply: serde_json::Value = client
         // Only plain host names get here (letters, digits, dots, dashes).
-        .get(format!("https://1.1.1.1/dns-query?name={name}&type=A"))
+        .get(format!("{}?name={name}&type=A", doh_url()))
         .header("accept", "application/dns-json")
         .send()
         .await
@@ -110,6 +148,16 @@ async fn doh(client: &reqwest::Client, name: &str) -> Option<BTreeSet<IpAddr>> {
         .await
         .ok()?;
     Some(parse_doh(&reply))
+}
+
+/// Debug builds: `DPIMECH_DEBUG_DOH` replaces the DNS-over-HTTPS address (tests behind a proxy
+/// that refuses connections to bare IP addresses).
+fn doh_url() -> String {
+    #[cfg(debug_assertions)]
+    if let Ok(url) = std::env::var("DPIMECH_DEBUG_DOH") {
+        return url;
+    }
+    "https://1.1.1.1/dns-query".to_owned()
 }
 
 fn parse_doh(reply: &serde_json::Value) -> BTreeSet<IpAddr> {
@@ -153,7 +201,7 @@ mod tests {
     }
 
     #[test]
-    fn advice_depends_on_the_dns_in_use() {
+    fn public_dns_in_use_means_redirected() {
         use dpimech_core::model::DnsInUse;
         let dns = |servers: &[&str]| {
             vec![DnsInUse {
@@ -162,10 +210,10 @@ mod tests {
                 manual: Some(true),
             }]
         };
-        assert!(advice(dns(&["9.9.9.9", "2620:fe::fe"])).contains("encrypted DNS"));
-        assert!(advice(dns(&["192.168.1.1"])).contains("Settings"));
-        assert!(advice(dns(&["9.9.9.9", "195.175.39.39"])).contains("Settings"));
-        assert!(advice(Vec::new()).contains("Settings"));
+        assert!(public_dns(dns(&["9.9.9.9", "2620:fe::fe"])));
+        assert!(!public_dns(dns(&["192.168.1.1"])));
+        assert!(!public_dns(dns(&["9.9.9.9", "195.175.39.39"])));
+        assert!(!public_dns(Vec::new()));
     }
 
     #[test]

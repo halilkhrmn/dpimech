@@ -147,15 +147,21 @@ Phases are defined in [PLAN.md](PLAN.md). Tick items as they land; add a dated l
   shortcut no longer exists." without a bar.
 - Not verified: the Windows toast (layout of the progress element, updating by tag), macOS.
 
-### 2026-12-03 (60) — 0.4.9: full redraw after restore, DNS advice
+### 2026-12-03 (60) — 0.4.9: full redraw after restore, DNS blocking on the card
 - Why: a user's mail (Windows 10 after a reinstall): sites did not open until Quad9 was forced in the modem
   (Quad9 chosen in DPIMech did not help); stale / see-through window after restore, switches "changing on hover".
-- Done: `repaint_after_restore` in the GUI (DECISIONS #61); first failed connection check runs `dnscheck`;
-  DNS advice depends on whether the DNS in use is already public.
-- Verified: fmt, clippy (3 targets), tests (new: advice by DNS in use); Xvfb: window hidden and shown again
-  draws the same picture, the transparent layer changes nothing visible.
-- Not verified: Windows restore from minimised (the bug does not show on X11); the DNS warning on a
-  redirected DNS.
+- Done: `repaint_after_restore` in the GUI (DECISIONS #61). DNS: `ConnectionHealth.dns_blocked`, filled from the
+  first failed check, re-checked while it lasts, cleared once the DNS answers right; no slow-restart meanwhile;
+  `check_all_now` after a DNS change; card "DNS blocks …" + "Change DNS" → Settings scrolls to the DNS row and
+  outlines it, note with the explanation; one notification. The DNS choice "Your network's own" was set before
+  the language was applied (stayed English): now set after it and on a language change. Debug-only
+  `DPIMECH_DEBUG_DOH`.
+- Verified: fmt, clippy (3 targets), tests. Linux end to end (Xvfb, dev service, stand-in ByeDPI answering
+  SOCKS and refusing connections, fake DNS answering discord names with 195.175.254.2): card, notification,
+  button → Settings scrolled + outlined + note; no restart in 90 s while blocked; DNS fixed → "resolves
+  correctly now", card back to the normal state; DNS 9.9.9.9 redirected by iptables to the fake server →
+  "changed on the way" note and notification. Turkish UI checked (card text shortened to fit).
+- Not verified: Windows restore from minimised (the bug does not show on X11); Windows DNS change → re-check.
 
 ### 2026-11-25 (59) — 0.4.8: VPN warning only while connected
 - Why: owner's report: "Also running: Cloudflare WARP" while WARP was installed but not connected.

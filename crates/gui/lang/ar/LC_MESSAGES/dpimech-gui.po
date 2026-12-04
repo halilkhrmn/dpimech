@@ -4,79 +4,83 @@ msgstr ""
 "Language: ar\n"
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 
-#: ui/app.slint:241
+#: ui/app.slint:246
 msgid "Profiles"
 msgstr "الملفات الشخصية"
 
-#: ui/app.slint:246
+#: ui/app.slint:251
 msgid "Strategy Lab"
 msgstr "مختبر الإستراتيجيات"
 
-#: ui/app.slint:251
+#: ui/app.slint:256
 msgid "Engines"
 msgstr "المحركات"
 
-#: ui/app.slint:257
+#: ui/app.slint:262
 msgid "Logs"
 msgstr "السجلات"
 
-#: ui/app.slint:263
+#: ui/app.slint:268
 msgid "Settings"
 msgstr "الإعدادات"
 
-#: ui/app.slint:314
+#: ui/app.slint:319
 msgid "Another DPI tool is running: {}. Two tools on the same traffic break connections — close it, or turn DPIMech's profiles off."
 msgstr "أداة أخرى لتجاوز DPI قيد التشغيل: {}. أداتان على نفس حركة المرور تُفسدان الاتصالات — أغلقها أو أوقف ملفات DPIMech الشخصية."
 
-#: ui/app.slint:322
+#: ui/app.slint:327
 msgid "Hide"
 msgstr "إخفاء"
 
-#: ui/app.slint:340
+#: ui/app.slint:345
 msgid "Also running: {}. It can get in the way of DPIMech; if sites do not open, pause or close it and try again."
 msgstr "يعمل أيضًا: {}. قد يتعارض مع DPIMech؛ إذا لم تُفتح المواقع فأوقفه مؤقتًا أو أغلقه وحاول مرة أخرى."
 
-#: ui/app.slint:365
+#: ui/app.slint:370
 msgid "DPIMech {} is ready to install."
 msgstr "DPIMech {} جاهز للتثبيت."
 
-#: ui/app.slint:369
+#: ui/app.slint:374
 msgid "Restart and update"
 msgstr "إعادة التشغيل والتحديث"
 
-#: ui/app.slint:391
+#: ui/app.slint:396
 msgid "Background service is not running. Engines can't be started until it is."
 msgstr "خدمة الخلفية لا تعمل. لا يمكن تشغيل المحركات حتى تعمل."
 
-#: ui/app.slint:404
+#: ui/app.slint:409
 msgid "Starting…"
 msgstr "جارٍ البدء…"
 
-#: ui/app.slint:404
+#: ui/app.slint:409
 msgid "Start the service"
 msgstr "تشغيل الخدمة"
 
-#: ui/app.slint:429
+#: ui/app.slint:434
 msgid "The background service is not running"
 msgstr "الخدمة في الخلفية لا تعمل"
 
-#: ui/app.slint:435
+#: ui/app.slint:440
 msgid "Profiles, engines and the Strategy Lab work through it. Start it with the button above; Logs and Settings stay available."
 msgstr "تعمل الملفات الشخصية والمحركات ومختبر الاستراتيجيات من خلالها. شغّلها بالزر أعلاه؛ تبقى السجلات والإعدادات متاحة."
 
-#: ui/components.slint:132
+#: ui/components.slint:134
 msgid "Edit"
 msgstr "تعديل"
 
-#: ui/components.slint:133
+#: ui/components.slint:135
 msgid "Create shortcut…"
 msgstr "إنشاء اختصار…"
 
-#: ui/components.slint:157
+#: ui/components.slint:159
 msgid "More actions"
 msgstr "إجراءات أخرى"
 
-#: ui/components.slint:202
+#: ui/components.slint:207
+msgid "Change DNS"
+msgstr "تغيير DNS"
+
+#: ui/components.slint:220
 msgid "Check the connection now"
 msgstr "افحص الاتصال الآن"
 
@@ -404,203 +408,203 @@ msgstr "بدء الاختبار"
 msgid "Results appear here, best first."
 msgstr "تظهر النتائج هنا، الأفضل أولًا."
 
-#: ui/pages.slint:20
+#: ui/pages.slint:21
 msgid "Each profile runs one engine with one strategy."
 msgstr "كل ملف شخصي يشغّل محركًا واحدًا بإستراتيجية واحدة."
 
-#: ui/pages.slint:23
+#: ui/pages.slint:24
 msgid "Set up something new"
 msgstr "إعداد شيء جديد"
 
-#: ui/pages.slint:23
+#: ui/pages.slint:24
 msgid "Quick setup"
 msgstr "إعداد سريع"
 
-#: ui/pages.slint:36
+#: ui/pages.slint:37
 msgid "No profiles yet"
 msgstr "لا توجد ملفات شخصية بعد"
 
-#: ui/pages.slint:37
+#: ui/pages.slint:38
 msgid "Create a profile to pick an engine, a strategy and what to route through it."
 msgstr "أنشئ ملفًا شخصيًا لاختيار محرك وإستراتيجية وما يمر عبره."
 
-#: ui/pages.slint:73
+#: ui/pages.slint:75
 msgid "Newest first. Engine output and service events."
 msgstr "الأحدث أولًا. مخرجات المحركات وأحداث الخدمة."
 
-#: ui/pages.slint:76
+#: ui/pages.slint:78
 msgid "Filter: profile, word or \"error\""
 msgstr "تصفية: ملف شخصي أو كلمة أو \"error\""
 
-#: ui/pages.slint:79
+#: ui/pages.slint:81
 msgid "Clear"
 msgstr "مسح"
 
-#: ui/pages.slint:86
+#: ui/pages.slint:88
 msgid "Detailed log"
 msgstr "سجل مفصّل"
 
-#: ui/pages.slint:88
+#: ui/pages.slint:90
 msgid "Also logs every connection (site, address, how it ended) and each tested strategy. Turn it on to find out why something does not open; it makes the log much longer."
 msgstr "يسجّل أيضًا كل اتصال (الموقع والعنوان وكيف انتهى) وكل إستراتيجية مُختبرة. فعّله لمعرفة سبب عدم فتح شيء ما؛ يجعل السجل أطول بكثير."
 
-#: ui/pages.slint:195
+#: ui/pages.slint:222
 msgid "Interface"
 msgstr "الواجهة"
 
-#: ui/pages.slint:202
+#: ui/pages.slint:229
 msgid "Easy mode"
 msgstr "الوضع السهل"
 
-#: ui/pages.slint:204
+#: ui/pages.slint:231
 msgid "Fewer menus; the setup wizard does the work. Turn off for engines, the Strategy Lab and logs."
 msgstr "قوائم أقل؛ معالج الإعداد يتولى العمل. أوقفه للوصول إلى المحركات ومختبر الإستراتيجيات والسجلات."
 
-#: ui/pages.slint:221
+#: ui/pages.slint:248
 msgid "Language"
 msgstr "اللغة"
 
-#: ui/pages.slint:229
+#: ui/pages.slint:256
 msgid "Run the setup wizard again"
 msgstr "تشغيل معالج الإعداد مجددًا"
 
-#: ui/pages.slint:230
+#: ui/pages.slint:257
 msgid "Open wizard"
 msgstr "فتح المعالج"
 
-#: ui/pages.slint:236
+#: ui/pages.slint:263
 msgid "Startup"
 msgstr "بدء التشغيل"
 
-#: ui/pages.slint:243
+#: ui/pages.slint:270
 msgid "Start DPIMech when I sign in"
 msgstr "شغّل DPIMech عند تسجيل دخولي"
 
-#: ui/pages.slint:245
+#: ui/pages.slint:272
 msgid "Starts in the tray. Profiles run only while DPIMech is open."
 msgstr "يبدأ في علبة النظام. تعمل الملفات الشخصية ما دام DPIMech مفتوحًا فقط."
 
-#: ui/pages.slint:265
+#: ui/pages.slint:292
 msgid "Log"
 msgstr "السجل"
 
-#: ui/pages.slint:272
+#: ui/pages.slint:299
 msgid "Save the log to daily files"
 msgstr "حفظ السجل في ملفات يومية"
 
-#: ui/pages.slint:274
+#: ui/pages.slint:301
 msgid "One file per day while DPIMech is open; files older than 14 days are deleted. Even when this is off, the recent log is saved to this folder if a profile stops with an error."
 msgstr "ملف لكل يوم أثناء فتح DPIMech؛ تُحذف الملفات الأقدم من 14 يومًا. حتى عند إيقاف هذا الخيار، يُحفظ السجل الأخير في هذا المجلد إذا توقف ملف شخصي بسبب خطأ."
 
-#: ui/pages.slint:301
+#: ui/pages.slint:328
 msgid "Change folder…"
 msgstr "تغيير المجلد…"
 
-#: ui/pages.slint:302
+#: ui/pages.slint:329
 msgid "Open folder"
 msgstr "فتح المجلد"
 
-#: ui/pages.slint:310
+#: ui/pages.slint:337
 msgid "Shortcuts"
 msgstr "الاختصارات"
 
-#: ui/pages.slint:317
+#: ui/pages.slint:344
 msgid "Profile shortcuts on the desktop and in the menu: {}"
 msgstr "اختصارات الملفات الشخصية على سطح المكتب وفي القائمة: {}"
 
-#: ui/pages.slint:321
+#: ui/pages.slint:348
 msgid "Create one by right-clicking a profile or with its menu button. Deleting a profile removes its shortcuts."
 msgstr "أنشئ اختصارًا بالنقر بزر الفأرة الأيمن على ملف شخصي أو بزر قائمته. حذف الملف الشخصي يزيل اختصاراته."
 
-#: ui/pages.slint:328
+#: ui/pages.slint:355
 msgid "Remove all shortcuts"
 msgstr "إزالة كل الاختصارات"
 
-#: ui/pages.slint:336
+#: ui/pages.slint:363
 msgid "Network"
 msgstr "الشبكة"
 
-#: ui/pages.slint:342
+#: ui/pages.slint:369
 msgid "This network: {}"
 msgstr "هذه الشبكة: {}"
 
-#: ui/pages.slint:344
+#: ui/pages.slint:371
 msgid "DPIMech remembers which strategy works on each network and switches to it when you come back. On a new network it checks the profiles' sites and, when they do not open, tests strategies by itself (ByeDPI, SpoofDPI, tpws)."
 msgstr "يتذكر DPIMech الاستراتيجية التي تعمل في كل شبكة وينتقل إليها عند عودتك. في شبكة جديدة يفحص مواقع الملفات الشخصية، وإن لم تُفتح يختبر الاستراتيجيات بنفسه (ByeDPI وSpoofDPI وtpws)."
 
-#: ui/pages.slint:350
+#: ui/pages.slint:377
 msgid "DNS servers in use"
 msgstr "خوادم DNS المستخدمة"
 
-#: ui/pages.slint:352
+#: ui/pages.slint:379
 msgid "Not known yet (the background service tells)."
 msgstr "غير معروف بعد (تخبر به الخدمة في الخلفية)."
 
-#: ui/pages.slint:357
+#: ui/pages.slint:384
 msgid "Your computer asks these servers where sites are. If a site stays blocked although its profile works, these servers may be the reason: some providers answer blocked names with a wrong address. The Strategy Lab checks this."
 msgstr "يسأل حاسوبك هذه الخوادم عن مواقع المواقع. إذا بقي موقع محجوبًا رغم أن ملفه الشخصي يعمل، فقد تكون هذه الخوادم السبب: بعض المزوّدين يجيبون عن الأسماء المحجوبة بعنوان خاطئ. يفحص مختبر الاستراتيجيات ذلك."
 
-#: ui/pages.slint:373
+#: ui/pages.slint:407
 msgid "Apply"
 msgstr "تطبيق"
 
-#: ui/pages.slint:389
+#: ui/pages.slint:424
 msgid "Optional. Sets this service for every connected network instead of the one from your network (router or provider). DPIMech saves the previous settings and puts them back when you choose \"Your network's own\" or uninstall DPIMech. On Linux it needs systemd-resolved and uses encrypted DNS (DNS over TLS) when the server offers it."
 msgstr "اختياري. يضبط هذه الخدمة لكل الشبكات المتصلة بدلًا مما تقدّمه شبكتك (الراوتر أو المزوّد). يحفظ DPIMech الإعدادات السابقة ويعيدها عند اختيار \"DNS شبكتك\" أو عند إلغاء تثبيت DPIMech. على لينكس يحتاج إلى systemd-resolved ويستخدم DNS مشفّرًا (DNS over TLS) عندما يدعمه الخادم."
 
-#: ui/pages.slint:398
+#: ui/pages.slint:433
 msgid "Background service"
 msgstr "خدمة الخلفية"
 
-#: ui/pages.slint:401
+#: ui/pages.slint:436
 msgid "Connected"
 msgstr "متصل"
 
-#: ui/pages.slint:401
+#: ui/pages.slint:436
 msgid "Not running"
 msgstr "لا تعمل"
 
-#: ui/pages.slint:405
+#: ui/pages.slint:440
 msgid "Install the service"
 msgstr "تثبيت الخدمة"
 
-#: ui/pages.slint:411
+#: ui/pages.slint:446
 msgid "About"
 msgstr "حول"
 
-#: ui/pages.slint:416
+#: ui/pages.slint:451
 msgid "Opens sites and apps that your internet provider blocks by running well-known open-source DPI bypass tools on your computer. It is not a VPN: your traffic still goes straight to the sites, nothing is sent through another server."
 msgstr "يفتح المواقع والتطبيقات التي يحجبها مزود الإنترنت لديك بتشغيل أدوات معروفة ومفتوحة المصدر لتجاوز DPI على حاسوبك. إنه ليس VPN: تذهب حركة مرورك مباشرةً إلى المواقع، ولا يُرسل شيء عبر خادم آخر."
 
-#: ui/pages.slint:420
+#: ui/pages.slint:455
 msgid "Platform: {}"
 msgstr "المنصة: {}"
 
-#: ui/pages.slint:421
+#: ui/pages.slint:456
 msgid "Free software under the GNU GPL v3 or later."
 msgstr "برنامج حر بموجب GNU GPL الإصدار 3 أو أحدث."
 
-#: ui/pages.slint:425
+#: ui/pages.slint:460
 msgid "Source code"
 msgstr "الشيفرة المصدرية"
 
-#: ui/pages.slint:426
+#: ui/pages.slint:461
 msgid "Report a problem"
 msgstr "الإبلاغ عن مشكلة"
 
-#: ui/pages.slint:434
+#: ui/pages.slint:469
 msgid "Download"
 msgstr "تنزيل"
 
-#: ui/pages.slint:440
+#: ui/pages.slint:475
 msgid "Thanks"
 msgstr "شكر"
 
-#: ui/pages.slint:444
+#: ui/pages.slint:479
 msgid "DPIMech only manages these projects; the real work is theirs."
 msgstr "DPIMech يدير هذه المشاريع فقط؛ العمل الحقيقي من صنعها."
 
-#: ui/pages.slint:457
+#: ui/pages.slint:492
 msgid "Logo, drawn by hand"
 msgstr "الشعار، مرسوم يدويًا"
 
@@ -928,43 +932,55 @@ msgstr "إعادة تشغيل تلقائية واحدة"
 msgid "{} auto-restarts"
 msgstr "عدد مرات إعادة التشغيل التلقائي: {}"
 
-#: src/convert.rs:305
+#: src/convert.rs:309
 msgid "Sites not answering ({}/{})"
 msgstr "المواقع لا تستجيب ({}/{})"
 
-#: src/convert.rs:307
+#: src/convert.rs:311
 msgid "Slow: avg. {} ms (usually {} ms)"
 msgstr "بطيء: المتوسط {} ms (عادةً {} ms)"
 
-#: src/convert.rs:309
+#: src/convert.rs:313
 msgid "Only {}/{} sites answer"
 msgstr "فقط {}/{} من المواقع تستجيب"
 
-#: src/convert.rs:316
+#: src/convert.rs:320
 msgid "Running · {}"
 msgstr "قيد التشغيل · {}"
 
-#: src/convert.rs:317
+#: src/convert.rs:321
 msgid "avg. {} ms"
 msgstr "المتوسط {} ms"
 
-#: src/convert.rs:425
+#: src/convert.rs:358
+msgid "DNS blocks {}"
+msgstr "يحجب DNS ‏{}"
+
+#: src/convert.rs:368
+msgid "Your DNS is already a public service, but the answer for {} is changed on the way: your modem or internet provider redirects DNS, so choosing another service here does not help. Turn on encrypted DNS (DNS over HTTPS or DNS over TLS) in your modem's settings; on Windows 11 also in Settings → Network & internet → your connection → DNS server assignment."
+msgstr "DNS لديك خدمة عامة أصلًا، لكن الإجابة لـ {} تُغيَّر في الطريق: المودم أو مزوّد الإنترنت يعيد توجيه DNS، لذلك لن يفيد اختيار خدمة أخرى هنا. فعّل DNS المشفّر (DNS over HTTPS أو DNS over TLS) في إعدادات المودم؛ وفي ويندوز 11 أيضًا من الإعدادات ← الشبكة والإنترنت ← اتصالك ← تعيين خادم DNS."
+
+#: src/convert.rs:373
+msgid "Your DNS sends {} to a wrong address: your internet provider blocks it by DNS, and no engine can get past that. Choose a DNS service below and press Apply, or change the DNS in your modem's settings."
+msgstr "يرسل DNS لديك {} إلى عنوان خاطئ: مزوّد الإنترنت يحجبه عبر DNS، ولا يستطيع أي محرك تجاوز ذلك. اختر خدمة DNS أدناه واضغط «تطبيق»، أو غيّر DNS من إعدادات المودم."
+
+#: src/convert.rs:464
 msgid "just now"
 msgstr "الآن"
 
-#: src/convert.rs:426
+#: src/convert.rs:465
 msgid "{} min"
 msgstr "{} دقيقة"
 
-#: src/convert.rs:427
+#: src/convert.rs:466
 msgid "{} h {} min"
 msgstr "{} ساعة {} دقيقة"
 
-#: src/convert.rs:439
+#: src/convert.rs:478
 msgid "Last check: {}/{} sites answered"
 msgstr "آخر فحص: استجاب {}/{} من المواقع"
 
-#: src/convert.rs:445
+#: src/convert.rs:484
 msgid "(usually {} ms)"
 msgstr "(عادةً {} ms)"
 
@@ -1136,67 +1152,75 @@ msgstr "لا يوجد اتصال بالإنترنت"
 msgid "{} stopped"
 msgstr "توقف {}"
 
-#: src/notify.rs:82
+#: src/notify.rs:83
+msgid "Your modem or internet provider changes DNS answers. Turn on encrypted DNS in the modem; details in DPIMech under Settings → Network."
+msgstr "المودم أو مزوّد الإنترنت يغيّر إجابات DNS. فعّل DNS المشفّر في المودم؛ التفاصيل في DPIMech ضمن الإعدادات ← الشبكة."
+
+#: src/notify.rs:87
+msgid "No engine can get past this. Change the DNS in DPIMech under Settings → Network, or in your modem."
+msgstr "لا يستطيع أي محرك تجاوز هذا. غيّر DNS في DPIMech ضمن الإعدادات ← الشبكة، أو في المودم."
+
+#: src/notify.rs:96
 msgid "{} needs attention"
 msgstr "{} يحتاج إلى انتباه"
 
-#: src/notify.rs:88
+#: src/notify.rs:102
 msgid "the sites stopped answering"
 msgstr "توقفت المواقع عن الاستجابة"
 
-#: src/notify.rs:90
+#: src/notify.rs:104
 msgid "{} ms instead of the usual {} ms"
 msgstr "{} ms بدلًا من {} ms المعتادة"
 
-#: src/notify.rs:92
+#: src/notify.rs:106
 msgid "only {}/{} sites answer"
 msgstr "فقط {}/{} من المواقع تستجيب"
 
-#: src/notify.rs:95
+#: src/notify.rs:109
 msgid "{} is slow"
 msgstr "{} بطيء"
 
-#: src/notify.rs:96
+#: src/notify.rs:110
 msgid "Connection check: {}."
 msgstr "فحص الاتصال: {}."
 
-#: src/notify.rs:102
+#: src/notify.rs:116
 msgid "{} was restarted"
 msgstr "أُعيد تشغيل {}"
 
-#: src/notify.rs:103
+#: src/notify.rs:117
 msgid "DPIMech restarted the engine to fix the connection."
 msgstr "أعاد DPIMech تشغيل المحرك لإصلاح الاتصال."
 
-#: src/notify.rs:190
+#: src/notify.rs:204
 msgid "Could not open {}"
 msgstr "تعذّر فتح {}"
 
-#: src/notify.rs:196
+#: src/notify.rs:210
 msgid "DPIMech is still running"
 msgstr "DPIMech ما زال يعمل"
 
-#: src/notify.rs:197
+#: src/notify.rs:211
 msgid "Profiles keep working. To stop them and quit, right-click the DPIMech icon next to the clock."
 msgstr "تواصل الملفات الشخصية عملها. لإيقافها والخروج، انقر بزر الفأرة الأيمن على أيقونة DPIMech بجانب الساعة."
 
-#: src/notify.rs:210
+#: src/notify.rs:224
 msgid "DPIMech update available"
 msgstr "يتوفر تحديث لـ DPIMech"
 
-#: src/notify.rs:211
+#: src/notify.rs:225
 msgid "Version {} is out. Settings → About shows how to get it."
 msgstr "صدر الإصدار {}. الإعدادات ← حول تُظهر كيفية الحصول عليه."
 
-#: src/notify.rs:226
+#: src/notify.rs:240
 msgid "DPIMech {} is ready"
 msgstr "DPIMech {} جاهز"
 
-#: src/notify.rs:227
+#: src/notify.rs:241
 msgid "Restart DPIMech to update: use the button at the top of the window."
 msgstr "أعد تشغيل DPIMech للتحديث: استخدم الزر أعلى النافذة."
 
-#: src/notify.rs:296
+#: src/notify.rs:310
 msgid "Starting {}"
 msgstr "جارٍ تشغيل {}"
 

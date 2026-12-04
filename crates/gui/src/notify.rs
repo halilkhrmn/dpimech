@@ -76,6 +76,20 @@ fn describe(
         ProfileStatus::Running { .. } => {
             let (old, new) = (health(before), health(Some(now)));
             let was_slow = old.as_ref().is_some_and(|h| h.slow);
+            if let Some(b) = new.as_ref().and_then(|h| h.dns_blocked.as_ref())
+                && old.as_ref().is_none_or(|o| o.dns_blocked.is_none())
+            {
+                let body = if b.redirected {
+                    tr(
+                        "Your modem or internet provider changes DNS answers. Turn on encrypted DNS in the modem; details in DPIMech under Settings → Network.",
+                    )
+                } else {
+                    tr(
+                        "No engine can get past this. Change the DNS in DPIMech under Settings → Network, or in your modem.",
+                    )
+                };
+                return Some((format!("{name}: {}", crate::convert::dns_short(b)), body));
+            }
             if let Some(h) = &new {
                 if h.advice.is_some() && old.as_ref().is_none_or(|o| o.advice.is_none()) {
                     return Some((

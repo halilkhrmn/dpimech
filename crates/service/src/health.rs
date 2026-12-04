@@ -186,6 +186,7 @@ pub async fn monitor_sites(
                 checked_unix: crate::logs::now_ms() / 1000,
                 slow: true,
                 advice: Some(OFFLINE_ADVICE.into()),
+                dns_blocked: None,
             };
             if events.send(MonitorEvent::Offline(health)).await.is_err() {
                 return;
@@ -212,6 +213,7 @@ pub async fn monitor_sites(
             checked_unix: crate::logs::now_ms() / 1000,
             slow: bad,
             advice: None,
+            dns_blocked: None,
         };
         let event = if std::mem::take(&mut first) {
             MonitorEvent::First(health, failed)

@@ -4,79 +4,83 @@ msgstr ""
 "Language: ru\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: ui/app.slint:241
+#: ui/app.slint:246
 msgid "Profiles"
 msgstr "Профили"
 
-#: ui/app.slint:246
+#: ui/app.slint:251
 msgid "Strategy Lab"
 msgstr "Лаборатория"
 
-#: ui/app.slint:251
+#: ui/app.slint:256
 msgid "Engines"
 msgstr "Движки"
 
-#: ui/app.slint:257
+#: ui/app.slint:262
 msgid "Logs"
 msgstr "Журнал"
 
-#: ui/app.slint:263
+#: ui/app.slint:268
 msgid "Settings"
 msgstr "Настройки"
 
-#: ui/app.slint:314
+#: ui/app.slint:319
 msgid "Another DPI tool is running: {}. Two tools on the same traffic break connections — close it, or turn DPIMech's profiles off."
 msgstr "Работает другой инструмент обхода DPI: {}. Два инструмента на одном трафике ломают соединения — закройте его или выключите профили DPIMech."
 
-#: ui/app.slint:322
+#: ui/app.slint:327
 msgid "Hide"
 msgstr "Скрыть"
 
-#: ui/app.slint:340
+#: ui/app.slint:345
 msgid "Also running: {}. It can get in the way of DPIMech; if sites do not open, pause or close it and try again."
 msgstr "Также запущено: {}. Это может мешать DPIMech; если сайты не открываются, приостановите или закройте его и попробуйте снова."
 
-#: ui/app.slint:365
+#: ui/app.slint:370
 msgid "DPIMech {} is ready to install."
 msgstr "DPIMech {} готов к установке."
 
-#: ui/app.slint:369
+#: ui/app.slint:374
 msgid "Restart and update"
 msgstr "Перезапустить и обновить"
 
-#: ui/app.slint:391
+#: ui/app.slint:396
 msgid "Background service is not running. Engines can't be started until it is."
 msgstr "Фоновая служба не запущена. Пока она не работает, движки нельзя запустить."
 
-#: ui/app.slint:404
+#: ui/app.slint:409
 msgid "Starting…"
 msgstr "Запуск…"
 
-#: ui/app.slint:404
+#: ui/app.slint:409
 msgid "Start the service"
 msgstr "Запустить службу"
 
-#: ui/app.slint:429
+#: ui/app.slint:434
 msgid "The background service is not running"
 msgstr "Фоновая служба не запущена"
 
-#: ui/app.slint:435
+#: ui/app.slint:440
 msgid "Profiles, engines and the Strategy Lab work through it. Start it with the button above; Logs and Settings stay available."
 msgstr "Профили, движки и Лаборатория стратегий работают через неё. Запустите её кнопкой выше; Журнал и Настройки остаются доступными."
 
-#: ui/components.slint:132
+#: ui/components.slint:134
 msgid "Edit"
 msgstr "Изменить"
 
-#: ui/components.slint:133
+#: ui/components.slint:135
 msgid "Create shortcut…"
 msgstr "Создать ярлык…"
 
-#: ui/components.slint:157
+#: ui/components.slint:159
 msgid "More actions"
 msgstr "Другие действия"
 
-#: ui/components.slint:202
+#: ui/components.slint:207
+msgid "Change DNS"
+msgstr "Сменить DNS"
+
+#: ui/components.slint:220
 msgid "Check the connection now"
 msgstr "Проверить соединение сейчас"
 
@@ -404,203 +408,203 @@ msgstr "Начать проверку"
 msgid "Results appear here, best first."
 msgstr "Результаты появятся здесь, лучшие сверху."
 
-#: ui/pages.slint:20
+#: ui/pages.slint:21
 msgid "Each profile runs one engine with one strategy."
 msgstr "Каждый профиль запускает один движок с одной стратегией."
 
-#: ui/pages.slint:23
+#: ui/pages.slint:24
 msgid "Set up something new"
 msgstr "Настроить что-то новое"
 
-#: ui/pages.slint:23
+#: ui/pages.slint:24
 msgid "Quick setup"
 msgstr "Быстрая настройка"
 
-#: ui/pages.slint:36
+#: ui/pages.slint:37
 msgid "No profiles yet"
 msgstr "Профилей пока нет"
 
-#: ui/pages.slint:37
+#: ui/pages.slint:38
 msgid "Create a profile to pick an engine, a strategy and what to route through it."
 msgstr "Создайте профиль, чтобы выбрать движок, стратегию и то, что через него пойдёт."
 
-#: ui/pages.slint:73
+#: ui/pages.slint:75
 msgid "Newest first. Engine output and service events."
 msgstr "Сначала новые. Вывод движков и события службы."
 
-#: ui/pages.slint:76
+#: ui/pages.slint:78
 msgid "Filter: profile, word or \"error\""
 msgstr "Фильтр: профиль, слово или \"error\""
 
-#: ui/pages.slint:79
+#: ui/pages.slint:81
 msgid "Clear"
 msgstr "Очистить"
 
-#: ui/pages.slint:86
+#: ui/pages.slint:88
 msgid "Detailed log"
 msgstr "Подробный журнал"
 
-#: ui/pages.slint:88
+#: ui/pages.slint:90
 msgid "Also logs every connection (site, address, how it ended) and each tested strategy. Turn it on to find out why something does not open; it makes the log much longer."
 msgstr "Также записывает каждое соединение (сайт, адрес, чем закончилось) и каждую проверенную стратегию. Включите, чтобы понять, почему что-то не открывается; журнал станет намного длиннее."
 
-#: ui/pages.slint:195
+#: ui/pages.slint:222
 msgid "Interface"
 msgstr "Интерфейс"
 
-#: ui/pages.slint:202
+#: ui/pages.slint:229
 msgid "Easy mode"
 msgstr "Простой режим"
 
-#: ui/pages.slint:204
+#: ui/pages.slint:231
 msgid "Fewer menus; the setup wizard does the work. Turn off for engines, the Strategy Lab and logs."
 msgstr "Меньше меню, всё делает мастер настройки. Выключите, чтобы видеть движки, лабораторию стратегий и журнал."
 
-#: ui/pages.slint:221
+#: ui/pages.slint:248
 msgid "Language"
 msgstr "Язык"
 
-#: ui/pages.slint:229
+#: ui/pages.slint:256
 msgid "Run the setup wizard again"
 msgstr "Снова запустить мастер настройки"
 
-#: ui/pages.slint:230
+#: ui/pages.slint:257
 msgid "Open wizard"
 msgstr "Открыть мастер"
 
-#: ui/pages.slint:236
+#: ui/pages.slint:263
 msgid "Startup"
 msgstr "Автозапуск"
 
-#: ui/pages.slint:243
+#: ui/pages.slint:270
 msgid "Start DPIMech when I sign in"
 msgstr "Запускать DPIMech при входе в систему"
 
-#: ui/pages.slint:245
+#: ui/pages.slint:272
 msgid "Starts in the tray. Profiles run only while DPIMech is open."
 msgstr "Запускается в трее. Профили работают, только пока DPIMech открыт."
 
-#: ui/pages.slint:265
+#: ui/pages.slint:292
 msgid "Log"
 msgstr "Журнал"
 
-#: ui/pages.slint:272
+#: ui/pages.slint:299
 msgid "Save the log to daily files"
 msgstr "Сохранять журнал в файлы по дням"
 
-#: ui/pages.slint:274
+#: ui/pages.slint:301
 msgid "One file per day while DPIMech is open; files older than 14 days are deleted. Even when this is off, the recent log is saved to this folder if a profile stops with an error."
 msgstr "Один файл в день, пока DPIMech открыт; файлы старше 14 дней удаляются. Даже когда это выключено, недавний журнал сохраняется в эту папку, если профиль остановился с ошибкой."
 
-#: ui/pages.slint:301
+#: ui/pages.slint:328
 msgid "Change folder…"
 msgstr "Сменить папку…"
 
-#: ui/pages.slint:302
+#: ui/pages.slint:329
 msgid "Open folder"
 msgstr "Открыть папку"
 
-#: ui/pages.slint:310
+#: ui/pages.slint:337
 msgid "Shortcuts"
 msgstr "Ярлыки"
 
-#: ui/pages.slint:317
+#: ui/pages.slint:344
 msgid "Profile shortcuts on the desktop and in the menu: {}"
 msgstr "Ярлыки профилей на рабочем столе и в меню: {}"
 
-#: ui/pages.slint:321
+#: ui/pages.slint:348
 msgid "Create one by right-clicking a profile or with its menu button. Deleting a profile removes its shortcuts."
 msgstr "Создайте его правым щелчком по профилю или кнопкой меню. При удалении профиля его ярлыки удаляются."
 
-#: ui/pages.slint:328
+#: ui/pages.slint:355
 msgid "Remove all shortcuts"
 msgstr "Удалить все ярлыки"
 
-#: ui/pages.slint:336
+#: ui/pages.slint:363
 msgid "Network"
 msgstr "Сеть"
 
-#: ui/pages.slint:342
+#: ui/pages.slint:369
 msgid "This network: {}"
 msgstr "Эта сеть: {}"
 
-#: ui/pages.slint:344
+#: ui/pages.slint:371
 msgid "DPIMech remembers which strategy works on each network and switches to it when you come back. On a new network it checks the profiles' sites and, when they do not open, tests strategies by itself (ByeDPI, SpoofDPI, tpws)."
 msgstr "DPIMech запоминает, какая стратегия работает в каждой сети, и переключается на неё, когда вы возвращаетесь. В новой сети он проверяет сайты профилей и, если они не открываются, сам пробует стратегии (ByeDPI, SpoofDPI, tpws)."
 
-#: ui/pages.slint:350
+#: ui/pages.slint:377
 msgid "DNS servers in use"
 msgstr "Используемые DNS-серверы"
 
-#: ui/pages.slint:352
+#: ui/pages.slint:379
 msgid "Not known yet (the background service tells)."
 msgstr "Пока неизвестно (сообщит фоновая служба)."
 
-#: ui/pages.slint:357
+#: ui/pages.slint:384
 msgid "Your computer asks these servers where sites are. If a site stays blocked although its profile works, these servers may be the reason: some providers answer blocked names with a wrong address. The Strategy Lab checks this."
 msgstr "Компьютер спрашивает у этих серверов, где находятся сайты. Если сайт остаётся заблокированным, хотя профиль работает, причина может быть в них: некоторые провайдеры отвечают на заблокированные имена неверным адресом. Лаборатория стратегий это проверяет."
 
-#: ui/pages.slint:373
+#: ui/pages.slint:407
 msgid "Apply"
 msgstr "Применить"
 
-#: ui/pages.slint:389
+#: ui/pages.slint:424
 msgid "Optional. Sets this service for every connected network instead of the one from your network (router or provider). DPIMech saves the previous settings and puts them back when you choose \"Your network's own\" or uninstall DPIMech. On Linux it needs systemd-resolved and uses encrypted DNS (DNS over TLS) when the server offers it."
 msgstr "Необязательно. Задаёт этот сервис для всех подключённых сетей вместо выданного вашей сетью (роутером или провайдером). DPIMech сохраняет прежние настройки и возвращает их, если выбрать \"DNS вашей сети\" или удалить DPIMech. В Linux нужен systemd-resolved; если сервер поддерживает, используется шифрованный DNS (DNS over TLS)."
 
-#: ui/pages.slint:398
+#: ui/pages.slint:433
 msgid "Background service"
 msgstr "Фоновая служба"
 
-#: ui/pages.slint:401
+#: ui/pages.slint:436
 msgid "Connected"
 msgstr "Подключено"
 
-#: ui/pages.slint:401
+#: ui/pages.slint:436
 msgid "Not running"
 msgstr "Не запущена"
 
-#: ui/pages.slint:405
+#: ui/pages.slint:440
 msgid "Install the service"
 msgstr "Установить службу"
 
-#: ui/pages.slint:411
+#: ui/pages.slint:446
 msgid "About"
 msgstr "О программе"
 
-#: ui/pages.slint:416
+#: ui/pages.slint:451
 msgid "Opens sites and apps that your internet provider blocks by running well-known open-source DPI bypass tools on your computer. It is not a VPN: your traffic still goes straight to the sites, nothing is sent through another server."
 msgstr "Открывает сайты и приложения, которые блокирует провайдер, запуская на вашем компьютере известные инструменты обхода DPI с открытым кодом. Это не VPN: трафик по-прежнему идёт напрямую на сайты, ничего не проходит через чужой сервер."
 
-#: ui/pages.slint:420
+#: ui/pages.slint:455
 msgid "Platform: {}"
 msgstr "Платформа: {}"
 
-#: ui/pages.slint:421
+#: ui/pages.slint:456
 msgid "Free software under the GNU GPL v3 or later."
 msgstr "Свободная программа под лицензией GNU GPL v3 или новее."
 
-#: ui/pages.slint:425
+#: ui/pages.slint:460
 msgid "Source code"
 msgstr "Исходный код"
 
-#: ui/pages.slint:426
+#: ui/pages.slint:461
 msgid "Report a problem"
 msgstr "Сообщить о проблеме"
 
-#: ui/pages.slint:434
+#: ui/pages.slint:469
 msgid "Download"
 msgstr "Скачать"
 
-#: ui/pages.slint:440
+#: ui/pages.slint:475
 msgid "Thanks"
 msgstr "Благодарности"
 
-#: ui/pages.slint:444
+#: ui/pages.slint:479
 msgid "DPIMech only manages these projects; the real work is theirs."
 msgstr "DPIMech только управляет этими проектами, основная работа — их."
 
-#: ui/pages.slint:457
+#: ui/pages.slint:492
 msgid "Logo, drawn by hand"
 msgstr "Логотип, нарисован вручную"
 
@@ -928,43 +932,55 @@ msgstr "1 автоперезапуск"
 msgid "{} auto-restarts"
 msgstr "автоперезапусков: {}"
 
-#: src/convert.rs:305
+#: src/convert.rs:309
 msgid "Sites not answering ({}/{})"
 msgstr "Сайты не отвечают ({}/{})"
 
-#: src/convert.rs:307
+#: src/convert.rs:311
 msgid "Slow: avg. {} ms (usually {} ms)"
 msgstr "Медленно: в среднем {} мс (обычно {} мс)"
 
-#: src/convert.rs:309
+#: src/convert.rs:313
 msgid "Only {}/{} sites answer"
 msgstr "Отвечают только {}/{} сайтов"
 
-#: src/convert.rs:316
+#: src/convert.rs:320
 msgid "Running · {}"
 msgstr "Работает · {}"
 
-#: src/convert.rs:317
+#: src/convert.rs:321
 msgid "avg. {} ms"
 msgstr "в среднем {} мс"
 
-#: src/convert.rs:425
+#: src/convert.rs:358
+msgid "DNS blocks {}"
+msgstr "DNS блокирует {}"
+
+#: src/convert.rs:368
+msgid "Your DNS is already a public service, but the answer for {} is changed on the way: your modem or internet provider redirects DNS, so choosing another service here does not help. Turn on encrypted DNS (DNS over HTTPS or DNS over TLS) in your modem's settings; on Windows 11 also in Settings → Network & internet → your connection → DNS server assignment."
+msgstr "Ваш DNS уже публичный сервис, но ответ для {} подменяется по пути: модем или интернет-провайдер перенаправляет DNS, поэтому выбор другого сервиса здесь не поможет. Включите зашифрованный DNS (DNS over HTTPS или DNS over TLS) в настройках модема; в Windows 11 также в Параметры → Сеть и Интернет → ваше подключение → Назначение DNS-сервера."
+
+#: src/convert.rs:373
+msgid "Your DNS sends {} to a wrong address: your internet provider blocks it by DNS, and no engine can get past that. Choose a DNS service below and press Apply, or change the DNS in your modem's settings."
+msgstr "Ваш DNS отправляет {} на неверный адрес: интернет-провайдер блокирует его через DNS, и ни один движок не может это обойти. Выберите DNS-сервис ниже и нажмите «Применить» или смените DNS в настройках модема."
+
+#: src/convert.rs:464
 msgid "just now"
 msgstr "только что"
 
-#: src/convert.rs:426
+#: src/convert.rs:465
 msgid "{} min"
 msgstr "{} мин"
 
-#: src/convert.rs:427
+#: src/convert.rs:466
 msgid "{} h {} min"
 msgstr "{} ч {} мин"
 
-#: src/convert.rs:439
+#: src/convert.rs:478
 msgid "Last check: {}/{} sites answered"
 msgstr "Последняя проверка: ответили {}/{} сайтов"
 
-#: src/convert.rs:445
+#: src/convert.rs:484
 msgid "(usually {} ms)"
 msgstr "(обычно {} мс)"
 
@@ -1136,67 +1152,75 @@ msgstr "Нет подключения к интернету"
 msgid "{} stopped"
 msgstr "{} остановлен"
 
-#: src/notify.rs:82
+#: src/notify.rs:83
+msgid "Your modem or internet provider changes DNS answers. Turn on encrypted DNS in the modem; details in DPIMech under Settings → Network."
+msgstr "Модем или интернет-провайдер подменяет ответы DNS. Включите зашифрованный DNS в модеме; подробности в DPIMech: Настройки → Сеть."
+
+#: src/notify.rs:87
+msgid "No engine can get past this. Change the DNS in DPIMech under Settings → Network, or in your modem."
+msgstr "Ни один движок не может это обойти. Смените DNS в DPIMech (Настройки → Сеть) или в модеме."
+
+#: src/notify.rs:96
 msgid "{} needs attention"
 msgstr "{} требует внимания"
 
-#: src/notify.rs:88
+#: src/notify.rs:102
 msgid "the sites stopped answering"
 msgstr "сайты перестали отвечать"
 
-#: src/notify.rs:90
+#: src/notify.rs:104
 msgid "{} ms instead of the usual {} ms"
 msgstr "{} мс вместо обычных {} мс"
 
-#: src/notify.rs:92
+#: src/notify.rs:106
 msgid "only {}/{} sites answer"
 msgstr "отвечают только {}/{} сайтов"
 
-#: src/notify.rs:95
+#: src/notify.rs:109
 msgid "{} is slow"
 msgstr "{} работает медленно"
 
-#: src/notify.rs:96
+#: src/notify.rs:110
 msgid "Connection check: {}."
 msgstr "Проверка соединения: {}."
 
-#: src/notify.rs:102
+#: src/notify.rs:116
 msgid "{} was restarted"
 msgstr "{} перезапущен"
 
-#: src/notify.rs:103
+#: src/notify.rs:117
 msgid "DPIMech restarted the engine to fix the connection."
 msgstr "DPIMech перезапустил движок, чтобы восстановить соединение."
 
-#: src/notify.rs:190
+#: src/notify.rs:204
 msgid "Could not open {}"
 msgstr "Не удалось открыть {}"
 
-#: src/notify.rs:196
+#: src/notify.rs:210
 msgid "DPIMech is still running"
 msgstr "DPIMech всё ещё работает"
 
-#: src/notify.rs:197
+#: src/notify.rs:211
 msgid "Profiles keep working. To stop them and quit, right-click the DPIMech icon next to the clock."
 msgstr "Профили продолжают работать. Чтобы остановить их и выйти, щёлкните правой кнопкой по значку DPIMech рядом с часами."
 
-#: src/notify.rs:210
+#: src/notify.rs:224
 msgid "DPIMech update available"
 msgstr "Доступно обновление DPIMech"
 
-#: src/notify.rs:211
+#: src/notify.rs:225
 msgid "Version {} is out. Settings → About shows how to get it."
 msgstr "Вышла версия {}. Как её получить — в Настройки → О программе."
 
-#: src/notify.rs:226
+#: src/notify.rs:240
 msgid "DPIMech {} is ready"
 msgstr "DPIMech {} готов"
 
-#: src/notify.rs:227
+#: src/notify.rs:241
 msgid "Restart DPIMech to update: use the button at the top of the window."
 msgstr "Перезапустите DPIMech, чтобы обновить: кнопка вверху окна."
 
-#: src/notify.rs:296
+#: src/notify.rs:310
 msgid "Starting {}"
 msgstr "Запуск {}"
 

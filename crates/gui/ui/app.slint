@@ -36,6 +36,9 @@ export component AppWindow inherits Window {
     in-out property <bool> dns-busy;
     in property <string> dns-error;
     callback set-dns(int);
+    /// What a profile's DNS problem means and what to do (convert::dns_problem); empty if none.
+    in property <string> dns-problem;
+    in-out property <bool> show-dns;
     in property <string> os-name;
     /// Flipped by the app to have the whole window drawn again (main.rs, repaint_after_restore).
     in property <bool> repaint;
@@ -450,6 +453,10 @@ export component AppWindow inherits Window {
                 toggle-profile(id, on) => { root.toggle-profile(id, on); }
                 check-profile(id) => { root.check-profile(id); }
                 shortcut-profile(id) => { root.open-shortcut(id); }
+                fix-dns => {
+                    root.show-dns = true;
+                    page = Page.settings;
+                }
             }
             if service-connected && page == Page.editor: ProfileEditorPage {
                 draft <=> root.draft;
@@ -526,6 +533,8 @@ export component AppWindow inherits Window {
                 dns-busy <=> dns-busy;
                 dns-error: dns-error;
                 set-dns(i) => { root.set-dns(i); }
+                dns-problem: dns-problem;
+                show-dns <=> root.show-dns;
                 os-name: os-name;
                 start-with-windows: start-with-windows;
                 set-autostart(on) => { root.set-autostart(on); }
