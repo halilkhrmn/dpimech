@@ -3,6 +3,10 @@
 User-facing changes per version. The app shows the new entries once after an update ("What's new"),
 and the release page on GitHub uses the English text. Translations: tr.md, ru.md, fa.md, ar.md.
 
+## 0.4.11
+- Windows: context menus work again: Cut / Copy / Paste in text fields and the ⋯ menu on profile cards (clicking an item did nothing). They now follow the app's language.
+- Profile cards show the whole name and status when you point at a text that is cut off.
+
 ## 0.4.10
 - The Strategy Lab leaves out sites that your DNS sends to a wrong address (no strategy can open those) and says so at the top, with a "Change DNS" button. Before, every strategy failed on them and the result was "no strategy opened any of the sites". If the DNS gets every site wrong, the test does not run at all; the setup wizard explains the same instead of "try another engine".
 - The DNS warning names all affected sites in one log line instead of one line per site.

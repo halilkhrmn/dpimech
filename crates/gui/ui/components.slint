@@ -150,6 +150,8 @@ export component ProfileCard inherits Rectangle {
                 vertical-alignment: center;
                 overflow: elide;
                 horizontal-stretch: 1;
+                // Long names and status lines are cut on the card: the whole text on hover.
+                Tooltip { text: @markdown("\{item.name}"); }
             }
             more := Rectangle {
                 width: 28px;
@@ -194,6 +196,7 @@ export component ProfileCard inherits Rectangle {
                 overflow: elide;
                 vertical-alignment: center;
                 horizontal-stretch: 1;
+                Tooltip { text: @markdown("\{item.status-text}"); }
             }
             if item.dns-problem: Rectangle {
                 width: fix-text.preferred-width + 12px;

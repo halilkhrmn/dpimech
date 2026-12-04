@@ -72,15 +72,15 @@ msgstr "Изменить"
 msgid "Create shortcut…"
 msgstr "Создать ярлык…"
 
-#: ui/components.slint:159
+#: ui/components.slint:161
 msgid "More actions"
 msgstr "Другие действия"
 
-#: ui/components.slint:207
+#: ui/components.slint:210
 msgid "Change DNS"
 msgstr "Сменить DNS"
 
-#: ui/components.slint:220
+#: ui/components.slint:223
 msgid "Check the connection now"
 msgstr "Проверить соединение сейчас"
 
@@ -1024,6 +1024,30 @@ msgstr "Локальный прокси"
 msgid "Open with proxy"
 msgstr "Открыть через прокси"
 
+#: src/i18n.rs (EXTRA_TEXTS)
+msgid "Undo"
+msgstr "Отменить"
+
+#: src/i18n.rs (EXTRA_TEXTS)
+msgid "Redo"
+msgstr "Повторить"
+
+#: src/i18n.rs (EXTRA_TEXTS)
+msgid "Cut"
+msgstr "Вырезать"
+
+#: src/i18n.rs (EXTRA_TEXTS)
+msgid "Copy"
+msgstr "Копировать"
+
+#: src/i18n.rs (EXTRA_TEXTS)
+msgid "Paste"
+msgstr "Вставить"
+
+#: src/i18n.rs (EXTRA_TEXTS)
+msgid "Select All"
+msgstr "Выделить всё"
+
 #: src/labui.rs:52
 msgid "ISP not detected"
 msgstr "Провайдер не определён"
@@ -1144,43 +1168,43 @@ msgstr "Профиль остановился сразу после запуск
 msgid "The profile is taking too long to start. The Logs page in DPIMech shows why."
 msgstr "Профиль запускается слишком долго. Причину покажет страница «Журнал» в DPIMech."
 
-#: src/main.rs:147
+#: src/main.rs:158
 msgid "The background service is not running."
 msgstr "Фоновая служба не запущена."
 
-#: src/main.rs:461
+#: src/main.rs:472
 msgid "Folder for DPIMech log files"
 msgstr "Папка для файлов журнала DPIMech"
 
-#: src/main.rs:524
+#: src/main.rs:537
 msgid "The link could not be opened. The report is saved as {}: send it by e-mail to {} or attach it to an issue on GitHub ({})."
 msgstr "Не удалось открыть ссылку. Отчёт сохранён как {}: отправьте его по почте на {} или приложите к issue на GitHub ({})."
 
-#: src/main.rs:530
+#: src/main.rs:543
 msgid "The link could not be opened. Please send the report by e-mail to {} or open an issue on GitHub ({})."
 msgstr "Не удалось открыть ссылку. Отправьте отчёт по почте на {} или создайте issue на GitHub ({})."
 
-#: src/main.rs:681
+#: src/main.rs:694
 msgid "The service is installed. Connecting…"
 msgstr "Служба установлена. Подключение…"
 
-#: src/main.rs:682
+#: src/main.rs:695
 msgid "Installing the service failed: {}"
 msgstr "Не удалось установить службу: {}"
 
-#: src/main.rs:696
+#: src/main.rs:709
 msgid "Installing… confirm the prompt. DPIMech connects by itself when the service is ready."
 msgstr "Установка… подтвердите запрос. DPIMech подключится сам, когда служба будет готова."
 
-#: src/main.rs:698
+#: src/main.rs:711
 msgid "Could not start the installer: {}"
 msgstr "Не удалось запустить установку: {}"
 
-#: src/main.rs:773
+#: src/main.rs:786
 msgid "Downloading online lists…"
 msgstr "Загрузка онлайн-списков…"
 
-#: src/main.rs:971
+#: src/main.rs:984
 msgid "Your network's own (no change)"
 msgstr "DNS вашей сети (без изменений)"
 

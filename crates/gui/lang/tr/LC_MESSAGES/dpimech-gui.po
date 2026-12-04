@@ -72,15 +72,15 @@ msgstr "Düzenle"
 msgid "Create shortcut…"
 msgstr "Kısayol oluştur…"
 
-#: ui/components.slint:159
+#: ui/components.slint:161
 msgid "More actions"
 msgstr "Diğer işlemler"
 
-#: ui/components.slint:207
+#: ui/components.slint:210
 msgid "Change DNS"
 msgstr "DNS'i değiştir"
 
-#: ui/components.slint:220
+#: ui/components.slint:223
 msgid "Check the connection now"
 msgstr "Bağlantıyı şimdi kontrol et"
 
@@ -1024,6 +1024,30 @@ msgstr "Yerel proxy"
 msgid "Open with proxy"
 msgstr "Proxy ayarıyla aç"
 
+#: src/i18n.rs (EXTRA_TEXTS)
+msgid "Undo"
+msgstr "Geri al"
+
+#: src/i18n.rs (EXTRA_TEXTS)
+msgid "Redo"
+msgstr "Yinele"
+
+#: src/i18n.rs (EXTRA_TEXTS)
+msgid "Cut"
+msgstr "Kes"
+
+#: src/i18n.rs (EXTRA_TEXTS)
+msgid "Copy"
+msgstr "Kopyala"
+
+#: src/i18n.rs (EXTRA_TEXTS)
+msgid "Paste"
+msgstr "Yapıştır"
+
+#: src/i18n.rs (EXTRA_TEXTS)
+msgid "Select All"
+msgstr "Tümünü seç"
+
 #: src/labui.rs:52
 msgid "ISP not detected"
 msgstr "İnternet sağlayıcısı bulunmadı"
@@ -1144,43 +1168,43 @@ msgstr "Profil başlar başlamaz durdu. Nedenini DPIMech'teki Kayıtlar sayfası
 msgid "The profile is taking too long to start. The Logs page in DPIMech shows why."
 msgstr "Profilin başlaması çok uzun sürüyor. Nedenini DPIMech'teki Kayıtlar sayfası gösterir."
 
-#: src/main.rs:147
+#: src/main.rs:158
 msgid "The background service is not running."
 msgstr "Arka plan servisi çalışmıyor."
 
-#: src/main.rs:461
+#: src/main.rs:472
 msgid "Folder for DPIMech log files"
 msgstr "DPIMech kayıt dosyaları için klasör"
 
-#: src/main.rs:524
+#: src/main.rs:537
 msgid "The link could not be opened. The report is saved as {}: send it by e-mail to {} or attach it to an issue on GitHub ({})."
 msgstr "Bağlantı açılamadı. Rapor {} olarak kaydedildi: e-postayla {} adresine gönderin ya da GitHub'da bir issue'ya ekleyin ({})."
 
-#: src/main.rs:530
+#: src/main.rs:543
 msgid "The link could not be opened. Please send the report by e-mail to {} or open an issue on GitHub ({})."
 msgstr "Bağlantı açılamadı. Lütfen raporu e-postayla {} adresine gönderin ya da GitHub'da bir issue açın ({})."
 
-#: src/main.rs:681
+#: src/main.rs:694
 msgid "The service is installed. Connecting…"
 msgstr "Servis kuruldu. Bağlanılıyor…"
 
-#: src/main.rs:682
+#: src/main.rs:695
 msgid "Installing the service failed: {}"
 msgstr "Servis kurulamadı: {}"
 
-#: src/main.rs:696
+#: src/main.rs:709
 msgid "Installing… confirm the prompt. DPIMech connects by itself when the service is ready."
 msgstr "Kuruluyor… izin penceresini onayla. Servis hazır olunca DPIMech kendiliğinden bağlanır."
 
-#: src/main.rs:698
+#: src/main.rs:711
 msgid "Could not start the installer: {}"
 msgstr "Kurulum başlatılamadı: {}"
 
-#: src/main.rs:773
+#: src/main.rs:786
 msgid "Downloading online lists…"
 msgstr "Çevrimiçi listeler indiriliyor…"
 
-#: src/main.rs:971
+#: src/main.rs:984
 msgid "Your network's own (no change)"
 msgstr "Ağının kendi DNS'i (değiştirme)"
 

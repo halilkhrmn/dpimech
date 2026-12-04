@@ -47,6 +47,13 @@ pub const EXTRA_TEXTS: &[&str] = &[
     "System-wide",
     "Local proxy",
     "Open with proxy",
+    // Slint's own text fields' context menu (std-widgets), translated through our catalogs.
+    "Undo",
+    "Redo",
+    "Cut",
+    "Copy",
+    "Paste",
+    "Select All",
 ];
 
 static CURRENT: RwLock<Option<HashMap<String, String>>> = RwLock::new(None);

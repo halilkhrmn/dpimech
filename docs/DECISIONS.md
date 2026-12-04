@@ -549,3 +549,18 @@ next to the address everywhere, because coins sent on another network are lost. 
   sight) with "Change DNS" (same as the card's: Settings, DNS row outlined). If every site is left out the
   test does not run; the wizard shows the same note instead of "try another engine".
 - The DNS warning is one log line naming all affected sites; per-site details in the detailed log.
+
+## 64. Slint draws its own context menus on Windows and macOS (2026-12-05)
+
+- A user's report (0.4.10, Windows 10): Cut / Copy / Paste in text fields and the ⋯ menu on profile cards opened
+  but no item did anything, and they were in English. Slint shows context menus as native menus through `muda`
+  on Windows and macOS. `muda` hands every menu click to a single handler set once (`OnceCell`); the tray sets
+  its handler at start, so Slint's own (set lazily, at the first native menu) never took effect and its clicks
+  reached the tray, which ignored them.
+- `SLINT_NO_MUDA=1` (set at the very start of `main`, Windows and macOS) makes Slint draw its menus itself, as on
+  Linux: the tray keeps `muda` to itself, the menus work and use our catalogs (Slint's `Undo` / `Redo` / `Cut` /
+  `Copy` / `Paste` / `Select All` are in `EXTRA_TEXTS`). Forwarding Slint's events from the tray handler was not
+  possible: Slint's event type is private.
+- Cut-off card name and status show in full in a `Tooltip` (Slint 1.18 built-in; `@markdown("\{…}")` because it
+  takes styled text).
+

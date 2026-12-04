@@ -72,15 +72,15 @@ msgstr "ویرایش"
 msgid "Create shortcut…"
 msgstr "ساخت میان‌بر…"
 
-#: ui/components.slint:159
+#: ui/components.slint:161
 msgid "More actions"
 msgstr "کارهای بیشتر"
 
-#: ui/components.slint:207
+#: ui/components.slint:210
 msgid "Change DNS"
 msgstr "تغییر DNS"
 
-#: ui/components.slint:220
+#: ui/components.slint:223
 msgid "Check the connection now"
 msgstr "اکنون اتصال را بررسی کن"
 
@@ -1024,6 +1024,30 @@ msgstr "پراکسی محلی"
 msgid "Open with proxy"
 msgstr "باز کردن با پراکسی"
 
+#: src/i18n.rs (EXTRA_TEXTS)
+msgid "Undo"
+msgstr "واگرد"
+
+#: src/i18n.rs (EXTRA_TEXTS)
+msgid "Redo"
+msgstr "از نو"
+
+#: src/i18n.rs (EXTRA_TEXTS)
+msgid "Cut"
+msgstr "برش"
+
+#: src/i18n.rs (EXTRA_TEXTS)
+msgid "Copy"
+msgstr "کپی"
+
+#: src/i18n.rs (EXTRA_TEXTS)
+msgid "Paste"
+msgstr "چسباندن"
+
+#: src/i18n.rs (EXTRA_TEXTS)
+msgid "Select All"
+msgstr "انتخاب همه"
+
 #: src/labui.rs:52
 msgid "ISP not detected"
 msgstr "ارائه‌دهنده تشخیص داده نشده"
@@ -1144,43 +1168,43 @@ msgstr "پروفایل بلافاصله پس از شروع متوقف شد. صف
 msgid "The profile is taking too long to start. The Logs page in DPIMech shows why."
 msgstr "شروع پروفایل بیش از حد طول می‌کشد. صفحهٔ گزارش‌ها در DPIMech علت را نشان می‌دهد."
 
-#: src/main.rs:147
+#: src/main.rs:158
 msgid "The background service is not running."
 msgstr "سرویس پس‌زمینه اجرا نمی‌شود."
 
-#: src/main.rs:461
+#: src/main.rs:472
 msgid "Folder for DPIMech log files"
 msgstr "پوشهٔ فایل‌های گزارش DPIMech"
 
-#: src/main.rs:524
+#: src/main.rs:537
 msgid "The link could not be opened. The report is saved as {}: send it by e-mail to {} or attach it to an issue on GitHub ({})."
 msgstr "پیوند باز نشد. گزارش با نام {} ذخیره شد: آن را با ایمیل به {} بفرستید یا به یک issue در GitHub پیوست کنید ({})."
 
-#: src/main.rs:530
+#: src/main.rs:543
 msgid "The link could not be opened. Please send the report by e-mail to {} or open an issue on GitHub ({})."
 msgstr "پیوند باز نشد. لطفاً گزارش را با ایمیل به {} بفرستید یا یک issue در GitHub باز کنید ({})."
 
-#: src/main.rs:681
+#: src/main.rs:694
 msgid "The service is installed. Connecting…"
 msgstr "سرویس نصب شد. در حال اتصال…"
 
-#: src/main.rs:682
+#: src/main.rs:695
 msgid "Installing the service failed: {}"
 msgstr "نصب سرویس ناموفق بود: {}"
 
-#: src/main.rs:696
+#: src/main.rs:709
 msgid "Installing… confirm the prompt. DPIMech connects by itself when the service is ready."
 msgstr "در حال نصب… پنجرهٔ تأیید را بپذیرید. DPIMech وقتی سرویس آماده شد خودش وصل می‌شود."
 
-#: src/main.rs:698
+#: src/main.rs:711
 msgid "Could not start the installer: {}"
 msgstr "اجرای نصب‌کننده ممکن نشد: {}"
 
-#: src/main.rs:773
+#: src/main.rs:786
 msgid "Downloading online lists…"
 msgstr "در حال دانلود فهرست‌های آنلاین…"
 
-#: src/main.rs:971
+#: src/main.rs:984
 msgid "Your network's own (no change)"
 msgstr "DNS خود شبکه (بدون تغییر)"
 

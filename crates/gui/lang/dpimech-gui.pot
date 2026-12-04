@@ -69,15 +69,15 @@ msgstr ""
 msgid "Create shortcut…"
 msgstr ""
 
-#: ui/components.slint:159
+#: ui/components.slint:161
 msgid "More actions"
 msgstr ""
 
-#: ui/components.slint:207
+#: ui/components.slint:210
 msgid "Change DNS"
 msgstr ""
 
-#: ui/components.slint:220
+#: ui/components.slint:223
 msgid "Check the connection now"
 msgstr ""
 
@@ -1021,6 +1021,30 @@ msgstr ""
 msgid "Open with proxy"
 msgstr ""
 
+#: src/i18n.rs (EXTRA_TEXTS)
+msgid "Undo"
+msgstr ""
+
+#: src/i18n.rs (EXTRA_TEXTS)
+msgid "Redo"
+msgstr ""
+
+#: src/i18n.rs (EXTRA_TEXTS)
+msgid "Cut"
+msgstr ""
+
+#: src/i18n.rs (EXTRA_TEXTS)
+msgid "Copy"
+msgstr ""
+
+#: src/i18n.rs (EXTRA_TEXTS)
+msgid "Paste"
+msgstr ""
+
+#: src/i18n.rs (EXTRA_TEXTS)
+msgid "Select All"
+msgstr ""
+
 #: src/labui.rs:52
 msgid "ISP not detected"
 msgstr ""
@@ -1141,43 +1165,43 @@ msgstr ""
 msgid "The profile is taking too long to start. The Logs page in DPIMech shows why."
 msgstr ""
 
-#: src/main.rs:147
+#: src/main.rs:158
 msgid "The background service is not running."
 msgstr ""
 
-#: src/main.rs:461
+#: src/main.rs:472
 msgid "Folder for DPIMech log files"
 msgstr ""
 
-#: src/main.rs:524
+#: src/main.rs:537
 msgid "The link could not be opened. The report is saved as {}: send it by e-mail to {} or attach it to an issue on GitHub ({})."
 msgstr ""
 
-#: src/main.rs:530
+#: src/main.rs:543
 msgid "The link could not be opened. Please send the report by e-mail to {} or open an issue on GitHub ({})."
 msgstr ""
 
-#: src/main.rs:681
+#: src/main.rs:694
 msgid "The service is installed. Connecting…"
 msgstr ""
 
-#: src/main.rs:682
+#: src/main.rs:695
 msgid "Installing the service failed: {}"
 msgstr ""
 
-#: src/main.rs:696
+#: src/main.rs:709
 msgid "Installing… confirm the prompt. DPIMech connects by itself when the service is ready."
 msgstr ""
 
-#: src/main.rs:698
+#: src/main.rs:711
 msgid "Could not start the installer: {}"
 msgstr ""
 
-#: src/main.rs:773
+#: src/main.rs:786
 msgid "Downloading online lists…"
 msgstr ""
 
-#: src/main.rs:971
+#: src/main.rs:984
 msgid "Your network's own (no change)"
 msgstr ""
 

@@ -41,6 +41,17 @@ slint::include_modules!();
 
 fn main() -> anyhow::Result<()> {
     crash::install();
+    // Slint shows context menus (text fields' Cut / Copy / Paste, a card's ⋯ menu) as native
+    // menus through `muda` on Windows and macOS. `muda` delivers every menu click to one handler,
+    // the first one set, and the tray sets its own at start: Slint's clicks went to the tray and
+    // were dropped (a user's report: no menu item worked, and they were not translated). Slint
+    // drawing its menus itself, as on Linux, keeps them working and translated. Set before Slint
+    // starts and before any other thread exists.
+    #[cfg(any(windows, target_os = "macos"))]
+    // SAFETY: the only thread so far; nothing reads the environment concurrently.
+    unsafe {
+        std::env::set_var("SLINT_NO_MUDA", "1");
+    }
     // A profile shortcut: a small progress window, no tray, no single-instance lock.
     let args: Vec<String> = std::env::args().collect();
     #[cfg(target_os = "linux")]

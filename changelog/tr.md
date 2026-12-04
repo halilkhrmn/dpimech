@@ -1,5 +1,9 @@
 # Değişiklikler
 
+## 0.4.11
+- Windows: sağ tık menüleri yeniden çalışıyor: metin kutularında Kes / Kopyala / Yapıştır ve profil kartlarındaki ⋯ menüsü (bir öğeye tıklamak hiçbir şey yapmıyordu). Artık uygulamanın dilini de kullanıyorlar.
+- Profil kartları, kesilen bir metnin üzerine gelindiğinde adın ve durumun tamamını gösteriyor.
+
 ## 0.4.10
 - Strateji Laboratuvarı, DNS'inizin yanlış adrese gönderdiği siteleri (hiçbir strateji bunları açamaz) testten çıkarıyor ve bunu sayfanın üstünde "DNS'i değiştir" düğmesiyle söylüyor. Önceden her strateji bu sitelerde başarısız oluyor ve sonuç "hiçbir strateji siteleri açmadı" çıkıyordu. DNS her siteye yanlış adres veriyorsa test hiç çalışmıyor; kurulum sihirbazı da "başka bir motor deneyin" yerine aynı açıklamayı yapıyor.
 - DNS uyarısı etkilenen bütün siteleri her site için ayrı satır yerine tek günlük satırında sayıyor.
