@@ -434,11 +434,46 @@ impl Supervisor {
                 .map(|p| p.id.clone())
                 .collect()
         };
+        // Several profiles may start with the app while only one can handle the same traffic (a
+        // user's report: three system-wide zapret profiles, an ERROR for each of the others at
+        // every start). That is expected, not a failure: one line saying which ones waited.
+        let mut waiting: Vec<(String, String)> = Vec::new();
         for id in ids {
+            let conflict = {
+                let state = self.state.lock().await;
+                state
+                    .config
+                    .profiles
+                    .iter()
+                    .find(|p| p.id == id)
+                    .and_then(|p| find_conflict(&state, p).map(|c| (p.name.clone(), c)))
+            };
+            if let Some(found) = conflict {
+                waiting.push(found);
+                continue;
+            }
             if let Err(e) = self.start(&id).await {
                 self.logs
                     .error(SERVICE_SOURCE, format!("autostart failed: {e:#}"));
             }
+        }
+        // One line per profile they wait for (usually just one).
+        let mut running: Vec<&str> = waiting.iter().map(|(_, r)| r.as_str()).collect();
+        running.sort_unstable();
+        running.dedup();
+        for blocker in running {
+            let names: Vec<&str> = waiting
+                .iter()
+                .filter(|(_, r)| r == blocker)
+                .map(|(n, _)| n.as_str())
+                .collect();
+            self.logs.info(
+                SERVICE_SOURCE,
+                format!(
+                    "not started with the app: {} — \"{blocker}\" already handles the same traffic, and only one can at a time",
+                    names.join(", ")
+                ),
+            );
         }
     }
 
@@ -998,7 +1033,7 @@ impl Supervisor {
                                     // A site the DNS sends to the wrong address cannot open
                                     // through any engine; the card says so and where to fix it.
                                     if !failed.is_empty() {
-                                        dns_blocked = crate::dnscheck::log_mismatches(&self.logs, name, &failed).await;
+                                        dns_blocked = crate::dnscheck::log_mismatches(&self.logs, name, &failed).await.into_iter().next();
                                         dns_hosts = failed;
                                     }
                                 }

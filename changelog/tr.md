@@ -1,5 +1,13 @@
 # Değişiklikler
 
+## 0.4.10
+- Strateji Laboratuvarı, DNS'inizin yanlış adrese gönderdiği siteleri (hiçbir strateji bunları açamaz) testten çıkarıyor ve bunu sayfanın üstünde "DNS'i değiştir" düğmesiyle söylüyor. Önceden her strateji bu sitelerde başarısız oluyor ve sonuç "hiçbir strateji siteleri açmadı" çıkıyordu. DNS her siteye yanlış adres veriyorsa test hiç çalışmıyor; kurulum sihirbazı da "başka bir motor deneyin" yerine aynı açıklamayı yapıyor.
+- DNS uyarısı etkilenen bütün siteleri her site için ayrı satır yerine tek günlük satırında sayıyor.
+- Uygulama servise bağlanırken yazılan günlük satırları artık iki kez görünmüyor.
+- Uygulamayla birlikte başlayan ama aynı trafiği zaten yöneten bir profilin yanında çalışamayan profiller, her biri için ayrı hata yerine tek satırla belirtiliyor.
+- Strateji Laboratuvarı'ndaki "En az bir site seçin" mesajı artık çevriliyor.
+- Windows: "Sorun bildir" penceresindeki "E-postayla gönder" ve "GitHub'da issue aç" düğmeleri yeniden e-posta programını ve tarayıcıyı açıyor (Belgeler klasörünü açıyorlardı). Bir bağlantı açılamazsa DPIMech raporun nereye kaydedildiğini ve nereye gönderileceğini söylüyor.
+
 ## 0.4.9
 - Windows: pencere simge durumundan ya da tepsiden geri geldiğinde tamamen yeniden çiziliyor (bazı bölümler eski kalıyor, pencere saydam görünebiliyor ve fare üzerine gelince düğmeler değişmiş gibi oluyordu).
 - DNS'inizin yanlış adrese gönderdiği bir site (hiçbir motorun aşamadığı DNS engeli) artık profil kartında gösteriliyor; bir bildirim geliyor ve "DNS'i değiştir" düğmesi sizi DNS ayarına götürüyor. DNS'iniz zaten herkese açık bir servisse, modemin ya da operatörün DNS'i yönlendirdiğini ve çözümün modemde şifreli DNS olduğunu açıklıyor. DPIMech böyle bir site için motoru artık yeniden başlatmıyor; DNS düzelince uyarı kendiliğinden kalkıyor.

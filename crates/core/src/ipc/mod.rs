@@ -178,6 +178,12 @@ pub enum Event {
     LabFinished {
         cancelled: bool,
         error: Option<String>,
+        /// Sites left out because the DNS sends them to a wrong address (no strategy can open
+        /// them); `dns_redirected`: the DNS in use is already public (see `DnsBlocked`).
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        dns_blocked: Vec<String>,
+        #[serde(default)]
+        dns_redirected: bool,
     },
     ProfileStatus {
         id: String,

@@ -13,24 +13,15 @@ use dpimech_core::model::DnsBlocked;
 
 use crate::logs::LogBus;
 
-/// Enough to cover a pack's main names without slowing the Lab down.
-const MAX_HOSTS: usize = 4;
+/// A Lab test covers a whole pack (Discord + Roblox + … is easily 17 names); all are asked at once.
+const MAX_HOSTS: usize = 32;
 const TIMEOUT: Duration = Duration::from_secs(4);
 
-/// Logs one line per checked host: a warning when the answers point at different networks,
-/// otherwise a detailed-log line. Returns the first site found blocked.
-pub async fn log_mismatches(
-    logs: &Arc<LogBus>,
-    source: &str,
-    hosts: &[String],
-) -> Option<DnsBlocked> {
+/// Compares every host and logs one warning naming the blocked ones (the details of each, and the
+/// ones that match, in the detailed log). Returns the blocked sites, in the order given.
+pub async fn log_mismatches(logs: &Arc<LogBus>, source: &str, hosts: &[String]) -> Vec<DnsBlocked> {
     let (redirected, results) = compare(hosts).await;
-    let advice = if redirected {
-        "your DNS is already a public service, so the modem or provider redirects DNS on the way; turn on encrypted DNS (DNS over HTTPS / TLS) in the modem, or in Windows 11's network settings"
-    } else {
-        "your provider may block it by DNS; choose a DNS service in Settings → Network (or in the modem)"
-    };
-    let mut first = None;
+    let mut blocked = Vec::new();
     for (name, system, doh) in results {
         let Some(doh) = doh else {
             logs.debug(source, || {
@@ -38,30 +29,49 @@ pub async fn log_mismatches(
             });
             continue;
         };
-        let line = match &system {
-            None => format!(
-                "DNS: {name} does not resolve with your DNS, but does with 1.1.1.1 ({}) — {advice}",
-                list(&doh)
-            ),
-            Some(sys) if different_networks(sys, &doh) => format!(
-                "DNS: {name} → {} with your DNS, {} with 1.1.1.1 — if it stays blocked, {advice}",
-                list(sys),
-                list(&doh)
-            ),
-            Some(sys) => {
+        match &system {
+            Some(sys) if !different_networks(sys, &doh) => {
                 logs.debug(source, || {
                     format!("DNS: {name} → {} (matches 1.1.1.1)", list(sys))
                 });
                 continue;
             }
-        };
-        logs.warn(source, line);
-        first.get_or_insert_with(|| DnsBlocked {
-            host: name.clone(),
+            Some(sys) => logs.debug(source, || {
+                format!(
+                    "DNS: {name} → {} with your DNS, {} with 1.1.1.1",
+                    list(sys),
+                    list(&doh)
+                )
+            }),
+            None => logs.debug(source, || {
+                format!(
+                    "DNS: {name} does not resolve with your DNS, but does with 1.1.1.1 ({})",
+                    list(&doh)
+                )
+            }),
+        }
+        blocked.push(DnsBlocked {
+            host: name,
             redirected,
         });
     }
-    first
+    if !blocked.is_empty() {
+        let advice = if redirected {
+            "your DNS is already a public service, so the modem or provider redirects DNS on the way: no engine can open these; turn on encrypted DNS (DNS over HTTPS / TLS) in the modem, or in Windows 11's network settings"
+        } else {
+            "your provider blocks them by DNS: no engine can open these; choose a DNS service in Settings → Network (or in the modem)"
+        };
+        let names: Vec<&str> = blocked.iter().map(|b| b.host.as_str()).collect();
+        logs.warn(
+            source,
+            format!(
+                "DNS: {} site(s) get a wrong address or none from your DNS ({}) — {advice}",
+                names.len(),
+                names.join(", ")
+            ),
+        );
+    }
+    blocked
 }
 
 /// The same comparison without log lines: re-checked while a profile shows a DNS problem.

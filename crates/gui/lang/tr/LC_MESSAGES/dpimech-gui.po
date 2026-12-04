@@ -4,63 +4,63 @@ msgstr ""
 "Language: tr\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: ui/app.slint:246
+#: ui/app.slint:247
 msgid "Profiles"
 msgstr "Profiller"
 
-#: ui/app.slint:251
+#: ui/app.slint:252
 msgid "Strategy Lab"
 msgstr "Strateji Laboratuvarı"
 
-#: ui/app.slint:256
+#: ui/app.slint:257
 msgid "Engines"
 msgstr "Motorlar"
 
-#: ui/app.slint:262
+#: ui/app.slint:263
 msgid "Logs"
 msgstr "Kayıtlar"
 
-#: ui/app.slint:268
+#: ui/app.slint:269
 msgid "Settings"
 msgstr "Ayarlar"
 
-#: ui/app.slint:319
+#: ui/app.slint:320
 msgid "Another DPI tool is running: {}. Two tools on the same traffic break connections — close it, or turn DPIMech's profiles off."
 msgstr "Başka bir DPI aracı çalışıyor: {}. Aynı trafikte iki araç bağlantıları bozar — onu kapat ya da DPIMech profillerini kapat."
 
-#: ui/app.slint:327
+#: ui/app.slint:328
 msgid "Hide"
 msgstr "Gizle"
 
-#: ui/app.slint:345
+#: ui/app.slint:346
 msgid "Also running: {}. It can get in the way of DPIMech; if sites do not open, pause or close it and try again."
 msgstr "Ayrıca çalışıyor: {}. DPIMech'in işine karışabilir; siteler açılmazsa onu duraklat ya da kapat ve tekrar dene."
 
-#: ui/app.slint:370
+#: ui/app.slint:371
 msgid "DPIMech {} is ready to install."
 msgstr "DPIMech {} kurulmaya hazır."
 
-#: ui/app.slint:374
+#: ui/app.slint:375
 msgid "Restart and update"
 msgstr "Yeniden başlat ve güncelle"
 
-#: ui/app.slint:396
+#: ui/app.slint:397
 msgid "Background service is not running. Engines can't be started until it is."
 msgstr "Arka plan servisi çalışmıyor. Servis çalışmadan motorlar başlatılamaz."
 
-#: ui/app.slint:409
+#: ui/app.slint:410
 msgid "Starting…"
 msgstr "Başlıyor…"
 
-#: ui/app.slint:409
+#: ui/app.slint:410
 msgid "Start the service"
 msgstr "Servisi başlat"
 
-#: ui/app.slint:434
+#: ui/app.slint:435
 msgid "The background service is not running"
 msgstr "Arka plan servisi çalışmıyor"
 
-#: ui/app.slint:440
+#: ui/app.slint:441
 msgid "Profiles, engines and the Strategy Lab work through it. Start it with the button above; Logs and Settings stay available."
 msgstr "Profiller, motorlar ve Strateji Laboratuvarı onun üzerinden çalışır. Yukarıdaki düğmeyle başlat; Kayıtlar ve Ayarlar açık kalır."
 
@@ -372,39 +372,39 @@ msgstr "İstisna eklendi"
 msgid "Use"
 msgstr "Kullan"
 
-#: ui/lab.slint:153
+#: ui/lab.slint:156
 msgid "Finds the settings that work on your connection by trying them on real sites."
 msgstr "Ayarları gerçek sitelerde deneyerek bağlantında çalışanları bulur."
 
-#: ui/lab.slint:179
+#: ui/lab.slint:196
 msgid "Detect my ISP"
 msgstr "İnternet sağlayıcımı bul"
 
-#: ui/lab.slint:187
+#: ui/lab.slint:204
 msgid "Sites"
 msgstr "Siteler"
 
-#: ui/lab.slint:219
+#: ui/lab.slint:236
 msgid "Other sites, e.g. example.com, another.org"
 msgstr "Diğer siteler, örn. example.com, another.org"
 
-#: ui/lab.slint:226
+#: ui/lab.slint:243
 msgid "Strategies"
 msgstr "Stratejiler"
 
-#: ui/lab.slint:229
+#: ui/lab.slint:246
 msgid "Update online lists"
 msgstr "Çevrimiçi listeleri güncelle"
 
-#: ui/lab.slint:233
+#: ui/lab.slint:250
 msgid "Tries per site"
 msgstr "Site başına deneme"
 
-#: ui/lab.slint:247
+#: ui/lab.slint:264
 msgid "Start test"
 msgstr "Testi başlat"
 
-#: ui/lab.slint:288
+#: ui/lab.slint:305
 msgid "Results appear here, best first."
 msgstr "Sonuçlar burada görünür, en iyisi en üstte."
 
@@ -812,55 +812,55 @@ msgstr "DPIMech yalnızca sisteme ya da sana ait olan ve diğer kullanıcıları
 msgid "the menu entry has no command"
 msgstr "menü girdisinde komut yok"
 
-#: src/bridge.rs:75
+#: src/bridge.rs:81
 msgid "Start it with: dpimech-service run"
 msgstr "Şununla başlat: dpimech-service run"
 
-#: src/bridge.rs:98
+#: src/bridge.rs:104
 msgid "Version {} · data in {}"
 msgstr "Sürüm {} · veriler: {}"
 
-#: src/bridge.rs:195
+#: src/bridge.rs:217
 msgid "Could not update: {}"
 msgstr "Güncellenemedi: {}"
 
-#: src/bridge.rs:210
+#: src/bridge.rs:232
 msgid "You have the latest version ({})."
 msgstr "En son sürümü kullanıyorsun ({})."
 
-#: src/bridge.rs:213
+#: src/bridge.rs:235
 msgid "Could not check for updates: {}"
 msgstr "Güncellemeler kontrol edilemedi: {}"
 
-#: src/bridge.rs:288
+#: src/bridge.rs:310
 msgid "Could not load strategies: {}"
 msgstr "Stratejiler yüklenemedi: {}"
 
-#: src/bridge.rs:300
+#: src/bridge.rs:322
 msgid "ISP lookup failed: {}"
 msgstr "İnternet sağlayıcısı bulunamadı: {}"
 
-#: src/bridge.rs:406
+#: src/bridge.rs:428
 msgid "DPIMech {} is downloaded. Restart DPIMech to update."
 msgstr "DPIMech {} indirildi. Güncellemek için DPIMech'i yeniden başlat."
 
-#: src/bridge.rs:420
+#: src/bridge.rs:442
 msgid "Version {} is available."
 msgstr "{} sürümü çıktı."
 
-#: src/bridge.rs:435
+#: src/bridge.rs:457
 msgid "Downloading DPIMech {}…"
 msgstr "DPIMech {} indiriliyor…"
 
-#: src/bridge.rs:467
+#: src/bridge.rs:489
 msgid "Saved the log to {}"
 msgstr "Kayıtlar şuraya kaydedildi: {}"
 
-#: src/bridge.rs:511
+#: src/bridge.rs:533
 msgid "Looking up…"
 msgstr "Aranıyor…"
 
-#: src/bridge.rs:513
+#: src/bridge.rs:535
 msgid "This needs the background service."
 msgstr "Bunun için arka plan servisi gerekli."
 
@@ -1056,35 +1056,67 @@ msgstr "Standart set: DPIMech ile gelen bilinen ayarlar."
 msgid "{}: downloaded from {}."
 msgstr "{}: {} kaynağından indirildi."
 
-#: src/labui.rs:187
+#: src/labui.rs:152
+msgid "Pick at least one site."
+msgstr "En az bir site seç."
+
+#: src/labui.rs:165
+msgid "No strategies loaded yet."
+msgstr "Henüz strateji yüklenmedi."
+
+#: src/labui.rs:188
 msgid "Testing {} strategies… engines run briefly in the background."
 msgstr "{} strateji deneniyor… motorlar arka planda kısa süreliğine çalışır."
 
-#: src/labui.rs:200
+#: src/labui.rs:201
 msgid "Without any bypass every test site already works — nothing to fix on this network for these sites."
 msgstr "Hiçbir aşma yöntemi olmadan da tüm test siteleri çalışıyor — bu ağda bu siteler için düzeltilecek bir şey yok."
 
-#: src/labui.rs:204
+#: src/labui.rs:205
 msgid "Without any bypass only {}/{} requests succeed. Blocked: {}."
 msgstr "Aşma yöntemi olmadan sadece {}/{} istek başarılı. Engelli: {}."
 
-#: src/labui.rs:235
+#: src/labui.rs:244
 msgid "Cancelled."
 msgstr "İptal edildi."
 
-#: src/labui.rs:236
+#: src/labui.rs:245
 msgid "Stopped: {}"
 msgstr "Durdu: {}"
 
-#: src/labui.rs:237
+#: src/labui.rs:247
+msgid "Not tested: the DNS gets every site wrong. See above."
+msgstr "Test edilmedi: DNS her siteye yanlış adres veriyor. Yukarıya bakın."
+
+#: src/labui.rs:250
+msgid "Sites blocked by DNS were left out (see above). {}"
+msgstr "DNS ile engellenen siteler testten çıkarıldı (yukarıya bakın). {}"
+
+#: src/labui.rs:253
+msgid "{} strategies opened the other sites in every round."
+msgstr "{} strateji diğer siteleri her turda açtı."
+
+#: src/labui.rs:258
+msgid "None opened the other sites in every round."
+msgstr "Hiçbiri diğer siteleri her turda açmadı."
+
+#: src/labui.rs:261
 msgid "Done — {} strategies opened every site in every round. Press “Use” on the top one."
 msgstr "Bitti — {} strateji her turda tüm siteleri açtı. En üsttekinde “Kullan”a basın."
 
-#: src/labui.rs:241
+#: src/labui.rs:265
 msgid "Done — none opened every site in every round. Try another engine, more tries per site, or updated online lists."
 msgstr "Bitti — hiçbiri her turda tüm siteleri açmadı. Başka bir motor, site başına daha fazla deneme ya da güncel çevrim içi listeler deneyin."
 
-#: src/labui.rs:271
+#: src/labui.rs:280
+msgid "Left out of the test: {} get a wrong address or none although your DNS is a public service, so your modem or internet provider changes DNS answers. No strategy can fix that: turn on encrypted DNS (DNS over HTTPS or DNS over TLS) in your modem, then test again."
+msgstr "Testten çıkarıldı: DNS'iniz herkese açık bir servis olduğu hâlde {} yanlış adres alıyor ya da hiç adres alamıyor; yani modeminiz ya da internet sağlayıcınız DNS cevaplarını değiştiriyor. Hiçbir strateji bunu düzeltemez: modeminizde şifreli DNS'i (DNS over HTTPS ya da DNS over TLS) açın, sonra yeniden test edin."
+
+#: src/labui.rs:285
+msgid "Left out of the test: your DNS sends {} to a wrong address, and no strategy can open a site that way. Change the DNS, then test again."
+msgstr "Testten çıkarıldı: DNS'iniz {} adresini yanlış bir adrese gönderiyor ve hiçbir strateji siteyi bu şekilde açamaz. DNS'i değiştirin, sonra yeniden test edin."
+
+#: src/labui.rs:314
 msgid "No bypass"
 msgstr "Aşma yok"
 
@@ -1112,37 +1144,45 @@ msgstr "Profil başlar başlamaz durdu. Nedenini DPIMech'teki Kayıtlar sayfası
 msgid "The profile is taking too long to start. The Logs page in DPIMech shows why."
 msgstr "Profilin başlaması çok uzun sürüyor. Nedenini DPIMech'teki Kayıtlar sayfası gösterir."
 
-#: src/main.rs:139
-msgid "Your network's own (no change)"
-msgstr "Ağının kendi DNS'i (değiştirme)"
-
-#: src/main.rs:155
+#: src/main.rs:147
 msgid "The background service is not running."
 msgstr "Arka plan servisi çalışmıyor."
 
-#: src/main.rs:467
+#: src/main.rs:461
 msgid "Folder for DPIMech log files"
 msgstr "DPIMech kayıt dosyaları için klasör"
 
-#: src/main.rs:666
+#: src/main.rs:524
+msgid "The link could not be opened. The report is saved as {}: send it by e-mail to {} or attach it to an issue on GitHub ({})."
+msgstr "Bağlantı açılamadı. Rapor {} olarak kaydedildi: e-postayla {} adresine gönderin ya da GitHub'da bir issue'ya ekleyin ({})."
+
+#: src/main.rs:530
+msgid "The link could not be opened. Please send the report by e-mail to {} or open an issue on GitHub ({})."
+msgstr "Bağlantı açılamadı. Lütfen raporu e-postayla {} adresine gönderin ya da GitHub'da bir issue açın ({})."
+
+#: src/main.rs:681
 msgid "The service is installed. Connecting…"
 msgstr "Servis kuruldu. Bağlanılıyor…"
 
-#: src/main.rs:667
+#: src/main.rs:682
 msgid "Installing the service failed: {}"
 msgstr "Servis kurulamadı: {}"
 
-#: src/main.rs:681
+#: src/main.rs:696
 msgid "Installing… confirm the prompt. DPIMech connects by itself when the service is ready."
 msgstr "Kuruluyor… izin penceresini onayla. Servis hazır olunca DPIMech kendiliğinden bağlanır."
 
-#: src/main.rs:683
+#: src/main.rs:698
 msgid "Could not start the installer: {}"
 msgstr "Kurulum başlatılamadı: {}"
 
-#: src/main.rs:758
+#: src/main.rs:773
 msgid "Downloading online lists…"
 msgstr "Çevrimiçi listeler indiriliyor…"
+
+#: src/main.rs:971
+msgid "Your network's own (no change)"
+msgstr "Ağının kendi DNS'i (değiştirme)"
 
 #: src/notify.rs:32
 msgid "No internet connection"
@@ -1312,10 +1352,6 @@ msgstr "Sorun bildir…"
 msgid "Quit"
 msgstr "Çık"
 
-#: src/wizard.rs:207
-msgid "Pick at least one site."
-msgstr "En az bir site seç."
-
 #: src/wizard.rs:218
 msgid "Add at least one app (for example Discord)."
 msgstr "En az bir uygulama ekle (örneğin Discord)."
@@ -1328,70 +1364,70 @@ msgstr "DPIMech arka plan servisi çalışmıyor. Geri dön ve “Servisi kur”
 msgid "Installing {} failed: {}"
 msgstr "{} kurulamadı: {}"
 
-#: src/wizard.rs:392
+#: src/wizard.rs:393
 msgid "The test was cancelled."
 msgstr "Test iptal edildi."
 
-#: src/wizard.rs:396
+#: src/wizard.rs:397
 msgid "The test failed: {}"
 msgstr "Test başarısız oldu: {}"
 
-#: src/wizard.rs:404
+#: src/wizard.rs:405
 msgid "Good news: these sites already open normally on your connection, so nothing needs to be changed."
 msgstr "İyi haber: bu siteler bağlantında zaten normal açılıyor, değiştirilecek bir şey yok."
 
-#: src/wizard.rs:443
+#: src/wizard.rs:449
 msgid "My sites"
 msgstr "Sitelerim"
 
-#: src/wizard.rs:465
+#: src/wizard.rs:471
 msgid "Could not create the profile: {}"
 msgstr "Profil oluşturulamadı: {}"
 
-#: src/wizard.rs:471
+#: src/wizard.rs:477
 msgid "“{}” is on and starts automatically with the computer."
 msgstr "“{}” açık ve bilgisayarla birlikte otomatik başlar."
 
-#: src/wizard.rs:477
+#: src/wizard.rs:483
 msgid "{}/{} test requests worked ({} ms on average)."
 msgstr "{}/{} test isteği başarılı (ortalama {} ms)."
 
-#: src/wizard.rs:485
+#: src/wizard.rs:491
 msgid "No setting worked every time, so this one may be unreliable. If the connection fails, try “The whole computer” (zapret) or the Strategy Lab."
 msgstr "Hiçbir ayar her seferinde çalışmadı, bu yüzden bu ayar güvenilir olmayabilir. Bağlantı kurulamazsa “Tüm bilgisayar” (zapret) seçeneğini ya da Strateji Laboratuvarı'nı deneyin."
 
-#: src/wizard.rs:493
+#: src/wizard.rs:499
 msgid "Set your browser or app to use the SOCKS5 proxy 127.0.0.1:{}."
 msgstr "Tarayıcını ya da uygulamanı SOCKS5 proxy 127.0.0.1:{} kullanacak şekilde ayarla."
 
-#: src/wizard.rs:500
+#: src/wizard.rs:506
 msgid "Restart the chosen apps if they were already open."
 msgstr "Seçtiğin uygulamalar zaten açıksa onları yeniden başlat."
 
-#: src/wizard.rs:526
+#: src/wizard.rs:532
 msgid "The engine could not run on this computer: {}."
 msgstr "Motor bu bilgisayarda çalışamadı: {}."
 
-#: src/wizard.rs:532
+#: src/wizard.rs:538
 msgid "Try again later, add other sites, or run the Strategy Lab from the full interface to test more settings."
 msgstr "Daha sonra tekrar dene, başka siteler ekle ya da daha fazla ayar denemek için tam arayüzden Strateji Laboratuvarı'nı çalıştır."
 
-#: src/wizard.rs:536
+#: src/wizard.rs:542
 msgid "Try “The whole computer” (zapret) or run the Strategy Lab from the full interface."
 msgstr "“Tüm bilgisayar” (zapret) seçeneğini dene ya da tam arayüzden Strateji Laboratuvarı'nı çalıştır."
 
-#: src/wizard.rs:541
+#: src/wizard.rs:547
 msgid "No setting worked on your connection for these sites."
 msgstr "Bu siteler için bağlantında hiçbir ayar çalışmadı."
 
-#: src/wizard.rs:607
+#: src/wizard.rs:613
 msgid "Install {}"
 msgstr "{} kur"
 
-#: src/wizard.rs:623
+#: src/wizard.rs:629
 msgid "Find a setting that works on your connection"
 msgstr "Bağlantında çalışan bir ayar bul"
 
-#: src/wizard.rs:632
+#: src/wizard.rs:638
 msgid "Create the profile and turn it on"
 msgstr "Profili oluştur ve aç"

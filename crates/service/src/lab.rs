@@ -15,7 +15,7 @@ use anyhow::{Context, bail};
 use dpimech_core::catalog::{self, SourceFormat, StrategyFile};
 use dpimech_core::ipc::Event;
 use dpimech_core::lab::{IspInfo, LabRequest, LabResult, LabStrategy};
-use dpimech_core::model::EngineKind;
+use dpimech_core::model::{DnsBlocked, EngineKind};
 use dpimech_core::paths::DataDir;
 use futures_util::future::join_all;
 use serde::Deserialize;
@@ -313,14 +313,14 @@ impl Lab {
         }
         let this = self.clone();
         *task = Some(tokio::spawn(async move {
-            let error = this.run(request).await.err().map(|e| format!("{e:#}"));
+            let (error, dns) = match this.run(request).await {
+                Ok((_, dns)) => (None, dns),
+                Err(e) => (Some(format!("{e:#}")), Vec::new()),
+            };
             if let Some(e) = &error {
                 this.logs.error(SOURCE, e);
             }
-            let _ = this.events.send(Event::LabFinished {
-                cancelled: false,
-                error,
-            });
+            let _ = this.events.send(finished_event(error, dns));
         }));
         Ok(())
     }
@@ -340,12 +340,12 @@ impl Lab {
             }
             let this = self.clone();
             *task = Some(tokio::spawn(async move {
-                let result = this.run(request).await;
+                let (result, dns) = match this.run(request).await {
+                    Ok((best, dns)) => (Ok(best), dns),
+                    Err(e) => (Err(e), Vec::new()),
+                };
                 let error = result.as_ref().err().map(|e| format!("{e:#}"));
-                let _ = this.events.send(Event::LabFinished {
-                    cancelled: false,
-                    error,
-                });
+                let _ = this.events.send(finished_event(error, dns));
                 let _ = done_tx.send(result);
             }));
         }
@@ -362,6 +362,8 @@ impl Lab {
             let _ = self.events.send(Event::LabFinished {
                 cancelled: true,
                 error: None,
+                dns_blocked: Vec::new(),
+                dns_redirected: false,
             });
         }
     }
@@ -374,8 +376,12 @@ impl Lab {
     }
 
     /// Runs the test and returns the best result (confirmed or not), `None` when nothing opened.
-    async fn run(&self, request: LabRequest) -> anyhow::Result<Option<LabResult>> {
-        let hosts = if request.probes.is_empty() {
+    /// The best result, and the sites left out because the DNS gets them wrong.
+    async fn run(
+        &self,
+        request: LabRequest,
+    ) -> anyhow::Result<(Option<LabResult>, Vec<DnsBlocked>)> {
+        let mut hosts = if request.probes.is_empty() {
             request.domains.clone()
         } else {
             request.probes.clone()
@@ -394,7 +400,22 @@ impl Lab {
             ),
         );
 
-        crate::dnscheck::log_mismatches(&self.logs, SOURCE, &hosts).await;
+        // A site the DNS sends to a wrong address fails with every strategy: testing it only
+        // makes every strategy look bad (a user's report: 72 ByeDPI strategies, "no strategy
+        // opened any of the sites", all because of the DNS). Those are left out and named.
+        let dns = crate::dnscheck::log_mismatches(&self.logs, SOURCE, &hosts).await;
+        hosts.retain(|h| {
+            !dns.iter()
+                .any(|b| b.host == h.split('/').next().unwrap_or(h))
+        });
+        if hosts.is_empty() {
+            self.logs.warn(
+                SOURCE,
+                "not tested: the DNS gets every site wrong, and no strategy can fix that",
+            );
+            self.logs.info(SOURCE, "test finished");
+            return Ok((None, dns));
+        }
         let direct = direct_client()?;
         let baseline = check_sites(&direct, &hosts, repeats).await;
         self.logs.info(
@@ -560,7 +581,7 @@ impl Lab {
                 .warn(SOURCE, "no strategy opened any of the sites"),
         }
         self.logs.info(SOURCE, "test finished");
-        Ok(best)
+        Ok((best, dns))
     }
 
     /// Detailed log line for one strategy; keeps the result for the extra rounds.
@@ -734,6 +755,15 @@ fn confirm_candidates(mut results: Vec<LabResult>) -> Vec<LabResult> {
 }
 
 /// Adds the extra rounds to the quick result; confirmed only if every request succeeded.
+fn finished_event(error: Option<String>, dns: Vec<DnsBlocked>) -> Event {
+    Event::LabFinished {
+        cancelled: false,
+        error,
+        dns_redirected: dns.iter().any(|b| b.redirected),
+        dns_blocked: dns.into_iter().map(|b| b.host).collect(),
+    }
+}
+
 fn merge_confirmation(quick: LabResult, extra: LabResult) -> LabResult {
     let confirmed = extra.error.is_none() && quick.ok == quick.total && extra.ok == extra.total;
     let ok = quick.ok + extra.ok;

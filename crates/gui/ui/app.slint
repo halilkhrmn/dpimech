@@ -116,6 +116,7 @@ export component AppWindow inherits Window {
     in property <bool> lab-running;
     in property <float> lab-progress;
     in property <string> lab-status;
+    in property <string> lab-dns-note;
     in property <string> lab-baseline;
     in property <[LabRow]> lab-results;
     callback lab-engine-changed(int);
@@ -493,6 +494,11 @@ export component AppWindow inherits Window {
                 running: lab-running;
                 progress: lab-progress;
                 status: lab-status;
+                dns-note: lab-dns-note;
+                fix-dns => {
+                    root.show-dns = true;
+                    page = Page.settings;
+                }
                 baseline: lab-baseline;
                 results: lab-results;
                 engine-changed(i) => { root.lab-engine-changed(i); }

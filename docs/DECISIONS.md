@@ -535,3 +535,17 @@ GitHub Sponsors needs a bank account and tax forms; the owner chose a crypto add
 `FUNDING.yml` has only a `custom` link to the landing page's Support section, so the address lives in
 one place on the web (plus the READMEs) and can change without a release. The network (TRC20) is written
 next to the address everywhere, because coins sent on another network are lost. The Android app does the same.
+
+## 63. The Strategy Lab leaves out DNS-blocked sites (2026-12-04)
+
+- A user's reports (0.4.9, Windows 10, Keenetic modem): with DNS answers changed on the way, the Lab ran 72 ByeDPI
+  strategies on 17 sites, every one failed on the Discord and Roblox names, and the result was "no strategy
+  opened any of the sites". With the modem set to encrypted Quad9 the same Lab found a strategy that opened
+  every site. A wrong address cannot be fixed by any strategy, so testing such a site only drags every
+  strategy down.
+- Before the strategies run, every probed site (up to 32, asked at once) is compared with DoH; the ones the
+  DNS gets wrong are left out of the test and named in `LabFinished.dns_blocked` (+ `dns_redirected`). The
+  Lab page shows a note right under the header (the page does not scroll; below the setup card it was out of
+  sight) with "Change DNS" (same as the card's: Settings, DNS row outlined). If every site is left out the
+  test does not run; the wizard shows the same note instead of "try another engine".
+- The DNS warning is one log line naming all affected sites; per-site details in the detailed log.

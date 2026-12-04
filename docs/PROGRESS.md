@@ -153,6 +153,27 @@ Phases are defined in [PLAN.md](PLAN.md). Tick items as they land; add a dated l
   shortcut no longer exists." without a bar.
 - Not verified: the Windows toast (layout of the progress element, updating by tag), macOS.
 
+### 2026-12-04 (61) — 0.4.10: Lab leaves out DNS-blocked sites, log and autostart fixes
+- Why: a user's three problem reports on 0.4.9 (Windows 10, Keenetic): the UI fix works; DNS answers for
+  Discord / Roblox are changed by the modem (Quad9 set on Windows, nothing resolves; Quad9 secure DNS in the modem
+  fixes it, and the Lab then finds a zapret strategy 68/68). Seen on the way: the Lab tested 72 strategies on
+  DNS-blocked sites; start-up log lines twice; an ERROR per autostart profile that conflicts with a running one.
+- Done: DECISIONS #63 (Lab, wizard, `LabFinished.dns_blocked`); dnscheck checks up to 32 sites, one summary
+  warning; `LogRepeats` in bridge.rs drops events already in the `RecentLogs` reply (events start at connect,
+  the reply comes later); autostart conflicts: one info line per running profile; "Pick at least one site." and
+  "No strategies loaded yet." translated.
+- Verified: fmt, clippy (3 targets), tests (new: LogRepeats). Linux end to end with the fake blocking DNS, a
+  stand-in ByeDPI and Xvfb, Turkish UI: autostart line; Lab with some sites blocked (left out, note on top,
+  status says why); Lab with every site blocked (not run, "Not tested"); "Change DNS" on the Lab → Settings.
+- Also: the user's next mail: the card showed "DNS blocks discord.com" and "Change DNS" led to the DNS row (first
+  Windows confirmation); `Resolve-DnsName discord.com -Server 9.9.9.9` timed out with the modem on its default
+  (Türk Telekom DNS 195.175.39.49/50), so plain DNS to public resolvers does not get through there. "Report a
+  problem" → e-mail / GitHub opened the Documents folder: `explorer.exe <url>` does that for long links; now
+  `ShellExecuteW`, a shorter GitHub link when the long one fails, and a message with the saved report's place
+  when nothing opens.
+- Not verified: the duplicate log lines on Windows (race; covered by the unit test); the report buttons on
+  Windows (`ShellExecuteW` builds for the Windows target).
+
 ### 2026-12-03 (60) — 0.4.9: full redraw after restore, DNS blocking on the card
 - Why: a user's mail (Windows 10 after a reinstall): sites did not open until Quad9 was forced in the modem
   (Quad9 chosen in DPIMech did not help); stale / see-through window after restore, switches "changing on hover".
