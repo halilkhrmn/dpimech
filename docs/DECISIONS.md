@@ -549,3 +549,44 @@ next to the address everywhere, because coins sent on another network are lost. 
   sight) with "Change DNS" (same as the card's: Settings, DNS row outlined). If every site is left out the
   test does not run; the wizard shows the same note instead of "try another engine".
 - The DNS warning is one log line naming all affected sites; per-site details in the detailed log.
+
+## 64. Slint draws its own context menus on Windows and macOS (2026-12-05)
+
+- A user's report (0.4.10, Windows 10): Cut / Copy / Paste in text fields and the ⋯ menu on profile cards opened
+  but no item did anything, and they were in English. Slint shows context menus as native menus through `muda`
+  on Windows and macOS. `muda` hands every menu click to a single handler set once (`OnceCell`); the tray sets
+  its handler at start, so Slint's own (set lazily, at the first native menu) never took effect and its clicks
+  reached the tray, which ignored them.
+- `SLINT_NO_MUDA=1` (set at the very start of `main`, Windows and macOS) makes Slint draw its menus itself, as on
+  Linux: the tray keeps `muda` to itself, the menus work and use our catalogs (Slint's `Undo` / `Redo` / `Cut` /
+  `Copy` / `Paste` / `Select All` are in `EXTRA_TEXTS`). Forwarding Slint's events from the tray handler was not
+  possible: Slint's event type is private.
+- Cut-off card name and status show in full in a `Tooltip` (Slint 1.18 built-in; `@markdown("\{…}")` because it
+  takes styled text).
+
+## 65. Optional encrypted DNS: DPIMech's own resolver on 127.0.0.1 (2026-12-05)
+
+- Why: a user behind a Keenetic modem with Türk Telekom DNS: plain DNS to any server (Quad9 set on Windows,
+  `Resolve-DnsName discord.com -Server 9.9.9.9`) timed out or came back wrong; only encrypted DNS set in the
+  modem worked. Windows 10 has no system DNS over HTTPS, and many people cannot change their modem.
+- How: choosing "<service> (encrypted)" (`catalog::ENCRYPTED_DNS`: Cloudflare, Quad9, Google, AdGuard)
+  starts `dohdns.rs` in the service: UDP and TCP on 127.0.0.1:53 (and ::1 when it can be bound), and points
+  every connection's DNS there with the same save / restore as the plain choices (Windows `netsh` per
+  adapter, Linux `resolvectl` per link with DNS-over-TLS off for it). Each question goes to the chosen
+  service over DNS over HTTPS (RFC 8484, POST, ID 0), reached by address (`resolve_to_addrs`, certificate
+  checked against its name), then to the other services. Answers are cached by question (TTL, at most 10
+  minutes); an answer too big for the client's UDP size is cut with TC so it asks again over TCP.
+- When no encrypted service answers (owner's choice, option a): the network's own servers (read before the
+  switch, kept in `dns.json`) answer meanwhile, the settings page and the log say so, and the encrypted
+  services are tried again every 30 s (one question tries; the others do not wait). Never left without DNS.
+- Service stop puts the network's own DNS back (the choice is kept); the next start points it to DPIMech's
+  again (`resume`). After a crash the system points to 127.0.0.1 until the service restarts (5 s on Windows
+  and with systemd); `resume` fixes it. When port 53 is taken (another DNS tool, ICS, Docker), the choice is
+  refused with that reason, and at start the network's own DNS is put back for good.
+- Off unless chosen; the warnings only point to it ("Change DNS"). Not done: Windows 11's own DoH (not in
+  Windows 10, and its "no fallback" setting would cut DNS when DoH is blocked); macOS (no DNS change there yet);
+  ProxiFyre's new `dns` routing (plain DNS through an engine is still plain).
+- Checked on Linux end to end with plain DNS to any address redirected to a fake server that answers Discord
+  names with 195.175.254.2: encrypted mode resolves correctly; DoH blocked → fallback and back after 30 s;
+  stop / start / kill / port 53 taken / back to the network's own.
+

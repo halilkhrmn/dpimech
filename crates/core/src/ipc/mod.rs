@@ -154,6 +154,9 @@ pub enum Reply {
         /// The network the computer is on, as people read it ("Wi-Fi via 192.168.1.1").
         #[serde(default)]
         network: Option<String>,
+        /// DPIMech's encrypted DNS, while it is chosen.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        encrypted: Option<crate::model::EncryptedDnsStatus>,
     },
     DefenderStatus {
         excluded: bool,

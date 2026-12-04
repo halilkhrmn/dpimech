@@ -575,25 +575,30 @@ fn replace_logs(ui: &Weak<AppWindow>, lines: Vec<LogLine>) {
 /// The DNS servers in use, for Settings and problem reports. Asked with the other periodic
 /// checks: a network change (Wi-Fi to cable, a VPN) changes them.
 async fn refresh_dns(ui: &Weak<AppWindow>, client: &Client) {
-    let (text, chosen, network) = match client.request(Request::DnsInUse).await {
+    let (text, chosen, network, encrypted) = match client.request(Request::DnsInUse).await {
         Ok(Reply::DnsInUse {
             connections,
             chosen,
             upstream,
             network,
+            encrypted,
         }) => (
             convert::dns_text(&connections, upstream.as_deref()),
             chosen,
             network.unwrap_or_default(),
+            encrypted,
         ),
-        _ => (String::new(), None, String::new()),
+        _ => (String::new(), None, String::new(), None),
     };
-    // 0 is "the network's own"; the services follow in catalog order.
+    let (encrypted_text, encrypted_warn) = encrypted
+        .as_ref()
+        .map_or((String::new(), false), convert::encrypted_text);
+    // 0 is "the network's own"; the services follow in `catalog::dns_choices` order.
     let index = chosen
         .and_then(|name| {
-            dpimech_core::catalog::PUBLIC_DNS
+            dpimech_core::catalog::dns_choices()
                 .iter()
-                .position(|(n, _)| *n == name)
+                .position(|n| *n == name)
         })
         .map_or(0, |i| i as i32 + 1);
     let _ = ui.upgrade_in_event_loop(move |ui| {
@@ -603,6 +608,10 @@ async fn refresh_dns(ui: &Weak<AppWindow>, client: &Client) {
         if ui.get_network_label() != network.as_str() {
             ui.set_network_label(network.into());
         }
+        if ui.get_dns_encrypted() != encrypted_text.as_str() {
+            ui.set_dns_encrypted(encrypted_text.into());
+        }
+        ui.set_dns_encrypted_warn(encrypted_warn);
         // The dropdown follows the service, except while the user is about to apply a choice.
         if !ui.get_dns_busy() {
             ui.set_dns_chosen(index);

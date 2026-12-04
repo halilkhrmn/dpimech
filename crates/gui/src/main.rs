@@ -41,6 +41,17 @@ slint::include_modules!();
 
 fn main() -> anyhow::Result<()> {
     crash::install();
+    // Slint shows context menus (text fields' Cut / Copy / Paste, a card's ⋯ menu) as native
+    // menus through `muda` on Windows and macOS. `muda` delivers every menu click to one handler,
+    // the first one set, and the tray sets its own at start: Slint's clicks went to the tray and
+    // were dropped (a user's report: no menu item worked, and they were not translated). Slint
+    // drawing its menus itself, as on Linux, keeps them working and translated. Set before Slint
+    // starts and before any other thread exists.
+    #[cfg(any(windows, target_os = "macos"))]
+    // SAFETY: the only thread so far; nothing reads the environment concurrently.
+    unsafe {
+        std::env::set_var("SLINT_NO_MUDA", "1");
+    }
     // A profile shortcut: a small progress window, no tray, no single-instance lock.
     let args: Vec<String> = std::env::args().collect();
     #[cfg(target_os = "linux")]
@@ -149,8 +160,7 @@ fn main() -> anyhow::Result<()> {
             }
             let provider = usize::try_from(index - 1)
                 .ok()
-                .and_then(|i| dpimech_core::catalog::PUBLIC_DNS.get(i))
-                .map(|(name, _)| (*name).to_owned());
+                .and_then(|i| dpimech_core::catalog::dns_choices().get(i).cloned());
             let _ = tx.send(Command::SetDns(provider));
         }
     });
@@ -968,16 +978,17 @@ fn repaint_after_restore(weak: slint::Weak<AppWindow>) -> slint::Timer {
 }
 
 /// The DNS choices: "your network's own" (translated, so set once the language is known and again
-/// when it changes), then the public services by name.
+/// when it changes), then `catalog::dns_choices` (encrypted ones first, "(encrypted)" translated).
 fn refresh_dns_choices(ui: &AppWindow) {
-    let own_dns = tr("Your network's own (no change)");
-    ui.set_dns_choices(string_model(
-        std::iter::once(own_dns.as_str()).chain(
-            dpimech_core::catalog::PUBLIC_DNS
-                .iter()
-                .map(|(name, _)| *name),
-        ),
-    ));
+    let names: Vec<String> = std::iter::once(tr("Your network's own (no change)"))
+        .chain(dpimech_core::catalog::dns_choices().into_iter().map(|id| {
+            match dpimech_core::catalog::encrypted_dns(&id) {
+                Some(e) => trf!("{} (encrypted)", e.name),
+                None => id,
+            }
+        }))
+        .collect();
+    ui.set_dns_choices(string_model(names.iter().map(String::as_str)));
 }
 
 /// Started in the tray: the window opens only when there turns out to be no tray to open it from.

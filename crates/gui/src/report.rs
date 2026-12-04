@@ -92,6 +92,10 @@ impl Report {
                 dns.replace('\n', "; ")
             }
         );
+        let encrypted = ui.get_dns_encrypted();
+        if !encrypted.is_empty() {
+            let _ = writeln!(summary, "Encrypted DNS: {encrypted}");
+        }
         let packages = ui.get_packages();
         let installed: Vec<String> = packages
             .iter()

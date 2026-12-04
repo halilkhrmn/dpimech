@@ -147,7 +147,8 @@ trait Engine {
 2. ~~AUR package~~ → the Arch package `dpimech-bin` is attached to every release (`sudo pacman -U`); the AUR
    itself is on hold, it takes no new accounts (DECISIONS #48).
 3. Domain packs fetched from `main` like the strategies.
-4. Encrypted DNS (DoH) in one click, offered when the Lab finds DNS blocking.
+4. ~~Encrypted DNS (DoH) in one click, offered when the Lab finds DNS blocking~~ → 0.5.0, optional, in
+   Settings → Network; the DNS warnings point to it (DECISIONS #65).
 5. Then: self-repair (re-run the Lab in the background when a profile stops working) or a troubleshooter.
 - Windows code signing (SignPath, free for open source): the owner applies; set up once approved.
 

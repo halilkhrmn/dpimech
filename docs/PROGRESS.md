@@ -153,6 +153,38 @@ Phases are defined in [PLAN.md](PLAN.md). Tick items as they land; add a dated l
   shortcut no longer exists." without a bar.
 - Not verified: the Windows toast (layout of the progress element, updating by tag), macOS.
 
+### 2026-12-05 (63) — 0.5.0: optional encrypted DNS (with the 0.4.11 changes)
+- Why: the owner chose to finish encrypted DNS and release it together with the menu / tooltip fixes; option (a):
+  when no encrypted service answers, the network's own DNS answers meanwhile.
+- Done: DECISIONS #65. `catalog::ENCRYPTED_DNS` / `encrypted_dns` / `dns_choices` (encrypted first);
+  `dohdns.rs` (resolver, cache, TC, fallback, status); `netdns` set / resume / suspend, `plain` in dns.json,
+  upstream cache cleared on a change; `Reply::DnsInUse.encrypted`; Settings status line (green, or a note while
+  falling back), help text, report line; DNS advice texts point to the encrypted choices; user guide in 5
+  languages; PLAN priority 4 item 4 done.
+- Verified: fmt, clippy (3 targets), tests (new: DNS message handling, catalog). Linux end to end with stand-in
+  `resolvectl` / `ip` (no systemd-resolved here), a fake DNS that every plain query is redirected to (iptables),
+  Xvfb + Turkish UI: choosing "Cloudflare (şifreli)" → 127.0.0.1, Discord resolves to its real address while
+  plain 8.8.8.8 gives 195.175.254.2; DoH blocked → note + network's own DNS, back to encrypted 35 s later;
+  SIGTERM → own DNS back, start → encrypted again; SIGKILL → restart repairs; port 53 taken → clear error and
+  own DNS; "network's own" → reverted, port 53 free.
+- Not verified: Windows (`netsh` to 127.0.0.1 / ::1, Windows' DNS client with a loopback server).
+- Also: GitHub warned that the account's Actions storage (0.5 GB) was 90 % used: 98 release-build artifacts
+  (≈1.8 GB, 90 days each) duplicated the release assets. `release.yml` keeps its artifacts for 5 days now.
+
+### 2026-12-05 (62) — 0.4.11 (released in 0.5.0): context menus on Windows, tooltips; ProxiFyre 2.7–2.9 checked
+- Why: a user's mail on 0.4.10: Cut / Copy / Paste and the card's ⋯ menu did nothing on Windows and were not
+  translated; cut-off card texts with no way to read them.
+- Done: DECISIONS #64 (`SLINT_NO_MUDA`, menu strings in EXTRA_TEXTS); `Tooltip` on the card name and status.
+- ProxiFyre (we always fetch the newest release; 2.9.0 came out 2026-12-04): asset names unchanged (our matcher
+  still picks `ProxiFyre-v<ver>-x64.zip`); the keys we write are unchanged and we already set `bypassLan`. New and
+  optional: `dns` routing (global, fails closed: all DNS of the computer through one SOCKS proxy; not used —
+  plain DNS through an engine is still plain DNS, so it would not help where the modem or provider intercepts it),
+  `enabled` per rule, path patterns in `appNames`. In `Direct` DNS mode TCP 53 now bypasses the proxies, as UDP 53
+  did. Prerequisites (.NET Framework 4.7.2, Visual C++ runtime, driver) are the same as in 2.6.
+- Verified: fmt, clippy (3 targets), tests. Linux (Slint draws menus here anyway), Turkish UI: card tooltip with the
+  whole name, ⋯ menu, text field menu translated (Geri al / Yinele / Kes / Kopyala / Yapıştır / Tümünü seç).
+- Not verified: Windows with `SLINT_NO_MUDA` (menus drawn by Slint there for the first time).
+
 ### 2026-12-04 (61) — 0.4.10: Lab leaves out DNS-blocked sites, log and autostart fixes
 - Why: a user's three problem reports on 0.4.9 (Windows 10, Keenetic): the UI fix works; DNS answers for
   Discord / Roblox are changed by the modem (Quad9 set on Windows, nothing resolves; Quad9 secure DNS in the modem

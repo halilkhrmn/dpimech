@@ -57,7 +57,7 @@ pub async fn log_mismatches(logs: &Arc<LogBus>, source: &str, hosts: &[String]) 
     }
     if !blocked.is_empty() {
         let advice = if redirected {
-            "your DNS is already a public service, so the modem or provider redirects DNS on the way: no engine can open these; turn on encrypted DNS (DNS over HTTPS / TLS) in the modem, or in Windows 11's network settings"
+            "your DNS is already a public service, so the modem or provider redirects DNS on the way: no engine can open these; choose an encrypted DNS in Settings → Network, or turn it on in the modem"
         } else {
             "your provider blocks them by DNS: no engine can open these; choose a DNS service in Settings → Network (or in the modem)"
         };

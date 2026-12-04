@@ -310,6 +310,25 @@ fn default_check_minutes() -> u32 {
     5
 }
 
+/// How DPIMech's own encrypted DNS is doing (shown under the DNS setting).
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct EncryptedDnsStatus {
+    /// The chosen service ("Cloudflare").
+    pub provider: String,
+    /// Questions answered so far, encrypted or not.
+    pub answered: u64,
+    /// No encrypted service answers: the network's own DNS answers meanwhile.
+    pub fallback: bool,
+    /// The service that answered last (another one when the chosen one did not answer).
+    #[serde(default)]
+    pub answered_by: String,
+    /// Time of the last encrypted answer.
+    pub latency_ms: u32,
+    /// Why the encrypted services did not answer, while `fallback`.
+    #[serde(default)]
+    pub error: Option<String>,
+}
+
 /// The DNS servers one network connection uses right now.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct DnsInUse {

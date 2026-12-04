@@ -18,6 +18,9 @@ concurrency:
   group: release
   cancel-in-progress: false
 
+# Build artifacts only carry the packages from job to job (and let a build started by hand be
+# downloaded for testing); every release has them as its own assets. Kept for 5 days, not 90:
+# 90 days of releases filled the account's Actions storage.
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -89,6 +92,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: windows
+          retention-days: 5
           path: target/dist/*
 
   # Built on the oldest supported Ubuntu so the binaries run on newer glibc versions too
@@ -116,6 +120,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: linux
+          retention-days: 5
           path: |
             target/linux/*.deb
             target/linux/*.rpm
@@ -146,6 +151,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: macos
+          retention-days: 5
           path: target/macos/*.dmg
 
   # Install each package on a clean system and start it before anything is published: a missing
@@ -263,6 +269,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: arch
+          retention-days: 5
           path: arch/*
       - name: Attach to the release
         if: needs.plan.outputs.publish == 'true'

@@ -149,6 +149,8 @@ export component SettingsPage inherits VerticalLayout {
     callback set-dns(int);
     /// A profile's site gets a wrong address from the DNS: what it means and what to do.
     in property <string> dns-problem;
+    in property <string> dns-encrypted;
+    in property <bool> dns-encrypted-warn;
     /// Set by a card's "Change DNS": scroll to the DNS setting and point at it.
     in-out property <bool> show-dns;
     property <bool> dns-flash;
@@ -414,6 +416,13 @@ export component SettingsPage inherits VerticalLayout {
                         Rectangle { horizontal-stretch: 1; }
                     }
                     }
+                    if root.dns-encrypted != "" && !root.dns-encrypted-warn: Text {
+                        text: root.dns-encrypted;
+                        color: Theme.running;
+                        wrap: word-wrap;
+                        font-size: 12px;
+                    }
+                    if root.dns-encrypted != "" && root.dns-encrypted-warn: Note { text: root.dns-encrypted; }
                     if root.dns-error != "": Text {
                         text: root.dns-error;
                         color: Theme.error;
@@ -422,6 +431,12 @@ export component SettingsPage inherits VerticalLayout {
                     }
                     Text {
                         text: @tr("Optional. Sets this service for every connected network instead of the one from your network (router or provider). DPIMech saves the previous settings and puts them back when you choose \"Your network's own\" or uninstall DPIMech. On Linux it needs systemd-resolved and uses encrypted DNS (DNS over TLS) when the server offers it.");
+                        font-size: 12px;
+                        color: Theme.muted;
+                        wrap: word-wrap;
+                    }
+                    Text {
+                        text: @tr("The encrypted choices (DNS over HTTPS) also get past a modem or provider that changes DNS answers: DPIMech answers DNS on this computer and asks the service over an encrypted connection. If no encrypted service can be reached, your network's own DNS answers meanwhile. While the background service is stopped, your network's own DNS is used.");
                         font-size: 12px;
                         color: Theme.muted;
                         wrap: word-wrap;

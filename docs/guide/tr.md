@@ -142,8 +142,11 @@ issue ya da pull request aç.
   seni uyarır.
 - **Hâlâ açılmıyor mu? DNS'ini kontrol et.** Bazı sağlayıcılar (örneğin Türkiye'de) siteleri,
   adlarına yanlış adres vererek de engeller; bunu hiçbir motor düzeltemez. Strateji Laboratuvarı,
-  DNS'in 1.1.1.1'den farklı cevap verirse uyarır. O zaman DNS'ini `1.1.1.1` / `1.0.0.1` yap (ya da
-  sistemde veya tarayıcıda "DNS over HTTPS"i aç).
+  DNS'in 1.1.1.1'den farklı cevap verirse uyarır, profil kartı da "DNS engeli: …" der. O zaman
+  Ayarlar → *Ağ* bölümünden bir DNS seç. `1.1.1.1` gibi herkese açık bir DNS bile yanlış cevap alıyorsa
+  modemin ya da sağlayıcın şifresiz DNS'i yolda değiştiriyordur: oradan **şifreli** servislerden birini
+  seç (DPIMech DNS'i bilgisayarında cevaplar ve servise HTTPS ile sorar) ya da modeminde şifreli DNS'i aç.
+  Şifreli DNS isteğe bağlıdır; seçmedikçe kapalıdır.
 - **Kayıtlar:** Ayarlar → *Kayıt*. Bir profil hatayla durursa son kayıtlar kendiliğinden bir dosyaya
   kaydedilir. *Ayrıntılı kayıt* her bağlantıyı da (site, adres, nasıl bittiği) yazar; bir şeyin neden
   açılmadığını bulmak için aç ve yardım isterken dosyayı ekle.

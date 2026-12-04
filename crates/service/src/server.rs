@@ -198,11 +198,13 @@ async fn dispatch(supervisor: &Supervisor, request: Request) -> anyhow::Result<R
                 .ok()
                 .flatten(),
             network: supervisor.network_label(),
+            encrypted: crate::dohdns::status(),
         },
         Request::SetDns { provider } => {
             let data = supervisor.data_dir().clone();
             let name = provider.clone();
-            tokio::task::spawn_blocking(move || crate::netdns::set(&data, name.as_deref()))
+            let logs = supervisor.logs.clone();
+            tokio::task::spawn_blocking(move || crate::netdns::set(&data, name.as_deref(), logs))
                 .await??;
             supervisor.logs.info(
                 "service",
