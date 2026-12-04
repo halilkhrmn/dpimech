@@ -149,7 +149,7 @@ pub fn request(ui: &AppWindow) -> Result<LabRequest, String> {
         }
     }
     if domains.is_empty() {
-        return Err("Pick at least one site.".into());
+        return Err(tr("Pick at least one site."));
     }
     let custom = parse_domains(&ui.get_lab_custom_domains());
     let probes: Vec<String> = STATE.with_borrow(|s| {
@@ -162,7 +162,7 @@ pub fn request(ui: &AppWindow) -> Result<LabRequest, String> {
     });
     let strategies = STATE.with_borrow(|s| s.strategies.clone());
     if strategies.is_empty() {
-        return Err("No strategies loaded yet.".into());
+        return Err(tr("No strategies loaded yet."));
     }
     Ok(LabRequest {
         engine,
@@ -181,6 +181,7 @@ pub fn started(ui: &AppWindow, request: &LabRequest) {
     });
     ui.set_lab_results(ModelRc::new(VecModel::<LabRow>::default()));
     ui.set_lab_baseline(SharedString::new());
+    ui.set_lab_dns_note(SharedString::new());
     ui.set_lab_progress(0.0);
     ui.set_lab_running(true);
     ui.set_lab_status(
@@ -228,12 +229,35 @@ pub fn progress(ui: &AppWindow, done: u32, total: u32, result: LabResult) {
     ui.set_lab_results(ModelRc::new(VecModel::from(rows)));
 }
 
-pub fn finished(ui: &AppWindow, cancelled: bool, error: Option<String>) {
+pub fn finished(
+    ui: &AppWindow,
+    cancelled: bool,
+    error: Option<String>,
+    dns_blocked: &[String],
+    dns_redirected: bool,
+) {
     ui.set_lab_running(false);
+    ui.set_lab_dns_note(dns_note(dns_blocked, dns_redirected).into());
     let working = STATE.with_borrow(|s| s.results.iter().filter(|r| r.confirmed).count());
+    let tested = STATE.with_borrow(|s| !s.results.is_empty());
     let status = match (cancelled, error) {
         (true, _) => tr("Cancelled."),
         (_, Some(e)) => trf!("Stopped: {}", e),
+        _ if !dns_blocked.is_empty() && !tested => {
+            tr("Not tested: the DNS gets every site wrong. See above.")
+        }
+        // The other sites were tested; the result line says first why some are missing.
+        _ if !dns_blocked.is_empty() => trf!(
+            "Sites blocked by DNS were left out (see above). {}",
+            if working > 0 {
+                trf!(
+                    "{} strategies opened the other sites in every round.",
+                    working
+                )
+            } else {
+                tr("None opened the other sites in every round.")
+            }
+        ),
         _ if working > 0 => trf!(
             "Done — {} strategies opened every site in every round. Press “Use” on the top one.",
             working
@@ -244,6 +268,25 @@ pub fn finished(ui: &AppWindow, cancelled: bool, error: Option<String>) {
     };
     ui.set_lab_progress(1.0);
     ui.set_lab_status(status.into());
+}
+
+/// Why some sites were left out of the test, and what to do; empty when none were.
+pub fn dns_note(blocked: &[String], redirected: bool) -> String {
+    if blocked.is_empty() {
+        return String::new();
+    }
+    let sites = blocked.join(", ");
+    if redirected {
+        trf!(
+            "Left out of the test: {} get a wrong address or none although your DNS is a public service, so your modem or internet provider changes DNS answers. No strategy can fix that: turn on encrypted DNS (DNS over HTTPS or DNS over TLS) in your modem, then test again.",
+            sites
+        )
+    } else {
+        trf!(
+            "Left out of the test: your DNS sends {} to a wrong address, and no strategy can open a site that way. Change the DNS, then test again.",
+            sites
+        )
+    }
 }
 
 /// The chosen result as (engine, args, domains) for a new profile.

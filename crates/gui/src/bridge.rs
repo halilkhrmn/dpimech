@@ -71,6 +71,12 @@ async fn run(ui: Weak<AppWindow>, mut commands: mpsc::UnboundedReceiver<Command>
     loop {
         // A test cannot outlive the connection to the service that ran it.
         crate::tray::set_testing(false);
+        // Events flow from the moment of connecting; lines logged before `RecentLogs` is answered
+        // come both in its reply and as events (a user's report: the start-up lines twice).
+        let connected_ms = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map_or(0, |d| d.as_millis() as u64)
+            .saturating_sub(2000);
         let Ok((client, mut events)) = Client::connect().await else {
             set_connected(&ui, false, tr("Start it with: dpimech-service run"));
             // Drop commands issued while offline instead of replaying them later.
@@ -124,7 +130,9 @@ async fn run(ui: Weak<AppWindow>, mut commands: mpsc::UnboundedReceiver<Command>
         {
             let _ = ui.upgrade_in_event_loop(move |ui| ui.set_defender_excluded(excluded));
         }
+        let mut repeats = LogRepeats::default();
         if let Ok(Reply::Logs { lines }) = client.request(Request::RecentLogs).await {
+            repeats = LogRepeats::new(&lines, connected_ms);
             replace_logs(&ui, lines);
         }
 
@@ -137,7 +145,11 @@ async fn run(ui: Weak<AppWindow>, mut commands: mpsc::UnboundedReceiver<Command>
                 }
                 Some(cmd) = commands.recv() => handle_command(&ui, &client, cmd, &mut last_active).await,
                 event = events.recv() => match event {
-                    Some(Event::Log { line }) => append_log(&ui, line),
+                    Some(Event::Log { line }) => {
+                        if !repeats.seen(&line) {
+                            append_log(&ui, line);
+                        }
+                    }
                     Some(Event::ProfilesChanged | Event::ProfileStatus { .. }) => refresh_profiles(&ui, &client).await,
                     Some(Event::PackagesChanged) => refresh_packages(&ui, &client).await,
                     Some(Event::AppUpdateAvailable { version, url }) => update_found(&ui, &client, version, url),
@@ -150,11 +162,21 @@ async fn run(ui: Weak<AppWindow>, mut commands: mpsc::UnboundedReceiver<Command>
                             });
                         }
                     }
-                    Some(Event::LabFinished { cancelled, error }) => {
+                    Some(Event::LabFinished {
+                        cancelled,
+                        error,
+                        dns_blocked,
+                        dns_redirected,
+                    }) => {
                         crate::tray::set_testing(false);
                         let _ = ui.upgrade_in_event_loop(move |ui| {
-                            wizard::on_lab_finished(&ui, cancelled, error.clone());
-                            labui::finished(&ui, cancelled, error);
+                            wizard::on_lab_finished(
+                                &ui,
+                                cancelled,
+                                error.clone(),
+                                &labui::dns_note(&dns_blocked, dns_redirected),
+                            );
+                            labui::finished(&ui, cancelled, error, &dns_blocked, dns_redirected);
                         });
                     }
                     None => break,
@@ -610,9 +632,74 @@ async fn refresh_foreign_tools(ui: &Weak<AppWindow>, client: &Client) {
     });
 }
 
+/// The lines of the `RecentLogs` reply that may also come as events: logged after connecting.
+#[derive(Default)]
+struct LogRepeats {
+    lines: Vec<LogLine>,
+    newest_ms: u64,
+}
+
+impl LogRepeats {
+    fn new(snapshot: &[LogLine], since_ms: u64) -> LogRepeats {
+        LogRepeats {
+            lines: snapshot
+                .iter()
+                .filter(|l| l.unix_ms >= since_ms)
+                .cloned()
+                .collect(),
+            newest_ms: snapshot.iter().map(|l| l.unix_ms).max().unwrap_or(0),
+        }
+    }
+
+    /// Whether this event repeats a line already shown. Once an event is newer than the reply,
+    /// nothing later can be a repeat.
+    fn seen(&mut self, line: &LogLine) -> bool {
+        if line.unix_ms > self.newest_ms {
+            self.lines.clear();
+            return false;
+        }
+        match self.lines.iter().position(|l| l == line) {
+            Some(i) => {
+                self.lines.remove(i);
+                true
+            }
+            None => false,
+        }
+    }
+}
+
 fn append_log(ui: &Weak<AppWindow>, line: LogLine) {
     crate::logfile::write(&line);
     let _ = ui.upgrade_in_event_loop(move |ui| {
         crate::logview::append(&ui, convert::log_item(&line));
     });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::LogRepeats;
+    use dpimech_core::model::{LogLevel, LogLine};
+
+    fn line(ms: u64, text: &str) -> LogLine {
+        LogLine {
+            unix_ms: ms,
+            level: LogLevel::Info,
+            source: "p".into(),
+            text: text.into(),
+        }
+    }
+
+    #[test]
+    fn lines_in_the_reply_are_not_shown_twice() {
+        let snapshot = [line(100, "old"), line(2000, "a"), line(2000, "b")];
+        let mut r = LogRepeats::new(&snapshot, 1500);
+        assert!(r.seen(&line(2000, "a")));
+        // The same text logged again at the same moment is a new line, shown once more.
+        assert!(r.seen(&line(2000, "b")));
+        assert!(!r.seen(&line(2000, "b")));
+        assert!(!r.seen(&line(2001, "a")));
+        // After a newer line nothing is held back.
+        assert!(!r.seen(&line(2000, "a")));
+        assert!(!LogRepeats::default().seen(&line(5, "x")));
+    }
 }

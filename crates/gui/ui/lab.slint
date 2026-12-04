@@ -1,6 +1,6 @@
 import { Palette, Button, ComboBox, LineEdit, SpinBox, ProgressIndicator, ListView } from "std-widgets.slint";
 import { Theme, Icons } from "theme.slint";
-import { PageHeader, Badge, Glyph } from "components.slint";
+import { PageHeader, Badge, Glyph, Note } from "components.slint";
 
 export struct LabPack {
     name: string,
@@ -133,6 +133,9 @@ export component LabPage inherits VerticalLayout {
     in property <bool> running;
     in property <float> progress;
     in property <string> status;
+    /// Sites left out because the DNS gets them wrong, and what to do (labui::dns_note).
+    in property <string> dns-note;
+    callback fix-dns;
     in property <string> baseline;
     in property <[LabRow]> results;
     callback engine-changed(int);
@@ -151,6 +154,20 @@ export component LabPage inherits VerticalLayout {
     PageHeader {
         title: @tr("Strategy Lab");
         subtitle: @tr("Finds the settings that work on your connection by trying them on real sites.");
+    }
+
+    // Right under the header: the page does not scroll, and below the setup card it would be
+    // out of sight in a small window.
+    if dns-note != "": HorizontalLayout {
+        spacing: 12px;
+        Note { text: dns-note; horizontal-stretch: 1; }
+        VerticalLayout {
+            alignment: center;
+            Button {
+                text: @tr("Change DNS");
+                clicked => { root.fix-dns(); }
+            }
+        }
     }
 
     // Setup card

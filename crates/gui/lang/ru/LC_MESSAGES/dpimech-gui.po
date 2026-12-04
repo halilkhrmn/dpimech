@@ -4,63 +4,63 @@ msgstr ""
 "Language: ru\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: ui/app.slint:246
+#: ui/app.slint:247
 msgid "Profiles"
 msgstr "Профили"
 
-#: ui/app.slint:251
+#: ui/app.slint:252
 msgid "Strategy Lab"
 msgstr "Лаборатория"
 
-#: ui/app.slint:256
+#: ui/app.slint:257
 msgid "Engines"
 msgstr "Движки"
 
-#: ui/app.slint:262
+#: ui/app.slint:263
 msgid "Logs"
 msgstr "Журнал"
 
-#: ui/app.slint:268
+#: ui/app.slint:269
 msgid "Settings"
 msgstr "Настройки"
 
-#: ui/app.slint:319
+#: ui/app.slint:320
 msgid "Another DPI tool is running: {}. Two tools on the same traffic break connections — close it, or turn DPIMech's profiles off."
 msgstr "Работает другой инструмент обхода DPI: {}. Два инструмента на одном трафике ломают соединения — закройте его или выключите профили DPIMech."
 
-#: ui/app.slint:327
+#: ui/app.slint:328
 msgid "Hide"
 msgstr "Скрыть"
 
-#: ui/app.slint:345
+#: ui/app.slint:346
 msgid "Also running: {}. It can get in the way of DPIMech; if sites do not open, pause or close it and try again."
 msgstr "Также запущено: {}. Это может мешать DPIMech; если сайты не открываются, приостановите или закройте его и попробуйте снова."
 
-#: ui/app.slint:370
+#: ui/app.slint:371
 msgid "DPIMech {} is ready to install."
 msgstr "DPIMech {} готов к установке."
 
-#: ui/app.slint:374
+#: ui/app.slint:375
 msgid "Restart and update"
 msgstr "Перезапустить и обновить"
 
-#: ui/app.slint:396
+#: ui/app.slint:397
 msgid "Background service is not running. Engines can't be started until it is."
 msgstr "Фоновая служба не запущена. Пока она не работает, движки нельзя запустить."
 
-#: ui/app.slint:409
+#: ui/app.slint:410
 msgid "Starting…"
 msgstr "Запуск…"
 
-#: ui/app.slint:409
+#: ui/app.slint:410
 msgid "Start the service"
 msgstr "Запустить службу"
 
-#: ui/app.slint:434
+#: ui/app.slint:435
 msgid "The background service is not running"
 msgstr "Фоновая служба не запущена"
 
-#: ui/app.slint:440
+#: ui/app.slint:441
 msgid "Profiles, engines and the Strategy Lab work through it. Start it with the button above; Logs and Settings stay available."
 msgstr "Профили, движки и Лаборатория стратегий работают через неё. Запустите её кнопкой выше; Журнал и Настройки остаются доступными."
 
@@ -372,39 +372,39 @@ msgstr "Исключение добавлено"
 msgid "Use"
 msgstr "Использовать"
 
-#: ui/lab.slint:153
+#: ui/lab.slint:156
 msgid "Finds the settings that work on your connection by trying them on real sites."
 msgstr "Находит настройки, которые работают на вашем подключении, проверяя их на реальных сайтах."
 
-#: ui/lab.slint:179
+#: ui/lab.slint:196
 msgid "Detect my ISP"
 msgstr "Определить провайдера"
 
-#: ui/lab.slint:187
+#: ui/lab.slint:204
 msgid "Sites"
 msgstr "Сайты"
 
-#: ui/lab.slint:219
+#: ui/lab.slint:236
 msgid "Other sites, e.g. example.com, another.org"
 msgstr "Другие сайты, напр. example.com, another.org"
 
-#: ui/lab.slint:226
+#: ui/lab.slint:243
 msgid "Strategies"
 msgstr "Стратегии"
 
-#: ui/lab.slint:229
+#: ui/lab.slint:246
 msgid "Update online lists"
 msgstr "Обновить онлайн-списки"
 
-#: ui/lab.slint:233
+#: ui/lab.slint:250
 msgid "Tries per site"
 msgstr "Попыток на сайт"
 
-#: ui/lab.slint:247
+#: ui/lab.slint:264
 msgid "Start test"
 msgstr "Начать проверку"
 
-#: ui/lab.slint:288
+#: ui/lab.slint:305
 msgid "Results appear here, best first."
 msgstr "Результаты появятся здесь, лучшие сверху."
 
@@ -812,55 +812,55 @@ msgstr "DPIMech открывает только приложения, котор
 msgid "the menu entry has no command"
 msgstr "в пункте меню нет команды"
 
-#: src/bridge.rs:75
+#: src/bridge.rs:81
 msgid "Start it with: dpimech-service run"
 msgstr "Запустите её командой: dpimech-service run"
 
-#: src/bridge.rs:98
+#: src/bridge.rs:104
 msgid "Version {} · data in {}"
 msgstr "Версия {} · данные в {}"
 
-#: src/bridge.rs:195
+#: src/bridge.rs:217
 msgid "Could not update: {}"
 msgstr "Не удалось обновить: {}"
 
-#: src/bridge.rs:210
+#: src/bridge.rs:232
 msgid "You have the latest version ({})."
 msgstr "У вас последняя версия ({})."
 
-#: src/bridge.rs:213
+#: src/bridge.rs:235
 msgid "Could not check for updates: {}"
 msgstr "Не удалось проверить обновления: {}"
 
-#: src/bridge.rs:288
+#: src/bridge.rs:310
 msgid "Could not load strategies: {}"
 msgstr "Не удалось загрузить стратегии: {}"
 
-#: src/bridge.rs:300
+#: src/bridge.rs:322
 msgid "ISP lookup failed: {}"
 msgstr "Не удалось определить провайдера: {}"
 
-#: src/bridge.rs:406
+#: src/bridge.rs:428
 msgid "DPIMech {} is downloaded. Restart DPIMech to update."
 msgstr "DPIMech {} загружен. Перезапустите DPIMech, чтобы обновить."
 
-#: src/bridge.rs:420
+#: src/bridge.rs:442
 msgid "Version {} is available."
 msgstr "Доступна версия {}."
 
-#: src/bridge.rs:435
+#: src/bridge.rs:457
 msgid "Downloading DPIMech {}…"
 msgstr "Загрузка DPIMech {}…"
 
-#: src/bridge.rs:467
+#: src/bridge.rs:489
 msgid "Saved the log to {}"
 msgstr "Журнал сохранён: {}"
 
-#: src/bridge.rs:511
+#: src/bridge.rs:533
 msgid "Looking up…"
 msgstr "Поиск…"
 
-#: src/bridge.rs:513
+#: src/bridge.rs:535
 msgid "This needs the background service."
 msgstr "Для этого нужна фоновая служба."
 
@@ -1056,35 +1056,67 @@ msgstr "Стандартный набор: известные настройки
 msgid "{}: downloaded from {}."
 msgstr "{}: загружено из {}."
 
-#: src/labui.rs:187
+#: src/labui.rs:152
+msgid "Pick at least one site."
+msgstr "Выберите хотя бы один сайт."
+
+#: src/labui.rs:165
+msgid "No strategies loaded yet."
+msgstr "Стратегии ещё не загружены."
+
+#: src/labui.rs:188
 msgid "Testing {} strategies… engines run briefly in the background."
 msgstr "Проверка стратегий: {}… движки ненадолго запускаются в фоне."
 
-#: src/labui.rs:200
+#: src/labui.rs:201
 msgid "Without any bypass every test site already works — nothing to fix on this network for these sites."
 msgstr "Без обхода все тестовые сайты уже работают — в этой сети для них ничего исправлять не нужно."
 
-#: src/labui.rs:204
+#: src/labui.rs:205
 msgid "Without any bypass only {}/{} requests succeed. Blocked: {}."
 msgstr "Без обхода успешны только {}/{} запросов. Заблокированы: {}."
 
-#: src/labui.rs:235
+#: src/labui.rs:244
 msgid "Cancelled."
 msgstr "Отменено."
 
-#: src/labui.rs:236
+#: src/labui.rs:245
 msgid "Stopped: {}"
 msgstr "Остановлено: {}"
 
-#: src/labui.rs:237
+#: src/labui.rs:247
+msgid "Not tested: the DNS gets every site wrong. See above."
+msgstr "Не проверено: DNS даёт неверный адрес для всех сайтов. См. выше."
+
+#: src/labui.rs:250
+msgid "Sites blocked by DNS were left out (see above). {}"
+msgstr "Сайты, заблокированные через DNS, исключены (см. выше). {}"
+
+#: src/labui.rs:253
+msgid "{} strategies opened the other sites in every round."
+msgstr "Стратегий, открывших остальные сайты в каждом раунде: {}."
+
+#: src/labui.rs:258
+msgid "None opened the other sites in every round."
+msgstr "Ни одна не открыла остальные сайты в каждом раунде."
+
+#: src/labui.rs:261
 msgid "Done — {} strategies opened every site in every round. Press “Use” on the top one."
 msgstr "Готово — {} стратегий открыли все сайты в каждом раунде. Нажмите «Использовать» у верхней."
 
-#: src/labui.rs:241
+#: src/labui.rs:265
 msgid "Done — none opened every site in every round. Try another engine, more tries per site, or updated online lists."
 msgstr "Готово — ни одна не открыла все сайты в каждом раунде. Попробуйте другой движок, больше попыток на сайт или обновлённые онлайн-списки."
 
-#: src/labui.rs:271
+#: src/labui.rs:280
+msgid "Left out of the test: {} get a wrong address or none although your DNS is a public service, so your modem or internet provider changes DNS answers. No strategy can fix that: turn on encrypted DNS (DNS over HTTPS or DNS over TLS) in your modem, then test again."
+msgstr "Исключены из проверки: {} получают неверный адрес или никакого, хотя ваш DNS — публичный сервис, значит модем или интернет-провайдер подменяет ответы DNS. Ни одна стратегия это не исправит: включите зашифрованный DNS (DNS over HTTPS или DNS over TLS) в модеме и проверьте снова."
+
+#: src/labui.rs:285
+msgid "Left out of the test: your DNS sends {} to a wrong address, and no strategy can open a site that way. Change the DNS, then test again."
+msgstr "Исключены из проверки: ваш DNS отправляет {} на неверный адрес, и ни одна стратегия не откроет сайт так. Смените DNS и проверьте снова."
+
+#: src/labui.rs:314
 msgid "No bypass"
 msgstr "Без обхода"
 
@@ -1112,37 +1144,37 @@ msgstr "Профиль остановился сразу после запуск
 msgid "The profile is taking too long to start. The Logs page in DPIMech shows why."
 msgstr "Профиль запускается слишком долго. Причину покажет страница «Журнал» в DPIMech."
 
-#: src/main.rs:139
-msgid "Your network's own (no change)"
-msgstr "DNS вашей сети (без изменений)"
-
-#: src/main.rs:155
+#: src/main.rs:147
 msgid "The background service is not running."
 msgstr "Фоновая служба не запущена."
 
-#: src/main.rs:467
+#: src/main.rs:461
 msgid "Folder for DPIMech log files"
 msgstr "Папка для файлов журнала DPIMech"
 
-#: src/main.rs:666
+#: src/main.rs:660
 msgid "The service is installed. Connecting…"
 msgstr "Служба установлена. Подключение…"
 
-#: src/main.rs:667
+#: src/main.rs:661
 msgid "Installing the service failed: {}"
 msgstr "Не удалось установить службу: {}"
 
-#: src/main.rs:681
+#: src/main.rs:675
 msgid "Installing… confirm the prompt. DPIMech connects by itself when the service is ready."
 msgstr "Установка… подтвердите запрос. DPIMech подключится сам, когда служба будет готова."
 
-#: src/main.rs:683
+#: src/main.rs:677
 msgid "Could not start the installer: {}"
 msgstr "Не удалось запустить установку: {}"
 
-#: src/main.rs:758
+#: src/main.rs:752
 msgid "Downloading online lists…"
 msgstr "Загрузка онлайн-списков…"
+
+#: src/main.rs:950
+msgid "Your network's own (no change)"
+msgstr "DNS вашей сети (без изменений)"
 
 #: src/notify.rs:32
 msgid "No internet connection"
@@ -1312,10 +1344,6 @@ msgstr "Сообщить о проблеме…"
 msgid "Quit"
 msgstr "Выход"
 
-#: src/wizard.rs:207
-msgid "Pick at least one site."
-msgstr "Выберите хотя бы один сайт."
-
 #: src/wizard.rs:218
 msgid "Add at least one app (for example Discord)."
 msgstr "Добавьте хотя бы одно приложение (например, Discord)."
@@ -1328,70 +1356,70 @@ msgstr "Фоновая служба DPIMech не запущена. Вернит�
 msgid "Installing {} failed: {}"
 msgstr "Не удалось установить {}: {}"
 
-#: src/wizard.rs:392
+#: src/wizard.rs:393
 msgid "The test was cancelled."
 msgstr "Проверка отменена."
 
-#: src/wizard.rs:396
+#: src/wizard.rs:397
 msgid "The test failed: {}"
 msgstr "Проверка не удалась: {}"
 
-#: src/wizard.rs:404
+#: src/wizard.rs:405
 msgid "Good news: these sites already open normally on your connection, so nothing needs to be changed."
 msgstr "Хорошие новости: эти сайты уже нормально открываются на вашем подключении, ничего менять не нужно."
 
-#: src/wizard.rs:443
+#: src/wizard.rs:449
 msgid "My sites"
 msgstr "Мои сайты"
 
-#: src/wizard.rs:465
+#: src/wizard.rs:471
 msgid "Could not create the profile: {}"
 msgstr "Не удалось создать профиль: {}"
 
-#: src/wizard.rs:471
+#: src/wizard.rs:477
 msgid "“{}” is on and starts automatically with the computer."
 msgstr "«{}» включён и будет запускаться вместе с компьютером."
 
-#: src/wizard.rs:477
+#: src/wizard.rs:483
 msgid "{}/{} test requests worked ({} ms on average)."
 msgstr "Успешных проверочных запросов: {}/{} (в среднем {} мс)."
 
-#: src/wizard.rs:485
+#: src/wizard.rs:491
 msgid "No setting worked every time, so this one may be unreliable. If the connection fails, try “The whole computer” (zapret) or the Strategy Lab."
 msgstr "Ни одна настройка не сработала каждый раз, поэтому эта может быть ненадёжной. Если подключение не работает, попробуйте «Весь компьютер» (zapret) или Лабораторию стратегий."
 
-#: src/wizard.rs:493
+#: src/wizard.rs:499
 msgid "Set your browser or app to use the SOCKS5 proxy 127.0.0.1:{}."
 msgstr "Укажите в браузере или приложении SOCKS5-прокси 127.0.0.1:{}."
 
-#: src/wizard.rs:500
+#: src/wizard.rs:506
 msgid "Restart the chosen apps if they were already open."
 msgstr "Перезапустите выбранные приложения, если они уже были открыты."
 
-#: src/wizard.rs:526
+#: src/wizard.rs:532
 msgid "The engine could not run on this computer: {}."
 msgstr "Движок не смог запуститься на этом компьютере: {}."
 
-#: src/wizard.rs:532
+#: src/wizard.rs:538
 msgid "Try again later, add other sites, or run the Strategy Lab from the full interface to test more settings."
 msgstr "Попробуйте позже, добавьте другие сайты или запустите лабораторию стратегий из полного интерфейса, чтобы проверить больше настроек."
 
-#: src/wizard.rs:536
+#: src/wizard.rs:542
 msgid "Try “The whole computer” (zapret) or run the Strategy Lab from the full interface."
 msgstr "Попробуйте «Весь компьютер» (zapret) или запустите лабораторию стратегий из полного интерфейса."
 
-#: src/wizard.rs:541
+#: src/wizard.rs:547
 msgid "No setting worked on your connection for these sites."
 msgstr "Ни одна настройка не сработала на вашем подключении для этих сайтов."
 
-#: src/wizard.rs:607
+#: src/wizard.rs:613
 msgid "Install {}"
 msgstr "Установить {}"
 
-#: src/wizard.rs:623
+#: src/wizard.rs:629
 msgid "Find a setting that works on your connection"
 msgstr "Найти настройку, которая работает на вашем подключении"
 
-#: src/wizard.rs:632
+#: src/wizard.rs:638
 msgid "Create the profile and turn it on"
 msgstr "Создать профиль и включить его"

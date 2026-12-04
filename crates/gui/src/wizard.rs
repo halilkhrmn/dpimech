@@ -384,7 +384,8 @@ pub fn on_lab_progress(ui: &AppWindow, done: u32, total: u32, result: &LabResult
     });
 }
 
-pub fn on_lab_finished(ui: &AppWindow, cancelled: bool, error: Option<String>) {
+/// `dns_note`: sites the test left out because the DNS gets them wrong (labui::dns_note).
+pub fn on_lab_finished(ui: &AppWindow, cancelled: bool, error: Option<String>, dns_note: &str) {
     if STATE.with_borrow(|s| s.phase != Phase::Testing) {
         return;
     }
@@ -408,7 +409,12 @@ pub fn on_lab_finished(ui: &AppWindow, cancelled: bool, error: Option<String>) {
         return;
     }
     let Some(best) = best else {
-        fail(ui, &no_setting_message());
+        // No strategy can get past a wrong address: say that instead of "try another engine".
+        if dns_note.is_empty() {
+            fail(ui, &no_setting_message());
+        } else {
+            fail(ui, dns_note);
+        }
         return;
     };
     save_profile(ui, &best);
