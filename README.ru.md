@@ -63,6 +63,16 @@
 - Код: сделайте fork и откройте pull request; как это сделать, описано в [CONTRIBUTING.md](CONTRIBUTING.md).
 - Переводы лежат в [`crates/gui/lang`](crates/gui/lang) в виде обычных файлов `.po`.
 
+## Поддержка
+
+DPIMech бесплатен и останется бесплатным. Если он вам помог и вы хотите поддержать разработку, можно отправить пожертвование в USDT:
+
+<img src="site/donate-usdt-trc20.png" width="140" alt="USDT TRC20 QR">
+
+`TPyzVLPQz2wdbX7NmxxQayj8Zap5JKSD8j`
+
+**Сеть: только Tron (TRC20).** Монеты, отправленные в другой сети (ERC20, BEP20…), будут потеряны.
+
 ## Благодарности
 
 - **Логотип:** автор — [Kim De Vries](https://www.artstation.com/kdevries21), нарисован вручную. ИИ при его создании не использовался.

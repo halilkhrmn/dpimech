@@ -121,6 +121,12 @@ Phases are defined in [PLAN.md](PLAN.md). Tick items as they land; add a dated l
 
 ## Work log
 
+### 2026-12-04 — Donations (USDT TRC20)
+- Done: `.github/FUNDING.yml` (Sponsor button → landing page `#support`), "Support" section with the USDT
+  (TRC20) address and QR code on the landing page and in all five READMEs. DECISIONS #62. Same as the Android repo.
+- Verified: the QR image (`site/donate-usdt-trc20.png`) decodes back to the address (OpenCV).
+- Open: nothing in the app itself.
+
 ### 2026-11-24 (56) — DNS shown, optionally set (released in 0.4.6)
 - Why: step 3 of the plan; owner: show the DNS in use always, setting it is an optional extra.
 - Done: `netdns.rs` (read per OS; set / keep / restore), `Request::DnsInUse` / `SetDns`, Settings → Network

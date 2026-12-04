@@ -529,3 +529,9 @@ own release), a launchd service and an unsigned universal `.dmg`. The wizard hid
   DPIMech was left out: Windows 10 does not have it, and with no UDP fallback a blocked DoH would leave the
   computer without DNS. A local DNS-over-HTTPS resolver in the service (works on Windows 10 too) is the
   candidate for a later version.
+
+## 62. Donations by USDT (TRC20) through the landing page (2026-12-04)
+GitHub Sponsors needs a bank account and tax forms; the owner chose a crypto address instead.
+`FUNDING.yml` has only a `custom` link to the landing page's Support section, so the address lives in
+one place on the web (plus the READMEs) and can change without a release. The network (TRC20) is written
+next to the address everywhere, because coins sent on another network are lost. The Android app does the same.

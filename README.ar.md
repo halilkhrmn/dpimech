@@ -69,6 +69,16 @@
 - الشيفرة: انسخ المشروع (fork) وافتح طلب دمج (pull request)؛ يشرح [CONTRIBUTING.md](CONTRIBUTING.md) الطريقة.
 - الترجمات موجودة في [`crates/gui/lang`](crates/gui/lang) كملفات `.po` عادية.
 
+## الدعم
+
+DPIMech مجاني وسيبقى مجانيًا. إذا أفادك وأردت دعم تطويره، يمكنك إرسال تبرع بعملة USDT:
+
+<img src="site/donate-usdt-trc20.png" width="140" alt="USDT TRC20 QR">
+
+`TPyzVLPQz2wdbX7NmxxQayj8Zap5JKSD8j`
+
+**الشبكة: Tron (TRC20) فقط.** العملات المرسلة عبر شبكة أخرى (ERC20، BEP20…) تضيع.
+
 ## شكر
 
 - **الشعار:** من تصميم [Kim De Vries](https://www.artstation.com/kdevries21)، مرسوم يدويًا. لم يُستخدم الذكاء الاصطناعي في صنعه.
