@@ -35,6 +35,9 @@ export component AppWindow inherits Window {
     in-out property <int> dns-chosen;
     in-out property <bool> dns-busy;
     in property <string> dns-error;
+    /// DPIMech's encrypted DNS: how it does (convert::encrypted_text); empty when not chosen.
+    in property <string> dns-encrypted;
+    in property <bool> dns-encrypted-warn;
     callback set-dns(int);
     /// What a profile's DNS problem means and what to do (convert::dns_problem); empty if none.
     in property <string> dns-problem;
@@ -540,6 +543,8 @@ export component AppWindow inherits Window {
                 dns-error: dns-error;
                 set-dns(i) => { root.set-dns(i); }
                 dns-problem: dns-problem;
+                dns-encrypted: dns-encrypted;
+                dns-encrypted-warn: dns-encrypted-warn;
                 show-dns <=> root.show-dns;
                 os-name: os-name;
                 start-with-windows: start-with-windows;

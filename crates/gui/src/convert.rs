@@ -15,6 +15,39 @@ use crate::{AppItem, LogItem, PackageItem, ProfileDraft, ProfileItem};
 /// One line per connection: "Wi-Fi: 192.168.1.1 (router) — from your network".
 /// With `upstream` (what the servers forward to) as a last line when it adds something: the
 /// computer asks the router, the router asks, e.g., Cloudflare.
+/// The line under the DNS setting while DPIMech's encrypted DNS is chosen, and whether it is a
+/// warning (no encrypted service answers).
+pub fn encrypted_text(s: &dpimech_core::model::EncryptedDnsStatus) -> (String, bool) {
+    if s.fallback {
+        let why = s.error.as_deref().unwrap_or_default();
+        return (
+            trf!(
+                "Encrypted DNS cannot reach {} right now ({}). Your network's own DNS answers meanwhile; DPIMech tries again every 30 seconds.",
+                s.provider,
+                why
+            ),
+            true,
+        );
+    }
+    let text = if s.answered_by.is_empty() {
+        trf!(
+            "Encrypted DNS ({}) is on: DPIMech answers DNS on this computer and asks {} over an encrypted connection.",
+            s.provider,
+            s.provider
+        )
+    } else if s.answered_by != s.provider {
+        trf!(
+            "Encrypted DNS works through {} ({} did not answer) · {} ms",
+            s.answered_by,
+            s.provider,
+            s.latency_ms
+        )
+    } else {
+        trf!("Encrypted DNS works: {} · {} ms", s.provider, s.latency_ms)
+    };
+    (text, false)
+}
+
 pub fn dns_text(connections: &[dpimech_core::model::DnsInUse], upstream: Option<&str>) -> String {
     let mut lines: Vec<String> = connections
         .iter()
@@ -366,7 +399,7 @@ pub fn dns_problem(profiles: &[ProfileState]) -> String {
     };
     if b.redirected {
         trf!(
-            "Your DNS is already a public service, but the answer for {} is changed on the way: your modem or internet provider redirects DNS, so choosing another service here does not help. Turn on encrypted DNS (DNS over HTTPS or DNS over TLS) in your modem's settings; on Windows 11 also in Settings → Network & internet → your connection → DNS server assignment.",
+            "Your DNS is already a public service, but the answer for {} is changed on the way: your modem or internet provider redirects plain DNS, so another plain service does not help. Choose an encrypted service below (the ones marked \"encrypted\"), or turn on encrypted DNS in your modem's settings.",
             b.host
         )
     } else {

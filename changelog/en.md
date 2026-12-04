@@ -3,7 +3,9 @@
 User-facing changes per version. The app shows the new entries once after an update ("What's new"),
 and the release page on GitHub uses the English text. Translations: tr.md, ru.md, fa.md, ar.md.
 
-## 0.4.11
+## 0.5.0
+- Encrypted DNS (optional). Settings → Network now lists encrypted services: Cloudflare, Quad9, Google and AdGuard. When you choose one, DPIMech answers DNS on your computer and asks the service over HTTPS, so a modem or provider that changes DNS answers on the way (the reason Discord or Roblox stay blocked on some connections in Turkey) no longer can. If no encrypted service can be reached, your network's own DNS answers meanwhile and DPIMech tries again every 30 seconds; while the background service is stopped, your network's own DNS is used. Off unless you choose it.
+- The "DNS answers are changed on the way" warnings on the profile card, in the Strategy Lab and in notifications now point to the encrypted choices.
 - Windows: context menus work again: Cut / Copy / Paste in text fields and the ⋯ menu on profile cards (clicking an item did nothing). They now follow the app's language.
 - Profile cards show the whole name and status when you point at a text that is cut off.
 

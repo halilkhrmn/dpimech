@@ -81,7 +81,7 @@ fn describe(
             {
                 let body = if b.redirected {
                     tr(
-                        "Your modem or internet provider changes DNS answers. Turn on encrypted DNS in the modem; details in DPIMech under Settings → Network.",
+                        "Your modem or internet provider changes DNS answers. Choose an encrypted DNS in DPIMech under Settings → Network, or turn it on in the modem.",
                     )
                 } else {
                     tr(

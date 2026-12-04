@@ -1,6 +1,8 @@
 # Değişiklikler
 
-## 0.4.11
+## 0.5.0
+- Şifreli DNS (isteğe bağlı). Ayarlar → Ağ artık şifreli servisleri de listeliyor: Cloudflare, Quad9, Google ve AdGuard. Birini seçtiğinizde DPIMech DNS'i bilgisayarınızda cevaplıyor ve servise HTTPS ile soruyor; böylece DNS cevaplarını yolda değiştiren bir modem ya da sağlayıcı (Türkiye'de bazı bağlantılarda Discord ya da Roblox'un açılmamasının sebebi) bunu artık yapamıyor. Hiçbir şifreli servise ulaşılamazsa bu arada ağınızın kendi DNS'i cevap veriyor ve DPIMech her 30 saniyede bir yeniden deniyor; arka plan servisi durduğunda ağınızın kendi DNS'i kullanılıyor. Siz seçmedikçe kapalı.
+- Profil kartındaki, Strateji Laboratuvarı'ndaki ve bildirimlerdeki "DNS cevapları yolda değiştiriliyor" uyarıları artık şifreli seçenekleri gösteriyor.
 - Windows: sağ tık menüleri yeniden çalışıyor: metin kutularında Kes / Kopyala / Yapıştır ve profil kartlarındaki ⋯ menüsü (bir öğeye tıklamak hiçbir şey yapmıyordu). Artık uygulamanın dilini de kullanıyorlar.
 - Profil kartları, kesilen bir metnin üzerine gelindiğinde adın ve durumun tamamını gösteriyor.
 

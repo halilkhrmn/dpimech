@@ -12,6 +12,7 @@ mod acl;
 mod crash;
 mod defender;
 mod dnscheck;
+mod dohdns;
 #[cfg(windows)]
 mod firewall;
 mod foreign;
@@ -170,7 +171,13 @@ pub fn run_until(
     runtime.block_on(async {
         let (events, _) = broadcast::channel(256);
         let dns_data = data.clone();
+        let dns_stop = data.clone();
         let supervisor = Supervisor::new(data, events.clone())?;
+        // Before anything else asks DNS: the system may point to DPIMech's own server.
+        {
+            let (data, logs) = (dns_data.clone(), supervisor.logs.clone());
+            let _ = tokio::task::spawn_blocking(move || netdns::resume(&data, logs)).await;
+        }
         supervisor.spawn_background().await;
         // A DNS service chosen in DPIMech also goes to connections that come up later.
         tokio::spawn(async move {
@@ -186,6 +193,7 @@ pub fn run_until(
             _ = shutdown => Ok(()),
         };
         supervisor.stop_all().await;
+        let _ = tokio::task::spawn_blocking(move || netdns::suspend(&dns_stop)).await;
         // Give engines a moment to exit after the kill signal.
         tokio::time::sleep(std::time::Duration::from_millis(300)).await;
         result

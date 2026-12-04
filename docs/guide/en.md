@@ -137,8 +137,11 @@ against `strategies/domains.json`.
   next to DPIMech, connections break in strange ways. DPIMech warns you when it sees one.
 - **Still blocked? Check your DNS.** Some providers (for example in Turkey) also block sites by
   giving a wrong address for their names; no engine can fix that. The Strategy Lab warns when your
-  DNS answers differently from 1.1.1.1. Then set your DNS to `1.1.1.1` / `1.0.0.1` (or turn on
-  "DNS over HTTPS" in your system or browser).
+  DNS answers differently from 1.1.1.1, and the profile card says "DNS blocks …". Then choose a DNS in
+  Settings → *Network*. If a public DNS such as `1.1.1.1` still gets wrong answers, your modem or
+  provider changes plain DNS on the way: choose one of the **encrypted** services there (DPIMech then
+  answers DNS on your computer and asks the service over HTTPS), or turn on encrypted DNS in your modem.
+  Encrypted DNS is optional and off unless you choose it.
 - **Logs:** Settings → *Log*. When a profile stops with an error, the recent log is saved to a file
   by itself. *Detailed log* also records every connection (site, address, how it ended) — turn it
   on to find out why something does not open, and attach the file when asking for help.

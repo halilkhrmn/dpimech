@@ -82,8 +82,8 @@ install -Dm644 crates/gui/assets/dpimech.png %{buildroot}%{_datadir}/icons/hicol
 %{_datadir}/icons/hicolor/256x256/apps/dpimech.png
 
 %changelog
-* Sat Dec 05 2026 Halil Kahraman <halilkahraman@yandex.com> - 0.4.11-1
-- Context menus work on Windows; tooltips on cut-off card text
+* Sat Dec 05 2026 Halil Kahraman <halilkahraman@yandex.com> - 0.5.0-1
+- Optional encrypted DNS; context menus work on Windows; tooltips on cut-off card text
 * Fri Dec 04 2026 Halil Kahraman <halilkahraman@yandex.com> - 0.4.10-1
 - Strategy Lab leaves out DNS-blocked sites; no duplicate log lines; quieter autostart conflicts
 * Thu Dec 03 2026 Halil Kahraman <halilkahraman@yandex.com> - 0.4.9-1

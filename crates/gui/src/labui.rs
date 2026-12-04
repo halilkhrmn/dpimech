@@ -278,7 +278,7 @@ pub fn dns_note(blocked: &[String], redirected: bool) -> String {
     let sites = blocked.join(", ");
     if redirected {
         trf!(
-            "Left out of the test: {} get a wrong address or none although your DNS is a public service, so your modem or internet provider changes DNS answers. No strategy can fix that: turn on encrypted DNS (DNS over HTTPS or DNS over TLS) in your modem, then test again.",
+            "Left out of the test: {} get a wrong address or none although your DNS is a public service, so your modem or internet provider changes DNS answers. No strategy can fix that: choose an encrypted DNS (Change DNS) or turn it on in your modem, then test again.",
             sites
         )
     } else {

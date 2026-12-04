@@ -4,63 +4,63 @@ msgstr ""
 "Language: tr\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: ui/app.slint:247
+#: ui/app.slint:250
 msgid "Profiles"
 msgstr "Profiller"
 
-#: ui/app.slint:252
+#: ui/app.slint:255
 msgid "Strategy Lab"
 msgstr "Strateji Laboratuvarı"
 
-#: ui/app.slint:257
+#: ui/app.slint:260
 msgid "Engines"
 msgstr "Motorlar"
 
-#: ui/app.slint:263
+#: ui/app.slint:266
 msgid "Logs"
 msgstr "Kayıtlar"
 
-#: ui/app.slint:269
+#: ui/app.slint:272
 msgid "Settings"
 msgstr "Ayarlar"
 
-#: ui/app.slint:320
+#: ui/app.slint:323
 msgid "Another DPI tool is running: {}. Two tools on the same traffic break connections — close it, or turn DPIMech's profiles off."
 msgstr "Başka bir DPI aracı çalışıyor: {}. Aynı trafikte iki araç bağlantıları bozar — onu kapat ya da DPIMech profillerini kapat."
 
-#: ui/app.slint:328
+#: ui/app.slint:331
 msgid "Hide"
 msgstr "Gizle"
 
-#: ui/app.slint:346
+#: ui/app.slint:349
 msgid "Also running: {}. It can get in the way of DPIMech; if sites do not open, pause or close it and try again."
 msgstr "Ayrıca çalışıyor: {}. DPIMech'in işine karışabilir; siteler açılmazsa onu duraklat ya da kapat ve tekrar dene."
 
-#: ui/app.slint:371
+#: ui/app.slint:374
 msgid "DPIMech {} is ready to install."
 msgstr "DPIMech {} kurulmaya hazır."
 
-#: ui/app.slint:375
+#: ui/app.slint:378
 msgid "Restart and update"
 msgstr "Yeniden başlat ve güncelle"
 
-#: ui/app.slint:397
+#: ui/app.slint:400
 msgid "Background service is not running. Engines can't be started until it is."
 msgstr "Arka plan servisi çalışmıyor. Servis çalışmadan motorlar başlatılamaz."
 
-#: ui/app.slint:410
+#: ui/app.slint:413
 msgid "Starting…"
 msgstr "Başlıyor…"
 
-#: ui/app.slint:410
+#: ui/app.slint:413
 msgid "Start the service"
 msgstr "Servisi başlat"
 
-#: ui/app.slint:435
+#: ui/app.slint:438
 msgid "The background service is not running"
 msgstr "Arka plan servisi çalışmıyor"
 
-#: ui/app.slint:441
+#: ui/app.slint:444
 msgid "Profiles, engines and the Strategy Lab work through it. Start it with the button above; Logs and Settings stay available."
 msgstr "Profiller, motorlar ve Strateji Laboratuvarı onun üzerinden çalışır. Yukarıdaki düğmeyle başlat; Kayıtlar ve Ayarlar açık kalır."
 
@@ -448,163 +448,167 @@ msgstr "Ayrıntılı kayıt"
 msgid "Also logs every connection (site, address, how it ended) and each tested strategy. Turn it on to find out why something does not open; it makes the log much longer."
 msgstr "Her bağlantıyı (site, adres, nasıl bittiği) ve denenen her stratejiyi de kaydeder. Bir şeyin neden açılmadığını bulmak için aç; kayıtları çok uzatır."
 
-#: ui/pages.slint:222
+#: ui/pages.slint:224
 msgid "Interface"
 msgstr "Arayüz"
 
-#: ui/pages.slint:229
+#: ui/pages.slint:231
 msgid "Easy mode"
 msgstr "Kolay mod"
 
-#: ui/pages.slint:231
+#: ui/pages.slint:233
 msgid "Fewer menus; the setup wizard does the work. Turn off for engines, the Strategy Lab and logs."
 msgstr "Daha az menü; işi kurulum sihirbazı yapar. Motorlar, Strateji Laboratuvarı ve kayıtlar için kapat."
 
-#: ui/pages.slint:248
+#: ui/pages.slint:250
 msgid "Language"
 msgstr "Dil"
 
-#: ui/pages.slint:256
+#: ui/pages.slint:258
 msgid "Run the setup wizard again"
 msgstr "Kurulum sihirbazını yeniden çalıştır"
 
-#: ui/pages.slint:257
+#: ui/pages.slint:259
 msgid "Open wizard"
 msgstr "Sihirbazı aç"
 
-#: ui/pages.slint:263
+#: ui/pages.slint:265
 msgid "Startup"
 msgstr "Başlangıç"
 
-#: ui/pages.slint:270
+#: ui/pages.slint:272
 msgid "Start DPIMech when I sign in"
 msgstr "Oturum açınca DPIMech'i başlat"
 
-#: ui/pages.slint:272
+#: ui/pages.slint:274
 msgid "Starts in the tray. Profiles run only while DPIMech is open."
 msgstr "Tepside başlar. Profiller yalnızca DPIMech açıkken çalışır."
 
-#: ui/pages.slint:292
+#: ui/pages.slint:294
 msgid "Log"
 msgstr "Kayıt"
 
-#: ui/pages.slint:299
+#: ui/pages.slint:301
 msgid "Save the log to daily files"
 msgstr "Kaydı günlük dosyalara yaz"
 
-#: ui/pages.slint:301
+#: ui/pages.slint:303
 msgid "One file per day while DPIMech is open; files older than 14 days are deleted. Even when this is off, the recent log is saved to this folder if a profile stops with an error."
 msgstr "DPIMech açıkken her gün için bir dosya; 14 günden eski dosyalar silinir. Bu kapalıyken bile bir profil hatayla durursa son kayıtlar bu klasöre kaydedilir."
 
-#: ui/pages.slint:328
+#: ui/pages.slint:330
 msgid "Change folder…"
 msgstr "Klasörü değiştir…"
 
-#: ui/pages.slint:329
+#: ui/pages.slint:331
 msgid "Open folder"
 msgstr "Klasörü aç"
 
-#: ui/pages.slint:337
+#: ui/pages.slint:339
 msgid "Shortcuts"
 msgstr "Kısayollar"
 
-#: ui/pages.slint:344
+#: ui/pages.slint:346
 msgid "Profile shortcuts on the desktop and in the menu: {}"
 msgstr "Masaüstündeki ve menüdeki profil kısayolları: {}"
 
-#: ui/pages.slint:348
+#: ui/pages.slint:350
 msgid "Create one by right-clicking a profile or with its menu button. Deleting a profile removes its shortcuts."
 msgstr "Bir profile sağ tıklayarak ya da menü düğmesiyle oluşturun. Profil silinince kısayolları da silinir."
 
-#: ui/pages.slint:355
+#: ui/pages.slint:357
 msgid "Remove all shortcuts"
 msgstr "Tüm kısayolları kaldır"
 
-#: ui/pages.slint:363
+#: ui/pages.slint:365
 msgid "Network"
 msgstr "Ağ"
 
-#: ui/pages.slint:369
+#: ui/pages.slint:371
 msgid "This network: {}"
 msgstr "Bu ağ: {}"
 
-#: ui/pages.slint:371
+#: ui/pages.slint:373
 msgid "DPIMech remembers which strategy works on each network and switches to it when you come back. On a new network it checks the profiles' sites and, when they do not open, tests strategies by itself (ByeDPI, SpoofDPI, tpws)."
 msgstr "DPIMech her ağda hangi stratejinin çalıştığını hatırlar ve o ağa dönünce ona geçer. Yeni bir ağda profillerin sitelerini kontrol eder; açılmıyorlarsa stratejileri kendisi dener (ByeDPI, SpoofDPI, tpws)."
 
-#: ui/pages.slint:377
+#: ui/pages.slint:379
 msgid "DNS servers in use"
 msgstr "Kullanılan DNS sunucuları"
 
-#: ui/pages.slint:379
+#: ui/pages.slint:381
 msgid "Not known yet (the background service tells)."
 msgstr "Henüz bilinmiyor (arka plan servisi bildirir)."
 
-#: ui/pages.slint:384
+#: ui/pages.slint:386
 msgid "Your computer asks these servers where sites are. If a site stays blocked although its profile works, these servers may be the reason: some providers answer blocked names with a wrong address. The Strategy Lab checks this."
 msgstr "Bilgisayarın sitelerin nerede olduğunu bu sunuculara sorar. Profili çalıştığı hâlde bir site engelli kalıyorsa sebep bu sunucular olabilir: bazı sağlayıcılar engelli adlara yanlış adres verir. Strateji Laboratuvarı bunu kontrol eder."
 
-#: ui/pages.slint:407
+#: ui/pages.slint:409
 msgid "Apply"
 msgstr "Uygula"
 
-#: ui/pages.slint:424
+#: ui/pages.slint:433
+msgid "The encrypted choices (DNS over HTTPS) also get past a modem or provider that changes DNS answers: DPIMech answers DNS on this computer and asks the service over an encrypted connection. If no encrypted service can be reached, your network's own DNS answers meanwhile. While the background service is stopped, your network's own DNS is used."
+msgstr "Şifreli seçenekler (DNS over HTTPS), DNS cevaplarını değiştiren bir modemi ya da sağlayıcıyı da aşar: DPIMech DNS'i bu bilgisayarda cevaplar ve servise şifreli bir bağlantıyla sorar. Hiçbir şifreli servise ulaşılamazsa bu arada ağınızın kendi DNS'i cevap verir. Arka plan servisi durduğunda ağınızın kendi DNS'i kullanılır."
+
+#: ui/pages.slint:439
 msgid "Optional. Sets this service for every connected network instead of the one from your network (router or provider). DPIMech saves the previous settings and puts them back when you choose \"Your network's own\" or uninstall DPIMech. On Linux it needs systemd-resolved and uses encrypted DNS (DNS over TLS) when the server offers it."
 msgstr "İsteğe bağlı. Bağlı her ağ için, ağının (modem ya da sağlayıcı) verdiği yerine bu servisi ayarlar. DPIMech önceki ayarları kaydeder; \"Ağının kendi DNS'i\" seçildiğinde ya da DPIMech kaldırıldığında onları geri koyar. Linux'ta systemd-resolved gerekir ve sunucu destekliyorsa şifreli DNS (DNS over TLS) kullanılır."
 
-#: ui/pages.slint:433
+#: ui/pages.slint:448
 msgid "Background service"
 msgstr "Arka plan servisi"
 
-#: ui/pages.slint:436
+#: ui/pages.slint:451
 msgid "Connected"
 msgstr "Bağlı"
 
-#: ui/pages.slint:436
+#: ui/pages.slint:451
 msgid "Not running"
 msgstr "Çalışmıyor"
 
-#: ui/pages.slint:440
+#: ui/pages.slint:455
 msgid "Install the service"
 msgstr "Servisi kur"
 
-#: ui/pages.slint:446
+#: ui/pages.slint:461
 msgid "About"
 msgstr "Hakkında"
 
-#: ui/pages.slint:451
+#: ui/pages.slint:466
 msgid "Opens sites and apps that your internet provider blocks by running well-known open-source DPI bypass tools on your computer. It is not a VPN: your traffic still goes straight to the sites, nothing is sent through another server."
 msgstr "İnternet sağlayıcının engellediği siteleri ve uygulamaları, bilgisayarında bilinen açık kaynaklı DPI aşma araçlarını çalıştırarak açar. Bir VPN değildir: trafiğin yine doğrudan sitelere gider, hiçbir şey başka bir sunucudan geçmez."
 
-#: ui/pages.slint:455
+#: ui/pages.slint:470
 msgid "Platform: {}"
 msgstr "Platform: {}"
 
-#: ui/pages.slint:456
+#: ui/pages.slint:471
 msgid "Free software under the GNU GPL v3 or later."
 msgstr "GNU GPL v3 veya sonrası lisanslı özgür yazılım."
 
-#: ui/pages.slint:460
+#: ui/pages.slint:475
 msgid "Source code"
 msgstr "Kaynak kod"
 
-#: ui/pages.slint:461
+#: ui/pages.slint:476
 msgid "Report a problem"
 msgstr "Sorun bildir"
 
-#: ui/pages.slint:469
+#: ui/pages.slint:484
 msgid "Download"
 msgstr "İndir"
 
-#: ui/pages.slint:475
+#: ui/pages.slint:490
 msgid "Thanks"
 msgstr "Teşekkürler"
 
-#: ui/pages.slint:479
+#: ui/pages.slint:494
 msgid "DPIMech only manages these projects; the real work is theirs."
 msgstr "DPIMech bu projeleri sadece yönetir; asıl işi onlar yapar."
 
-#: ui/pages.slint:492
+#: ui/pages.slint:507
 msgid "Logo, drawn by hand"
 msgstr "Logo, elle çizildi"
 
@@ -868,119 +872,135 @@ msgstr "Bunun için arka plan servisi gerekli."
 msgid "DPIMech needs the libxkbcommon-x11 library to open its window. Install it with your package manager (Arch: sudo pacman -S libxkbcommon-x11) and start DPIMech again."
 msgstr "DPIMech'in penceresini açabilmesi için libxkbcommon-x11 kütüphanesi gerekiyor. Paket yöneticinle kur (Arch: sudo pacman -S libxkbcommon-x11) ve DPIMech'i yeniden başlat."
 
-#: src/convert.rs:32
+#: src/convert.rs:24
+msgid "Encrypted DNS cannot reach {} right now ({}). Your network's own DNS answers meanwhile; DPIMech tries again every 30 seconds."
+msgstr "Şifreli DNS şu anda {} servisine ulaşamıyor ({}). Bu arada ağınızın kendi DNS'i cevap veriyor; DPIMech her 30 saniyede bir yeniden deniyor."
+
+#: src/convert.rs:33
+msgid "Encrypted DNS ({}) is on: DPIMech answers DNS on this computer and asks {} over an encrypted connection."
+msgstr "Şifreli DNS ({}) açık: DPIMech DNS'i bu bilgisayarda cevaplıyor ve {} servisine şifreli bir bağlantıyla soruyor."
+
+#: src/convert.rs:39
+msgid "Encrypted DNS works through {} ({} did not answer) · {} ms"
+msgstr "Şifreli DNS {} üzerinden çalışıyor ({} cevap vermedi) · {} ms"
+
+#: src/convert.rs:46
+msgid "Encrypted DNS works: {} · {} ms"
+msgstr "Şifreli DNS çalışıyor: {} · {} ms"
+
+#: src/convert.rs:65
 msgid "set by hand"
 msgstr "elle ayarlanmış"
 
-#: src/convert.rs:33
+#: src/convert.rs:66
 msgid "from your network"
 msgstr "ağından geliyor"
 
-#: src/convert.rs:55
+#: src/convert.rs:88
 msgid "They pass the questions on to: {}"
 msgstr "Bunlar soruları şuraya iletiyor: {}"
 
-#: src/convert.rs:188
+#: src/convert.rs:221
 msgid "Give the profile a name."
 msgstr "Profile bir ad ver."
 
-#: src/convert.rs:193
+#: src/convert.rs:226
 msgid "Choose an engine."
 msgstr "Bir motor seç."
 
-#: src/convert.rs:197
+#: src/convert.rs:230
 msgid "Choose a routing mode."
 msgstr "Bir yönlendirme modu seç."
 
-#: src/convert.rs:201
+#: src/convert.rs:234
 msgid "Port must be between 1024 and 65535."
 msgstr "Port 1024 ile 65535 arasında olmalı."
 
-#: src/convert.rs:208
+#: src/convert.rs:241
 msgid "Choose the app DPIMech should open."
 msgstr "DPIMech'in açacağı uygulamayı seç."
 
-#: src/convert.rs:211
+#: src/convert.rs:244
 msgid "Choose the app from the list or with Browse…"
 msgstr "Uygulamayı listeden veya Gözat… ile seç"
 
-#: src/convert.rs:217
+#: src/convert.rs:250
 msgid "Add at least one application for per-app routing."
 msgstr "Uygulama bazlı yönlendirme için en az bir uygulama ekle."
 
-#: src/convert.rs:260
+#: src/convert.rs:293
 msgid "{} · port {}"
 msgstr "{} · port {}"
 
-#: src/convert.rs:272
+#: src/convert.rs:305
 msgid "All matching traffic"
 msgstr "Eşleşen tüm trafik"
 
-#: src/convert.rs:273
+#: src/convert.rs:306
 msgid "{} site(s): {}"
 msgstr "{} site: {}"
 
-#: src/convert.rs:286
+#: src/convert.rs:319
 msgid "Stopped"
 msgstr "Durdu"
 
-#: src/convert.rs:295
+#: src/convert.rs:328
 msgid "1 auto-restart"
 msgstr "1 otomatik yeniden başlatma"
 
-#: src/convert.rs:296
+#: src/convert.rs:329
 msgid "{} auto-restarts"
 msgstr "{} otomatik yeniden başlatma"
 
-#: src/convert.rs:309
+#: src/convert.rs:342
 msgid "Sites not answering ({}/{})"
 msgstr "Siteler cevap vermiyor ({}/{})"
 
-#: src/convert.rs:311
+#: src/convert.rs:344
 msgid "Slow: avg. {} ms (usually {} ms)"
 msgstr "Yavaş: ort. {} ms (normalde {} ms)"
 
-#: src/convert.rs:313
+#: src/convert.rs:346
 msgid "Only {}/{} sites answer"
 msgstr "Sadece {}/{} site cevap veriyor"
 
-#: src/convert.rs:320
+#: src/convert.rs:353
 msgid "Running · {}"
 msgstr "Çalışıyor · {}"
 
-#: src/convert.rs:321
+#: src/convert.rs:354
 msgid "avg. {} ms"
 msgstr "ort. {} ms"
 
-#: src/convert.rs:358
+#: src/convert.rs:391
 msgid "DNS blocks {}"
 msgstr "DNS engeli: {}"
 
-#: src/convert.rs:368
-msgid "Your DNS is already a public service, but the answer for {} is changed on the way: your modem or internet provider redirects DNS, so choosing another service here does not help. Turn on encrypted DNS (DNS over HTTPS or DNS over TLS) in your modem's settings; on Windows 11 also in Settings → Network & internet → your connection → DNS server assignment."
-msgstr "DNS'iniz zaten herkese açık bir servis, ancak {} için cevap yolda değiştiriliyor: modeminiz ya da internet sağlayıcınız DNS'i yönlendiriyor, bu yüzden burada başka bir servis seçmek işe yaramaz. Modeminizin ayarlarında şifreli DNS'i (DNS over HTTPS ya da DNS over TLS) açın; Windows 11'de ayrıca Ayarlar → Ağ ve internet → bağlantınız → DNS sunucusu ataması."
+#: src/convert.rs:401
+msgid "Your DNS is already a public service, but the answer for {} is changed on the way: your modem or internet provider redirects plain DNS, so another plain service does not help. Choose an encrypted service below (the ones marked \"encrypted\"), or turn on encrypted DNS in your modem's settings."
+msgstr "DNS'iniz zaten herkese açık bir servis, ancak {} için cevap yolda değiştiriliyor: modeminiz ya da internet sağlayıcınız şifresiz DNS'i yönlendiriyor, bu yüzden başka bir şifresiz servis işe yaramaz. Aşağıdan şifreli bir servis seçin (\"şifreli\" yazanlar) ya da modeminizin ayarlarında şifreli DNS'i açın."
 
-#: src/convert.rs:373
+#: src/convert.rs:406
 msgid "Your DNS sends {} to a wrong address: your internet provider blocks it by DNS, and no engine can get past that. Choose a DNS service below and press Apply, or change the DNS in your modem's settings."
 msgstr "DNS'iniz {} adresini yanlış bir adrese gönderiyor: internet sağlayıcınız onu DNS ile engelliyor ve hiçbir motor bunu aşamaz. Aşağıdan bir DNS servisi seçip Uygula'ya basın ya da DNS'i modeminizin ayarlarından değiştirin."
 
-#: src/convert.rs:464
+#: src/convert.rs:497
 msgid "just now"
 msgstr "az önce"
 
-#: src/convert.rs:465
+#: src/convert.rs:498
 msgid "{} min"
 msgstr "{} dk"
 
-#: src/convert.rs:466
+#: src/convert.rs:499
 msgid "{} h {} min"
 msgstr "{} sa {} dk"
 
-#: src/convert.rs:478
+#: src/convert.rs:511
 msgid "Last check: {}/{} sites answered"
 msgstr "Son kontrol: {}/{} site cevap verdi"
 
-#: src/convert.rs:484
+#: src/convert.rs:517
 msgid "(usually {} ms)"
 msgstr "(normalde {} ms)"
 
@@ -1133,8 +1153,8 @@ msgid "Done — none opened every site in every round. Try another engine, more 
 msgstr "Bitti — hiçbiri her turda tüm siteleri açmadı. Başka bir motor, site başına daha fazla deneme ya da güncel çevrim içi listeler deneyin."
 
 #: src/labui.rs:280
-msgid "Left out of the test: {} get a wrong address or none although your DNS is a public service, so your modem or internet provider changes DNS answers. No strategy can fix that: turn on encrypted DNS (DNS over HTTPS or DNS over TLS) in your modem, then test again."
-msgstr "Testten çıkarıldı: DNS'iniz herkese açık bir servis olduğu hâlde {} yanlış adres alıyor ya da hiç adres alamıyor; yani modeminiz ya da internet sağlayıcınız DNS cevaplarını değiştiriyor. Hiçbir strateji bunu düzeltemez: modeminizde şifreli DNS'i (DNS over HTTPS ya da DNS over TLS) açın, sonra yeniden test edin."
+msgid "Left out of the test: {} get a wrong address or none although your DNS is a public service, so your modem or internet provider changes DNS answers. No strategy can fix that: choose an encrypted DNS (Change DNS) or turn it on in your modem, then test again."
+msgstr "Testten çıkarıldı: DNS'iniz herkese açık bir servis olduğu hâlde {} yanlış adres alıyor ya da hiç adres alamıyor; yani modeminiz ya da internet sağlayıcınız DNS cevaplarını değiştiriyor. Hiçbir strateji bunu düzeltemez: şifreli bir DNS seçin (DNS'i değiştir) ya da modeminizde açın, sonra yeniden test edin."
 
 #: src/labui.rs:285
 msgid "Left out of the test: your DNS sends {} to a wrong address, and no strategy can open a site that way. Change the DNS, then test again."
@@ -1172,41 +1192,45 @@ msgstr "Profilin başlaması çok uzun sürüyor. Nedenini DPIMech'teki Kayıtla
 msgid "The background service is not running."
 msgstr "Arka plan servisi çalışmıyor."
 
-#: src/main.rs:472
+#: src/main.rs:471
 msgid "Folder for DPIMech log files"
 msgstr "DPIMech kayıt dosyaları için klasör"
 
-#: src/main.rs:537
+#: src/main.rs:536
 msgid "The link could not be opened. The report is saved as {}: send it by e-mail to {} or attach it to an issue on GitHub ({})."
 msgstr "Bağlantı açılamadı. Rapor {} olarak kaydedildi: e-postayla {} adresine gönderin ya da GitHub'da bir issue'ya ekleyin ({})."
 
-#: src/main.rs:543
+#: src/main.rs:542
 msgid "The link could not be opened. Please send the report by e-mail to {} or open an issue on GitHub ({})."
 msgstr "Bağlantı açılamadı. Lütfen raporu e-postayla {} adresine gönderin ya da GitHub'da bir issue açın ({})."
 
-#: src/main.rs:694
+#: src/main.rs:693
 msgid "The service is installed. Connecting…"
 msgstr "Servis kuruldu. Bağlanılıyor…"
 
-#: src/main.rs:695
+#: src/main.rs:694
 msgid "Installing the service failed: {}"
 msgstr "Servis kurulamadı: {}"
 
-#: src/main.rs:709
+#: src/main.rs:708
 msgid "Installing… confirm the prompt. DPIMech connects by itself when the service is ready."
 msgstr "Kuruluyor… izin penceresini onayla. Servis hazır olunca DPIMech kendiliğinden bağlanır."
 
-#: src/main.rs:711
+#: src/main.rs:710
 msgid "Could not start the installer: {}"
 msgstr "Kurulum başlatılamadı: {}"
 
-#: src/main.rs:786
+#: src/main.rs:785
 msgid "Downloading online lists…"
 msgstr "Çevrimiçi listeler indiriliyor…"
 
-#: src/main.rs:984
+#: src/main.rs:983
 msgid "Your network's own (no change)"
 msgstr "Ağının kendi DNS'i (değiştirme)"
+
+#: src/main.rs:986
+msgid "{} (encrypted)"
+msgstr "{} (şifreli)"
 
 #: src/notify.rs:32
 msgid "No internet connection"
@@ -1217,8 +1241,8 @@ msgid "{} stopped"
 msgstr "{} durdu"
 
 #: src/notify.rs:83
-msgid "Your modem or internet provider changes DNS answers. Turn on encrypted DNS in the modem; details in DPIMech under Settings → Network."
-msgstr "Modeminiz ya da internet sağlayıcınız DNS cevaplarını değiştiriyor. Modemde şifreli DNS'i açın; ayrıntılar DPIMech'te Ayarlar → Ağ bölümünde."
+msgid "Your modem or internet provider changes DNS answers. Choose an encrypted DNS in DPIMech under Settings → Network, or turn it on in the modem."
+msgstr "Modeminiz ya da internet sağlayıcınız DNS cevaplarını değiştiriyor. DPIMech'te Ayarlar → Ağ bölümünden şifreli bir DNS seçin ya da modemde açın."
 
 #: src/notify.rs:87
 msgid "No engine can get past this. Change the DNS in DPIMech under Settings → Network, or in your modem."

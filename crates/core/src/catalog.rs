@@ -325,6 +325,75 @@ pub fn dns_operator(address: &str) -> Option<&'static str> {
 
 /// What a DNS server is, for people: a known public service, the router (a private address),
 /// or this computer's own resolver. `None` for any other public address (often the provider).
+/// A DNS-over-HTTPS service for DPIMech's optional encrypted DNS (DECISIONS #65). It is reached
+/// by address, so no DNS is needed to find it; `host` is the name its certificate is checked
+/// against.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct EncryptedDns {
+    pub name: &'static str,
+    pub host: &'static str,
+    pub path: &'static str,
+    pub addresses: &'static [&'static str],
+}
+
+impl EncryptedDns {
+    /// The provider name DPIMech stores and sends ("Cloudflare (encrypted)").
+    pub fn id(&self) -> String {
+        format!("{}{ENCRYPTED_SUFFIX}", self.name)
+    }
+
+    pub fn url(&self) -> String {
+        format!("https://{}{}", self.host, self.path)
+    }
+}
+
+/// Marks the encrypted choices among the DNS providers; the GUI translates it.
+pub const ENCRYPTED_SUFFIX: &str = " (encrypted)";
+
+pub const ENCRYPTED_DNS: &[EncryptedDns] = &[
+    EncryptedDns {
+        name: "Cloudflare",
+        host: "cloudflare-dns.com",
+        path: "/dns-query",
+        addresses: &["1.1.1.1", "1.0.0.1", "2606:4700:4700::1111"],
+    },
+    EncryptedDns {
+        name: "Quad9",
+        host: "dns.quad9.net",
+        path: "/dns-query",
+        addresses: &["9.9.9.9", "149.112.112.112", "2620:fe::fe"],
+    },
+    EncryptedDns {
+        name: "Google",
+        host: "dns.google",
+        path: "/dns-query",
+        addresses: &["8.8.8.8", "8.8.4.4", "2001:4860:4860::8888"],
+    },
+    EncryptedDns {
+        name: "AdGuard",
+        host: "dns.adguard-dns.com",
+        path: "/dns-query",
+        addresses: &["94.140.14.14", "94.140.15.15", "2a10:50c0::ad1:ff"],
+    },
+];
+
+/// The encrypted service a stored provider name stands for, if it is one.
+pub fn encrypted_dns(provider: &str) -> Option<&'static EncryptedDns> {
+    let name = provider.strip_suffix(ENCRYPTED_SUFFIX)?;
+    ENCRYPTED_DNS.iter().find(|e| e.name == name)
+}
+
+/// What can be chosen as DNS, in the order Settings lists them after "the network's own":
+/// the encrypted services first (they also get past a modem or provider that changes plain DNS
+/// answers), then the plain ones.
+pub fn dns_choices() -> Vec<String> {
+    ENCRYPTED_DNS
+        .iter()
+        .map(EncryptedDns::id)
+        .chain(PUBLIC_DNS.iter().map(|(name, _)| (*name).to_owned()))
+        .collect()
+}
+
 pub fn dns_label(server: &str) -> Option<&'static str> {
     use std::net::IpAddr;
     if let Some((name, _)) = PUBLIC_DNS
@@ -739,7 +808,27 @@ mod tests {
 
 #[cfg(test)]
 mod dns_tests {
-    use super::dns_label;
+    use super::{ENCRYPTED_DNS, dns_choices, dns_label, encrypted_dns};
+
+    #[test]
+    fn encrypted_choices_come_first_and_resolve() {
+        let choices = dns_choices();
+        assert_eq!(choices[0], "Cloudflare (encrypted)");
+        assert_eq!(
+            encrypted_dns("Quad9 (encrypted)").unwrap().host,
+            "dns.quad9.net"
+        );
+        assert!(encrypted_dns("Quad9").is_none());
+        assert!(choices.contains(&"Quad9".to_owned()));
+        for e in ENCRYPTED_DNS {
+            assert!(
+                e.addresses[0].parse::<std::net::Ipv4Addr>().is_ok(),
+                "{}",
+                e.name
+            );
+            assert!(e.url().starts_with("https://"));
+        }
+    }
 
     #[test]
     fn dns_servers_are_named() {

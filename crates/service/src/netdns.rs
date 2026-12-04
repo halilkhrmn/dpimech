@@ -6,11 +6,18 @@
 //! services in `catalog::PUBLIC_DNS` can be chosen (never an address from the request), the
 //! previous settings are saved before the first change, and "the network's own" or uninstalling
 //! DPIMech puts them back.
+//!
+//! An encrypted service (`catalog::ENCRYPTED_DNS`, DECISIONS #65) points the system to DPIMech's own
+//! DNS server on 127.0.0.1 (dohdns.rs) instead. While the service is stopped the system gets its
+//! own DNS back, and the next start points it to DPIMech's again.
 
 use std::path::{Path, PathBuf};
+use std::time::{Duration, Instant};
 
 use anyhow::{Context, bail};
-use dpimech_core::catalog::PUBLIC_DNS;
+use std::sync::Arc;
+
+use dpimech_core::catalog::{PUBLIC_DNS, encrypted_dns};
 use dpimech_core::model::DnsInUse;
 use dpimech_core::paths::DataDir;
 use serde::{Deserialize, Serialize};
@@ -47,17 +54,17 @@ fn network_id(connection: &str, gateway: &str, mac: Option<&str>) -> NetworkId {
     }
 }
 
+/// The last `upstream` answer and when it was found; cleared when DPIMech changes the DNS.
+static UPSTREAM: std::sync::Mutex<Option<(Instant, Option<String>)>> = std::sync::Mutex::new(None);
+
 /// The address the DNS servers in use talk to other servers from: when the computer asks its
 /// router, this shows what the router forwards to (e.g. Cloudflare set in the router). Akamai's
 /// `whoami.akamai.net` answers with the address of whoever asked it. Asked at most every 5
 /// minutes; `None` when it does not answer (offline, or a resolver that hides it).
 pub fn upstream() -> Option<String> {
     use std::net::ToSocketAddrs;
-    use std::sync::Mutex;
-    use std::time::{Duration, Instant};
-    static LAST: Mutex<Option<(Instant, Option<String>)>> = Mutex::new(None);
     const EVERY: Duration = Duration::from_secs(5 * 60);
-    let mut last = LAST.lock().unwrap();
+    let mut last = UPSTREAM.lock().unwrap();
     if let Some((at, answer)) = last.as_ref()
         && at.elapsed() < EVERY
     {
@@ -78,6 +85,10 @@ struct State {
     provider: Option<String>,
     #[serde(default)]
     saved: Vec<Saved>,
+    /// With an encrypted service: the servers in use before, which answer while no encrypted
+    /// service does.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    plain: Vec<String>,
 }
 
 /// One connection's settings from before DPIMech changed them.
@@ -118,30 +129,123 @@ pub fn chosen(data: &DataDir) -> Option<String> {
     load(&state_path(data)).provider
 }
 
-/// Addresses of a service in `PUBLIC_DNS` (IPv4, IPv6); `None` for any other name.
+/// The servers to set for `provider` (IPv4, IPv6): a service's in `PUBLIC_DNS`, DPIMech's own
+/// for an encrypted one (::1 only when the server could use it); `None` for any other name.
 fn addresses(provider: &str) -> Option<(Vec<&'static str>, Vec<&'static str>)> {
+    if encrypted_dns(provider).is_some() {
+        let v6 = if crate::dohdns::serves_ipv6() {
+            vec!["::1"]
+        } else {
+            Vec::new()
+        };
+        return Some((vec!["127.0.0.1"], v6));
+    }
     let (_, all) = PUBLIC_DNS.iter().find(|(name, _)| *name == provider)?;
     Some(all.iter().partition(|a| !a.contains(':')))
 }
 
+/// The servers in use now, except DPIMech's own: what answers while no encrypted service does.
+fn plain_servers() -> Vec<String> {
+    let mut servers: Vec<String> = Vec::new();
+    for s in in_use().into_iter().flat_map(|d| d.servers) {
+        let loopback = s
+            .split('%')
+            .next()
+            .and_then(|a| a.parse::<std::net::IpAddr>().ok())
+            .is_some_and(|ip| ip.is_loopback());
+        if !loopback && !servers.contains(&s) {
+            servers.push(s);
+        }
+    }
+    servers
+}
+
 /// Switches every connected network to `provider`, or back to its own settings with `None`.
-pub fn set(data: &DataDir, provider: Option<&str>) -> anyhow::Result<()> {
+pub fn set(
+    data: &DataDir,
+    provider: Option<&str>,
+    logs: Arc<crate::logs::LogBus>,
+) -> anyhow::Result<()> {
     let path = state_path(data);
     let mut state = load(&path);
     match provider {
         None => {
             platform::restore(&state.saved)?;
+            crate::dohdns::stop();
             state = State::default();
         }
         Some(name) => {
+            let encrypted = encrypted_dns(name);
+            if let Some(service) = encrypted {
+                // Read before the system points to DPIMech's own server; kept when switching
+                // between encrypted services.
+                let was_encrypted = state.provider.as_deref().and_then(encrypted_dns).is_some();
+                if !was_encrypted || state.plain.is_empty() {
+                    state.plain = plain_servers();
+                }
+                crate::dohdns::start(service.name, &state.plain, logs)?;
+            }
             let Some((v4, v6)) = addresses(name) else {
                 bail!("unknown DNS service \"{name}\"");
             };
-            platform::apply(&v4, &v6, &mut state.saved, false)?;
+            if let Err(e) = platform::apply(&v4, &v6, &mut state.saved, false) {
+                if encrypted.is_some() {
+                    let _ = platform::restore(&state.saved);
+                    crate::dohdns::stop();
+                }
+                return Err(e);
+            }
+            if encrypted.is_none() {
+                crate::dohdns::stop();
+                state.plain.clear();
+            }
             state.provider = Some(name.to_owned());
         }
     }
+    // Asked again: the servers that pass the questions on are others now.
+    *UPSTREAM.lock().unwrap() = None;
     store(&path, &state)
+}
+
+/// Service start: with an encrypted service chosen, starts DPIMech's DNS server and points the
+/// system to it again (a stop put the network's own DNS back; after a crash it still points
+/// there). When the server cannot start, the network's own DNS is put back for good, so the
+/// computer is never left without DNS.
+pub fn resume(data: &DataDir, logs: Arc<crate::logs::LogBus>) {
+    let path = state_path(data);
+    let mut state = load(&path);
+    let Some(service) = state.provider.as_deref().and_then(encrypted_dns) else {
+        return;
+    };
+    let started = crate::dohdns::start(service.name, &state.plain, logs.clone()).and_then(|_| {
+        let (v4, v6) = addresses(&service.id()).expect("encrypted services have addresses");
+        platform::apply(&v4, &v6, &mut state.saved, false)
+    });
+    match started {
+        Ok(()) => {
+            let _ = store(&path, &state);
+            logs.info("DNS", format!("encrypted DNS ({}) is on", service.name));
+        }
+        Err(e) => {
+            crate::dohdns::stop();
+            let _ = platform::restore(&state.saved);
+            let _ = store(&path, &State::default());
+            logs.error(
+                "DNS",
+                format!("encrypted DNS could not start, so your network's own DNS is back: {e:#}"),
+            );
+        }
+    }
+}
+
+/// Service stop: DPIMech's DNS server goes away, so the system gets its own DNS back until the
+/// next start. The choice itself is kept.
+pub fn suspend(data: &DataDir) {
+    let state = load(&state_path(data));
+    if state.provider.as_deref().and_then(encrypted_dns).is_some() {
+        let _ = platform::restore(&state.saved);
+        crate::dohdns::stop();
+    }
 }
 
 /// Keeps the chosen service on connections that came up since (another Wi-Fi, a cable): called
@@ -153,9 +257,17 @@ pub fn keep(data: &DataDir) {
         return;
     };
     // Only connections DPIMech has not changed yet: re-applying to the others every time would
-    // fight, e.g., an IPv6 server the router keeps announcing.
+    // fight, e.g., an IPv6 server the router keeps announcing. With encrypted DNS every connection
+    // must use DPIMech's server, or its questions leave unencrypted: a connection that came up
+    // after the service started (Wi-Fi after a restart: a stop put its own DNS back, and it is
+    // already in `saved`) is set again as soon as it uses other servers.
+    let encrypted = state.provider.as_deref().and_then(encrypted_dns).is_some();
+    let only_new = !(encrypted && uses_other_servers());
     let before = state.saved.len();
-    let result = platform::apply(&v4, &v6, &mut state.saved, true);
+    let result = platform::apply(&v4, &v6, &mut state.saved, only_new);
+    if !only_new && result.is_ok() {
+        tracing::info!("DNS of a connection pointed to DPIMech's encrypted DNS again");
+    }
     if state.saved.len() == before && result.is_ok() {
         return;
     }
@@ -165,6 +277,23 @@ pub fn keep(data: &DataDir) {
         }
         Err(e) => tracing::warn!("keeping the chosen DNS: {e:#}"),
     }
+}
+
+/// Whether a connected network uses DNS servers other than this computer's own. IPv6 servers
+/// count only when DPIMech's server answers on ::1 (otherwise they are left as they are).
+fn uses_other_servers() -> bool {
+    let ipv6 = crate::dohdns::serves_ipv6();
+    in_use().iter().flat_map(|d| &d.servers).any(|s| {
+        match s
+            .split('%')
+            .next()
+            .and_then(|a| a.parse::<std::net::IpAddr>().ok())
+        {
+            Some(ip) if ip.is_loopback() => false,
+            Some(std::net::IpAddr::V6(_)) => ipv6,
+            _ => true,
+        }
+    })
 }
 
 /// Uninstall: puts every connection's own DNS back.
@@ -611,7 +740,13 @@ mod platform {
             // Every name goes to these servers, not only the link's own domains.
             run("resolvectl", &["domain", &link, "~."])?;
             // Encrypted when the server offers it (all the listed services do), plain otherwise.
-            let _ = run("resolvectl", &["dnsovertls", &link, "opportunistic"]);
+            // DPIMech's own server on this computer encrypts by itself and offers no TLS.
+            let tls = if v4.contains(&"127.0.0.1") {
+                "no"
+            } else {
+                "opportunistic"
+            };
+            let _ = run("resolvectl", &["dnsovertls", &link, tls]);
             changed += 1;
         }
         if changed > 0 {

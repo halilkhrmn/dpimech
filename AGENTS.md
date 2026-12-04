@@ -53,7 +53,9 @@ crates/service/   dpimech-service binary
   src/health.rs     SOCKS5 health probe used by the restart watchdog; internet check (offline: wait, no restart)
   src/crash.rs      panic hook → <data>/logs/crash.txt, handed to the first app in `Hello`
   src/dnscheck.rs   compares system DNS with 1.1.1.1 (DoH): DNS-blocked sites on the profile card and left out of the Lab
-  src/netdns.rs     DNS in use per connection; optional switch to a catalog::PUBLIC_DNS service (saved, restored);
+  src/dohdns.rs     optional encrypted DNS: resolver on 127.0.0.1/::1:53 asking catalog::ENCRYPTED_DNS over HTTPS,
+                    cache, fallback to the network's own DNS (status for Settings)
+  src/netdns.rs     DNS in use per connection; optional switch to a catalog::PUBLIC_DNS or encrypted service (saved, restored);
                     the router a DNS forwards to (`upstream`); which network this is (`network`, router MAC)
   src/sni.rs        TLS SNI parser: the detailed log names the site of a redirected connection (Linux)
   src/foreign.rs    finds other DPI tools running outside <data>/engines (ForeignTools request)
