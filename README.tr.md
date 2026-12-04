@@ -63,6 +63,16 @@ sorun giderme **[kullanım kılavuzunda](docs/guide/tr.md)**.
 - Kod: projeyi fork'la ve pull request aç; [CONTRIBUTING.md](CONTRIBUTING.md) nasıl yapılacağını anlatıyor.
 - Çeviriler [`crates/gui/lang`](crates/gui/lang) klasöründe, sıradan `.po` dosyaları olarak duruyor.
 
+## Destek
+
+DPIMech ücretsizdir ve öyle kalacak. İşine yaradıysa ve geliştirilmesine destek olmak istersen USDT ile bağış gönderebilirsin:
+
+<img src="site/donate-usdt-trc20.png" width="140" alt="USDT TRC20 QR">
+
+`TPyzVLPQz2wdbX7NmxxQayj8Zap5JKSD8j`
+
+**Ağ: yalnızca Tron (TRC20).** Başka bir ağdan (ERC20, BEP20…) gönderilen coinler kaybolur.
+
 ## Teşekkürler
 
 - **Logo:** [Kim De Vries](https://www.artstation.com/kdevries21) elle çizdi. Logoda yapay zekâ kullanılmadı.

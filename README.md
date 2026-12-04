@@ -63,6 +63,16 @@ troubleshooting are in the **[user guide](docs/guide/en.md)**.
 - Code: fork the project and open a pull request; [CONTRIBUTING.md](CONTRIBUTING.md) explains how.
 - Translations live in [`crates/gui/lang`](crates/gui/lang) as ordinary `.po` files.
 
+## Support
+
+DPIMech is free and stays free. If it helps you and you want to support its development, you can send a donation in USDT:
+
+<img src="site/donate-usdt-trc20.png" width="140" alt="USDT TRC20 QR">
+
+`TPyzVLPQz2wdbX7NmxxQayj8Zap5JKSD8j`
+
+**Network: Tron (TRC20) only.** Coins sent on another network (ERC20, BEP20…) are lost.
+
 ## Credits
 
 - **Logo** by [Kim De Vries](https://www.artstation.com/kdevries21), drawn by hand. No AI was used to make it.
