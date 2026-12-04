@@ -168,6 +168,8 @@ Phases are defined in [PLAN.md](PLAN.md). Tick items as they land; add a dated l
   SIGTERM → own DNS back, start → encrypted again; SIGKILL → restart repairs; port 53 taken → clear error and
   own DNS; "network's own" → reverted, port 53 free.
 - Not verified: Windows (`netsh` to 127.0.0.1 / ::1, Windows' DNS client with a loopback server).
+- Also: GitHub warned that the account's Actions storage (0.5 GB) was 90 % used: 98 release-build artifacts
+  (≈1.8 GB, 90 days each) duplicated the release assets. `release.yml` keeps its artifacts for 5 days now.
 
 ### 2026-12-05 (62) — 0.4.11 (released in 0.5.0): context menus on Windows, tooltips; ProxiFyre 2.7–2.9 checked
 - Why: a user's mail on 0.4.10: Cut / Copy / Paste and the card's ⋯ menu did nothing on Windows and were not
