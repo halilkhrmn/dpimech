@@ -549,66 +549,70 @@ msgid "Apply"
 msgstr "تطبيق"
 
 #: ui/pages.slint:433
-msgid "The encrypted choices (DNS over HTTPS) also get past a modem or provider that changes DNS answers: DPIMech answers DNS on this computer and asks the service over an encrypted connection. If no encrypted service can be reached, your network's own DNS answers meanwhile. While the background service is stopped, your network's own DNS is used."
-msgstr "تتجاوز الخيارات المشفّرة (DNS over HTTPS) أيضًا المودم أو المزوّد الذي يغيّر إجابات DNS: يجيب DPIMech عن DNS على هذا الحاسوب ويسأل الخدمة عبر اتصال مشفّر. وإذا تعذّر الوصول إلى أي خدمة مشفّرة، يجيب DNS شبكتك في الأثناء. وأثناء توقف خدمة الخلفية يُستخدم DNS شبكتك."
-
-#: ui/pages.slint:439
 msgid "Optional. Sets this service for every connected network instead of the one from your network (router or provider). DPIMech saves the previous settings and puts them back when you choose \"Your network's own\" or uninstall DPIMech. On Linux it needs systemd-resolved and uses encrypted DNS (DNS over TLS) when the server offers it."
 msgstr "اختياري. يضبط هذه الخدمة لكل الشبكات المتصلة بدلًا مما تقدّمه شبكتك (الراوتر أو المزوّد). يحفظ DPIMech الإعدادات السابقة ويعيدها عند اختيار \"DNS شبكتك\" أو عند إلغاء تثبيت DPIMech. على لينكس يحتاج إلى systemd-resolved ويستخدم DNS مشفّرًا (DNS over TLS) عندما يدعمه الخادم."
 
-#: ui/pages.slint:448
+#: ui/pages.slint:439
+msgid "The encrypted choices (DNS over HTTPS) also get past a modem or provider that changes DNS answers: DPIMech answers DNS on this computer and asks the service over an encrypted connection. If no encrypted service can be reached, your network's own DNS answers meanwhile. While the background service is stopped, your network's own DNS is used."
+msgstr "تتجاوز الخيارات المشفّرة (DNS over HTTPS) أيضًا المودم أو المزوّد الذي يغيّر إجابات DNS: يجيب DPIMech عن DNS على هذا الحاسوب ويسأل الخدمة عبر اتصال مشفّر. وإذا تعذّر الوصول إلى أي خدمة مشفّرة، يجيب DNS شبكتك في الأثناء. وأثناء توقف خدمة الخلفية يُستخدم DNS شبكتك."
+
+#: ui/pages.slint:445
+msgid "AdGuard also blocks ads and trackers, and with them now and then a site: then the profile card says \"DNS blocks …\". Choose another service for that site."
+msgstr "يحجب AdGuard أيضًا الإعلانات وأدوات التتبع، ومعها أحيانًا موقعًا: عندها تقول بطاقة الملف الشخصي «يحجب DNS …». اختر خدمة أخرى لذلك الموقع."
+
+#: ui/pages.slint:454
 msgid "Background service"
 msgstr "خدمة الخلفية"
 
-#: ui/pages.slint:451
+#: ui/pages.slint:457
 msgid "Connected"
 msgstr "متصل"
 
-#: ui/pages.slint:451
+#: ui/pages.slint:457
 msgid "Not running"
 msgstr "لا تعمل"
 
-#: ui/pages.slint:455
+#: ui/pages.slint:461
 msgid "Install the service"
 msgstr "تثبيت الخدمة"
 
-#: ui/pages.slint:461
+#: ui/pages.slint:467
 msgid "About"
 msgstr "حول"
 
-#: ui/pages.slint:466
+#: ui/pages.slint:472
 msgid "Opens sites and apps that your internet provider blocks by running well-known open-source DPI bypass tools on your computer. It is not a VPN: your traffic still goes straight to the sites, nothing is sent through another server."
 msgstr "يفتح المواقع والتطبيقات التي يحجبها مزود الإنترنت لديك بتشغيل أدوات معروفة ومفتوحة المصدر لتجاوز DPI على حاسوبك. إنه ليس VPN: تذهب حركة مرورك مباشرةً إلى المواقع، ولا يُرسل شيء عبر خادم آخر."
 
-#: ui/pages.slint:470
+#: ui/pages.slint:476
 msgid "Platform: {}"
 msgstr "المنصة: {}"
 
-#: ui/pages.slint:471
+#: ui/pages.slint:477
 msgid "Free software under the GNU GPL v3 or later."
 msgstr "برنامج حر بموجب GNU GPL الإصدار 3 أو أحدث."
 
-#: ui/pages.slint:475
+#: ui/pages.slint:481
 msgid "Source code"
 msgstr "الشيفرة المصدرية"
 
-#: ui/pages.slint:476
+#: ui/pages.slint:482
 msgid "Report a problem"
 msgstr "الإبلاغ عن مشكلة"
 
-#: ui/pages.slint:484
+#: ui/pages.slint:490
 msgid "Download"
 msgstr "تنزيل"
 
-#: ui/pages.slint:490
+#: ui/pages.slint:496
 msgid "Thanks"
 msgstr "شكر"
 
-#: ui/pages.slint:494
+#: ui/pages.slint:500
 msgid "DPIMech only manages these projects; the real work is theirs."
 msgstr "DPIMech يدير هذه المشاريع فقط؛ العمل الحقيقي من صنعها."
 
-#: ui/pages.slint:507
+#: ui/pages.slint:513
 msgid "Logo, drawn by hand"
 msgstr "الشعار، مرسوم يدويًا"
 

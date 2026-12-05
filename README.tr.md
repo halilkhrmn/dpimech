@@ -48,8 +48,8 @@ sorun giderme **[kullanım kılavuzunda](docs/guide/tr.md)**.
 ## Ekran görüntüleri
 
 <p align="center">
-  <img src="site/screenshots/windows-profiles.png" width="49%" alt="Windows'ta profiller">
-  <img src="site/screenshots/windows-editor.png" width="49%" alt="Windows'ta bir Discord profili">
+  <img src="site/screenshots/dark-profiles.png" width="49%" alt="Profiller, koyu tema">
+  <img src="site/screenshots/dark-editor.png" width="49%" alt="Bir Discord profili, koyu tema">
   <img src="site/screenshots/linux-profiles.png" width="49%" alt="Linux'ta profiller">
   <img src="site/screenshots/linux-editor.png" width="49%" alt="Linux'ta profil düzenleyici">
 </p>

@@ -894,6 +894,11 @@ fn main() -> anyhow::Result<()> {
     // Warm the app list so icons are ready when the editor opens.
     picker::refresh(ui.as_weak());
 
+    // Development aid for screenshots: dark colours on a system without a dark setting.
+    #[cfg(debug_assertions)]
+    if std::env::var_os("DPIMECH_DEBUG_DARK").is_some() {
+        ui.set_debug_dark(true);
+    }
     // Development aid for screenshots: DPIMECH_DEBUG_PAGE=engines|logs|settings|editor|picker|shortcut.
     #[cfg(debug_assertions)]
     match std::env::var("DPIMECH_DEBUG_PAGE").as_deref() {

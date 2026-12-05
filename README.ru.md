@@ -48,8 +48,8 @@
 ## Скриншоты
 
 <p align="center">
-  <img src="site/screenshots/windows-profiles.png" width="49%" alt="Профили в Windows">
-  <img src="site/screenshots/windows-editor.png" width="49%" alt="Профиль Discord в Windows">
+  <img src="site/screenshots/dark-profiles.png" width="49%" alt="Профили, тёмная тема">
+  <img src="site/screenshots/dark-editor.png" width="49%" alt="Профиль Discord, тёмная тема">
   <img src="site/screenshots/linux-profiles.png" width="49%" alt="Профили в Linux">
   <img src="site/screenshots/linux-editor.png" width="49%" alt="Редактор профиля в Linux">
 </p>

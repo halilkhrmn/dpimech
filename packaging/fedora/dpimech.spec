@@ -82,6 +82,8 @@ install -Dm644 crates/gui/assets/dpimech.png %{buildroot}%{_datadir}/icons/hicol
 %{_datadir}/icons/hicolor/256x256/apps/dpimech.png
 
 %changelog
+* Sat Dec 05 2026 Halil Kahraman <halilkahraman@yandex.com> - 0.5.1-1
+- Encrypted DNS: switching services keeps the server; faster after a restart; DNS re-check before restarts
 * Sat Dec 05 2026 Halil Kahraman <halilkahraman@yandex.com> - 0.5.0-1
 - Optional encrypted DNS; context menus work on Windows; tooltips on cut-off card text
 * Fri Dec 04 2026 Halil Kahraman <halilkahraman@yandex.com> - 0.4.10-1

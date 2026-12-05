@@ -48,8 +48,8 @@ troubleshooting are in the **[user guide](docs/guide/en.md)**.
 ## Screenshots
 
 <p align="center">
-  <img src="site/screenshots/windows-profiles.png" width="49%" alt="Profiles on Windows">
-  <img src="site/screenshots/windows-editor.png" width="49%" alt="A Discord profile on Windows">
+  <img src="site/screenshots/dark-profiles.png" width="49%" alt="Profiles, dark theme">
+  <img src="site/screenshots/dark-editor.png" width="49%" alt="A Discord profile, dark theme">
   <img src="site/screenshots/linux-profiles.png" width="49%" alt="Profiles on Linux">
   <img src="site/screenshots/linux-editor.png" width="49%" alt="The profile editor on Linux">
 </p>

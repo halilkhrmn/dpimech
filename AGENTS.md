@@ -153,6 +153,7 @@ cargo run -p dpimech-gui
 
 # Screenshots of a specific page (debug builds only)
 DPIMECH_DEBUG_PAGE=engines|logs|settings|editor|picker|shortcut  DPIMECH_DEBUG_PROFILE=<profile id>
+DPIMECH_DEBUG_DARK=1   # dark colours whatever the system says
 
 # Debug builds only: DPIMECH_DEBUG_PANIC=1 crashes the app / service on start (crash report test);
 # DPIMECH_DEBUG_INTERNET=127.0.0.1:PORT makes the service's internet check use that address (offline test);

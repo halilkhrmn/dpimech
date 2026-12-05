@@ -153,6 +153,23 @@ Phases are defined in [PLAN.md](PLAN.md). Tick items as they land; add a dated l
   shortcut no longer exists." without a bar.
 - Not verified: the Windows toast (layout of the progress element, updating by tag), macOS.
 
+### 2026-12-05 (64) — 0.5.1: encrypted DNS fixes from the first Windows test
+- Why: a user's test of 0.5.0 on Windows 10 (Keenetic, Türk Telekom): encrypted DNS works (Discord resolves,
+  DNS block gone, Lab 68/68), but switching services failed the first time with 10048; after a restart the
+  first minute used the router's DNS; switching DNS back led to two useless engine restarts.
+- Done: DECISIONS #65 addendum (switch without rebinding, bind retried, keep every 15 s); supervisor compares
+  the DNS (all monitored sites, at most every 2 min) before restarting on a bad check; AdGuard note in Settings.
+  Not ours: "Send by e-mail" opened an empty browser window because the browser (Helium) is the Windows mail
+  handler there.
+- Verified: fmt, clippy (3 targets), tests. Linux (stand-in resolvectl / ip): nine quick switches between
+  encrypted, plain and own — no error, DNS answers after each; profile running with encrypted DNS, then own DNS
+  (redirected to a fake server): next check names the DNS block ("already a public service"), no restart in 200 s.
+- Not verified: Windows (the 10048 case itself).
+- Also: new screenshots (the old ones had the old logo) for the READMEs and the site: light ones taken on Linux
+  (Xvfb, a stand-in ByeDPI that reaches the sites through this machine's proxy, so the cards show real checks),
+  dark ones with the new debug-only `DPIMECH_DEBUG_DARK`. The dark pair replaces the Windows screenshots and is
+  named and captioned as the dark theme, not as Windows (no Windows here).
+
 ### 2026-12-05 (63) — 0.5.0: optional encrypted DNS (with the 0.4.11 changes)
 - Why: the owner chose to finish encrypted DNS and release it together with the menu / tooltip fixes; option (a):
   when no encrypted service answers, the network's own DNS answers meanwhile.

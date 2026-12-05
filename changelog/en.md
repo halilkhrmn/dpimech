@@ -3,6 +3,12 @@
 User-facing changes per version. The app shows the new entries once after an update ("What's new"),
 and the release page on GitHub uses the English text. Translations: tr.md, ru.md, fa.md, ar.md.
 
+## 0.5.1
+- Encrypted DNS: switching from one encrypted service to another failed on Windows the first time ("port 53 … is used by another program") and could leave the computer without DNS until you tried again. Switching now keeps DPIMech's DNS server running and only changes the service.
+- Encrypted DNS after a restart: a Wi-Fi that connects after DPIMech starts is moved to the encrypted DNS within 15 seconds (it took up to a minute, with the network's own DNS meanwhile).
+- When a profile's connection check goes bad later (for example after switching the DNS back), DPIMech checks the DNS before restarting the engine, so the card says "DNS blocks …" instead of restarting for nothing.
+- Settings notes that AdGuard also blocks ads and trackers, and with them now and then a site.
+
 ## 0.5.0
 - Encrypted DNS (optional). Settings → Network now lists encrypted services: Cloudflare, Quad9, Google and AdGuard. When you choose one, DPIMech answers DNS on your computer and asks the service over HTTPS, so a modem or provider that changes DNS answers on the way (the reason Discord or Roblox stay blocked on some connections in Turkey) no longer can. If no encrypted service can be reached, your network's own DNS answers meanwhile and DPIMech tries again every 30 seconds; while the background service is stopped, your network's own DNS is used. Off unless you choose it.
 - The "DNS answers are changed on the way" warnings on the profile card, in the Strategy Lab and in notifications now point to the encrypted choices.

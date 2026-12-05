@@ -25,6 +25,13 @@ export component AppWindow inherits Window {
 
     in-out property <Page> page: Page.dashboard;
     in property <bool> service-connected;
+    /// Debug builds: dark colours whatever the system says (screenshots, DPIMECH_DEBUG_DARK).
+    in property <bool> debug-dark;
+    changed debug-dark => {
+        if debug-dark {
+            Palette.color-scheme = ColorScheme.dark;
+        }
+    }
     in property <string> service-info;
     /// DNS servers in use, one line per connection (convert::dns_text).
     in property <string> dns-in-use;

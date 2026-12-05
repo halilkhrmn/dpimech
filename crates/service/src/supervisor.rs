@@ -900,6 +900,8 @@ impl Supervisor {
         // checked again while it lasts, so the card clears once the DNS is changed.
         let mut dns_blocked: Option<dpimech_core::model::DnsBlocked> = None;
         let mut dns_hosts: Vec<String> = Vec::new();
+        // When the DNS was last compared after a bad check (at most every 2 minutes).
+        let mut dns_checked: Option<Instant> = None;
 
         let final_status = 'run: loop {
             let mut cmd = match command
@@ -1049,6 +1051,21 @@ impl Supervisor {
                             }
                             if dns_blocked.is_none() {
                                 self.logs.info(name, format!("DNS: {} resolves correctly now", was.map(|b| b.host).unwrap_or_default()));
+                            }
+                        }
+                        // A check that goes bad later can be the DNS too: changed back to the
+                        // network's own, a new network (a user's report: two restarts and "run
+                        // the Strategy Lab" when the DNS was the cause). Compared before restarting.
+                        if dns_blocked.is_none()
+                            && slow_reason.is_some()
+                            && report.ok < report.total
+                            && dns_checked.is_none_or(|t| t.elapsed() >= Duration::from_secs(120))
+                        {
+                            dns_checked = Some(Instant::now());
+                            let sites = profile.monitored_sites();
+                            dns_blocked = crate::dnscheck::log_mismatches(&self.logs, name, &sites).await.into_iter().next();
+                            if dns_blocked.is_some() {
+                                dns_hosts = sites;
                             }
                         }
                         report.dns_blocked = dns_blocked.clone();
