@@ -589,4 +589,11 @@ next to the address everywhere, because coins sent on another network are lost. 
 - Checked on Linux end to end with plain DNS to any address redirected to a fake server that answers Discord
   names with 195.175.254.2: encrypted mode resolves correctly; DoH blocked → fallback and back after 30 s;
   stop / start / kill / port 53 taken / back to the network's own.
+- **0.5.1, first Windows reports** (a user, Windows 10, Keenetic): encrypted DNS worked (`Resolve-DnsName` right,
+  `ipconfig` showing ::1 / 127.0.0.1, the Lab found a working strategy). Fixed: switching between encrypted
+  services rebound port 53, which Windows refused right after closing it (10048), and the old server was already
+  stopped: now a switch only changes `Shared.order`, and binding is retried for 2 s (off and on again quickly).
+  `keep` runs every 15 s instead of 60 (Wi-Fi connecting just after the service started used the router's DNS
+  for up to a minute). With the modem itself set to encrypted DNS, the user saw every DoH service time out
+  (the modem seems to stop clients' DoH): the fallback did its job; nothing to change.
 

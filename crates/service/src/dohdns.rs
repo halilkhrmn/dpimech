@@ -49,7 +49,7 @@ type Cache = HashMap<Vec<u8>, (Instant, Vec<u8>)>;
 
 struct Shared {
     /// The chosen service first, then the others.
-    order: Vec<&'static EncryptedDns>,
+    order: Mutex<Vec<&'static EncryptedDns>>,
     client: reqwest::Client,
     /// The network's own DNS servers, for when no encrypted service answers.
     plain: Vec<SocketAddr>,
@@ -78,16 +78,23 @@ pub fn start(provider: &str, plain: &[String], logs: Arc<LogBus>) -> anyhow::Res
         .iter()
         .find(|e| e.name == provider)
         .ok_or_else(|| anyhow::anyhow!("unknown encrypted DNS service \"{provider}\""))?;
+    let order: Vec<&'static EncryptedDns> = std::iter::once(chosen)
+        .chain(ENCRYPTED_DNS.iter().filter(|e| e.name != provider))
+        .collect();
     let mut running = RUNNING.lock().unwrap();
-    if let Some(r) = running.as_ref()
-        && r.provider == provider
-    {
+    // Another service while running: only the order of the services changes. The sockets stay:
+    // binding port 53 again right after closing it fails on Windows (10048, a user's report),
+    // and the old server was gone by then, leaving the computer without DNS.
+    if let Some(r) = running.as_mut() {
+        if r.provider != provider {
+            *r.shared.order.lock().unwrap() = order;
+            *r.shared.health.lock().unwrap() = Health::default();
+            r.provider = provider.to_owned();
+        }
         return Ok(r.ipv6);
     }
     let shared = Arc::new(Shared {
-        order: std::iter::once(chosen)
-            .chain(ENCRYPTED_DNS.iter().filter(|e| e.name != provider))
-            .collect(),
+        order: Mutex::new(order),
         client: client()?,
         plain: plain
             .iter()
@@ -100,18 +107,12 @@ pub fn start(provider: &str, plain: &[String], logs: Arc<LogBus>) -> anyhow::Res
         answered: AtomicU64::new(0),
         logs,
     });
-    // A switch of service keeps the sockets: stop the old server first, then bind again.
-    if let Some(old) = running.take() {
-        for task in old.tasks {
-            task.abort();
-        }
-    }
-    let v4 = bind("127.0.0.1:53".parse()?).map_err(|e| {
+    let v4 = bind_soon("127.0.0.1:53".parse()?).map_err(|e| {
         anyhow::anyhow!(
             "port 53 on this computer is used by another program, so DPIMech cannot answer DNS there ({e}); stop that program (another DNS tool, Internet Connection Sharing, Docker) and try again"
         )
     })?;
-    let v6 = bind("[::1]:53".parse()?).ok();
+    let v6 = bind_soon("[::1]:53".parse()?).ok();
     let ipv6 = v6.is_some();
     let handle = tokio::runtime::Handle::current();
     let mut tasks = Vec::new();
@@ -182,6 +183,21 @@ fn client() -> anyhow::Result<reqwest::Client> {
         builder = builder.resolve_to_addrs(e.host, &addrs);
     }
     Ok(builder.build()?)
+}
+
+/// `bind`, tried for up to two seconds: sockets of a server stopped a moment ago (encrypted DNS
+/// turned off and on again) are closed by their tasks shortly after, not at once.
+fn bind_soon(addr: SocketAddr) -> std::io::Result<(std::net::UdpSocket, std::net::TcpListener)> {
+    let mut tries = 0;
+    loop {
+        match bind(addr) {
+            Err(e) if e.kind() == std::io::ErrorKind::AddrInUse && tries < 10 => {
+                tries += 1;
+                std::thread::sleep(Duration::from_millis(200));
+            }
+            result => return result,
+        }
+    }
 }
 
 fn bind(addr: SocketAddr) -> std::io::Result<(std::net::UdpSocket, std::net::TcpListener)> {
@@ -281,7 +297,8 @@ async fn encrypted(shared: &Shared, query: &[u8]) -> Option<Vec<u8>> {
     body[0] = 0;
     body[1] = 0;
     let mut error = String::new();
-    for service in &shared.order {
+    let order = shared.order.lock().unwrap().clone();
+    for service in order {
         let started = Instant::now();
         match ask(&shared.client, service, &body).await {
             Ok(answer) => {

@@ -179,12 +179,15 @@ pub fn run_until(
             let _ = tokio::task::spawn_blocking(move || netdns::resume(&data, logs)).await;
         }
         supervisor.spawn_background().await;
-        // A DNS service chosen in DPIMech also goes to connections that come up later.
+        // A DNS service chosen in DPIMech also goes to connections that come up later. Every 15 s:
+        // after a restart Wi-Fi connects just after the service starts, and its own (blocking) DNS
+        // answered for up to a minute before (a user's report). The check is cheap and changes
+        // nothing when all is set.
         tokio::spawn(async move {
             loop {
                 let data = dns_data.clone();
                 let _ = tokio::task::spawn_blocking(move || netdns::keep(&data)).await;
-                tokio::time::sleep(std::time::Duration::from_secs(60)).await;
+                tokio::time::sleep(std::time::Duration::from_secs(15)).await;
             }
         });
 

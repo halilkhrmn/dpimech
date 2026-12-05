@@ -549,66 +549,70 @@ msgid "Apply"
 msgstr "اعمال"
 
 #: ui/pages.slint:433
-msgid "The encrypted choices (DNS over HTTPS) also get past a modem or provider that changes DNS answers: DPIMech answers DNS on this computer and asks the service over an encrypted connection. If no encrypted service can be reached, your network's own DNS answers meanwhile. While the background service is stopped, your network's own DNS is used."
-msgstr "گزینه‌های رمزگذاری‌شده (DNS over HTTPS) از مودم یا ارائه‌دهنده‌ای که پاسخ‌های DNS را تغییر می‌دهد هم عبور می‌کنند: DPIMech به DNS روی همین رایانه پاسخ می‌دهد و از سرویس با اتصال رمزگذاری‌شده می‌پرسد. اگر به هیچ سرویس رمزگذاری‌شده‌ای دسترسی نباشد، در این مدت DNS خود شبکه پاسخ می‌دهد. وقتی سرویس پس‌زمینه متوقف است، DNS خود شبکه استفاده می‌شود."
-
-#: ui/pages.slint:439
 msgid "Optional. Sets this service for every connected network instead of the one from your network (router or provider). DPIMech saves the previous settings and puts them back when you choose \"Your network's own\" or uninstall DPIMech. On Linux it needs systemd-resolved and uses encrypted DNS (DNS over TLS) when the server offers it."
 msgstr "اختیاری. این سرویس را برای همهٔ شبکه‌های متصل به جای DNS شبکهٔ شما (مودم یا ارائه‌دهنده) تنظیم می‌کند. DPIMech تنظیمات قبلی را ذخیره می‌کند و وقتی \"DNS خود شبکه\" را انتخاب کنید یا DPIMech را حذف کنید آن‌ها را برمی‌گرداند. در لینوکس به systemd-resolved نیاز دارد و اگر سرور پشتیبانی کند از DNS رمزگذاری‌شده (DNS over TLS) استفاده می‌کند."
 
-#: ui/pages.slint:448
+#: ui/pages.slint:439
+msgid "The encrypted choices (DNS over HTTPS) also get past a modem or provider that changes DNS answers: DPIMech answers DNS on this computer and asks the service over an encrypted connection. If no encrypted service can be reached, your network's own DNS answers meanwhile. While the background service is stopped, your network's own DNS is used."
+msgstr "گزینه‌های رمزگذاری‌شده (DNS over HTTPS) از مودم یا ارائه‌دهنده‌ای که پاسخ‌های DNS را تغییر می‌دهد هم عبور می‌کنند: DPIMech به DNS روی همین رایانه پاسخ می‌دهد و از سرویس با اتصال رمزگذاری‌شده می‌پرسد. اگر به هیچ سرویس رمزگذاری‌شده‌ای دسترسی نباشد، در این مدت DNS خود شبکه پاسخ می‌دهد. وقتی سرویس پس‌زمینه متوقف است، DNS خود شبکه استفاده می‌شود."
+
+#: ui/pages.slint:445
+msgid "AdGuard also blocks ads and trackers, and with them now and then a site: then the profile card says \"DNS blocks …\". Choose another service for that site."
+msgstr "AdGuard تبلیغات و ردیاب‌ها را هم مسدود می‌کند و گاهی همراه آن‌ها یک سایت را: آنگاه کارت پروفایل می‌گوید «DNS … را مسدود می‌کند». برای آن سایت سرویس دیگری انتخاب کنید."
+
+#: ui/pages.slint:454
 msgid "Background service"
 msgstr "سرویس پس‌زمینه"
 
-#: ui/pages.slint:451
+#: ui/pages.slint:457
 msgid "Connected"
 msgstr "متصل"
 
-#: ui/pages.slint:451
+#: ui/pages.slint:457
 msgid "Not running"
 msgstr "اجرا نمی‌شود"
 
-#: ui/pages.slint:455
+#: ui/pages.slint:461
 msgid "Install the service"
 msgstr "نصب سرویس"
 
-#: ui/pages.slint:461
+#: ui/pages.slint:467
 msgid "About"
 msgstr "درباره"
 
-#: ui/pages.slint:466
+#: ui/pages.slint:472
 msgid "Opens sites and apps that your internet provider blocks by running well-known open-source DPI bypass tools on your computer. It is not a VPN: your traffic still goes straight to the sites, nothing is sent through another server."
 msgstr "سایت‌ها و برنامه‌هایی را که ارائه‌دهندهٔ اینترنت شما مسدود کرده، با اجرای ابزارهای شناخته‌شده و متن‌باز دور زدن DPI روی رایانهٔ خودتان باز می‌کند. این VPN نیست: ترافیک شما همچنان مستقیم به سایت‌ها می‌رود و از سرور دیگری عبور نمی‌کند."
 
-#: ui/pages.slint:470
+#: ui/pages.slint:476
 msgid "Platform: {}"
 msgstr "سکو: {}"
 
-#: ui/pages.slint:471
+#: ui/pages.slint:477
 msgid "Free software under the GNU GPL v3 or later."
 msgstr "نرم‌افزار آزاد تحت GNU GPL نسخهٔ ۳ یا بالاتر."
 
-#: ui/pages.slint:475
+#: ui/pages.slint:481
 msgid "Source code"
 msgstr "کد منبع"
 
-#: ui/pages.slint:476
+#: ui/pages.slint:482
 msgid "Report a problem"
 msgstr "گزارش مشکل"
 
-#: ui/pages.slint:484
+#: ui/pages.slint:490
 msgid "Download"
 msgstr "دانلود"
 
-#: ui/pages.slint:490
+#: ui/pages.slint:496
 msgid "Thanks"
 msgstr "سپاس"
 
-#: ui/pages.slint:494
+#: ui/pages.slint:500
 msgid "DPIMech only manages these projects; the real work is theirs."
 msgstr "DPIMech فقط این پروژه‌ها را مدیریت می‌کند؛ کار اصلی را آن‌ها انجام می‌دهند."
 
-#: ui/pages.slint:507
+#: ui/pages.slint:513
 msgid "Logo, drawn by hand"
 msgstr "نشان، با دست کشیده شده"
 

@@ -1,5 +1,11 @@
 # Değişiklikler
 
+## 0.5.1
+- Şifreli DNS: Windows'ta bir şifreli servisten diğerine geçmek ilk denemede başarısız oluyordu ("port 53 … başka bir program kullanıyor") ve tekrar deneyene kadar bilgisayar DNS'siz kalabiliyordu. Geçişte artık DPIMech'in DNS sunucusu çalışmaya devam ediyor, yalnızca servis değişiyor.
+- Yeniden başlatmadan sonra şifreli DNS: DPIMech başladıktan sonra bağlanan Wi-Fi 15 saniye içinde şifreli DNS'e alınıyor (bir dakikaya kadar sürüyordu, bu arada ağın kendi DNS'i kullanılıyordu).
+- Bir profilin bağlantı kontrolü sonradan kötüleşirse (örneğin DNS geri alındığında) DPIMech motoru yeniden başlatmadan önce DNS'i kontrol ediyor; kart boşuna yeniden başlatmak yerine "DNS engeli: …" diyor.
+- Ayarlar, AdGuard'ın reklamları ve takipçileri, bu arada zaman zaman bir siteyi de engellediğini belirtiyor.
+
 ## 0.5.0
 - Şifreli DNS (isteğe bağlı). Ayarlar → Ağ artık şifreli servisleri de listeliyor: Cloudflare, Quad9, Google ve AdGuard. Birini seçtiğinizde DPIMech DNS'i bilgisayarınızda cevaplıyor ve servise HTTPS ile soruyor; böylece DNS cevaplarını yolda değiştiren bir modem ya da sağlayıcı (Türkiye'de bazı bağlantılarda Discord ya da Roblox'un açılmamasının sebebi) bunu artık yapamıyor. Hiçbir şifreli servise ulaşılamazsa bu arada ağınızın kendi DNS'i cevap veriyor ve DPIMech her 30 saniyede bir yeniden deniyor; arka plan servisi durduğunda ağınızın kendi DNS'i kullanılıyor. Siz seçmedikçe kapalı.
 - Profil kartındaki, Strateji Laboratuvarı'ndaki ve bildirimlerdeki "DNS cevapları yolda değiştiriliyor" uyarıları artık şifreli seçenekleri gösteriyor.
