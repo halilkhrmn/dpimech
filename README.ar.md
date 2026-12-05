@@ -52,8 +52,8 @@
 </div>
 
 <p align="center">
-  <img src="site/screenshots/windows-profiles.png" width="49%" alt="الملفات الشخصية على Windows">
-  <img src="site/screenshots/windows-editor.png" width="49%" alt="ملف شخصي لـ Discord على Windows">
+  <img src="site/screenshots/dark-profiles.png" width="49%" alt="الملفات الشخصية، السمة الداكنة">
+  <img src="site/screenshots/dark-editor.png" width="49%" alt="ملف شخصي لـ Discord، السمة الداكنة">
   <img src="site/screenshots/linux-profiles.png" width="49%" alt="الملفات الشخصية على Linux">
   <img src="site/screenshots/linux-editor.png" width="49%" alt="محرر الملف الشخصي على Linux">
 </p>

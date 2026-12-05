@@ -52,8 +52,8 @@
 </div>
 
 <p align="center">
-  <img src="site/screenshots/windows-profiles.png" width="49%" alt="پروفایل‌ها در Windows">
-  <img src="site/screenshots/windows-editor.png" width="49%" alt="پروفایل Discord در Windows">
+  <img src="site/screenshots/dark-profiles.png" width="49%" alt="پروفایل‌ها، پوستهٔ تیره">
+  <img src="site/screenshots/dark-editor.png" width="49%" alt="پروفایل Discord، پوستهٔ تیره">
   <img src="site/screenshots/linux-profiles.png" width="49%" alt="پروفایل‌ها در Linux">
   <img src="site/screenshots/linux-editor.png" width="49%" alt="ویرایشگر پروفایل در Linux">
 </p>

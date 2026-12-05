@@ -165,6 +165,10 @@ Phases are defined in [PLAN.md](PLAN.md). Tick items as they land; add a dated l
   encrypted, plain and own — no error, DNS answers after each; profile running with encrypted DNS, then own DNS
   (redirected to a fake server): next check names the DNS block ("already a public service"), no restart in 200 s.
 - Not verified: Windows (the 10048 case itself).
+- Also: new screenshots (the old ones had the old logo) for the READMEs and the site: light ones taken on Linux
+  (Xvfb, a stand-in ByeDPI that reaches the sites through this machine's proxy, so the cards show real checks),
+  dark ones with the new debug-only `DPIMECH_DEBUG_DARK`. The dark pair replaces the Windows screenshots and is
+  named and captioned as the dark theme, not as Windows (no Windows here).
 
 ### 2026-12-05 (63) — 0.5.0: optional encrypted DNS (with the 0.4.11 changes)
 - Why: the owner chose to finish encrypted DNS and release it together with the menu / tooltip fixes; option (a):
