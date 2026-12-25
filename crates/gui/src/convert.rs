@@ -415,7 +415,7 @@ pub fn package_item(p: &PackageInfo) -> PackageItem {
         PackageTask::Idle => ("idle", 0, String::new()),
         PackageTask::Downloading { percent } => ("downloading", *percent as i32, String::new()),
         PackageTask::Installing => ("installing", 0, String::new()),
-        PackageTask::Failed { message } => ("failed", 0, message.clone()),
+        PackageTask::Failed { message } => ("failed", 0, tr(message)),
     };
     PackageItem {
         id: p.id.slug().into(),

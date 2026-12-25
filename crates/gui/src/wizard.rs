@@ -316,7 +316,7 @@ fn advance(ui: &AppWindow) {
                 if let Some(PackageTask::Failed { message }) = info.map(|p| &p.task) {
                     fail(
                         ui,
-                        &trf!("Installing {} failed: {}", id.display_name(), message),
+                        &trf!("Installing {} failed: {}", id.display_name(), tr(message)),
                     );
                     return;
                 }

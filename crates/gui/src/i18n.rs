@@ -54,6 +54,8 @@ pub const EXTRA_TEXTS: &[&str] = &[
     "Copy",
     "Paste",
     "Select All",
+    // dpimech_core::packages::BLOCKED_BY_ANTIVIRUS (a test keeps the two the same).
+    "Windows Security blocked the files as a threat. zapret and GoodbyeDPI use WinDivert, a legitimate packet driver that antivirus programs often flag by mistake. Add the Windows Security exclusion on the Engines page, then install again.",
 ];
 
 static CURRENT: RwLock<Option<HashMap<String, String>>> = RwLock::new(None);
@@ -335,6 +337,11 @@ mod tests {
             "untranslated entries fall back to English"
         );
         assert!(!map.contains_key(""), "header skipped");
+    }
+
+    #[test]
+    fn antivirus_message_is_listed_for_translation() {
+        assert!(EXTRA_TEXTS.contains(&dpimech_core::packages::BLOCKED_BY_ANTIVIRUS));
     }
 
     #[test]

@@ -260,6 +260,11 @@ impl PackageId {
     }
 }
 
+/// `PackageTask::Failed` message when Windows Security refused the download or its files
+/// (ERROR_VIRUS_INFECTED / ERROR_VIRUS_DELETED). The GUI translates it and shows the exclusion
+/// hint next to it, which otherwise only appears once a WinDivert engine is installed.
+pub const BLOCKED_BY_ANTIVIRUS: &str = "Windows Security blocked the files as a threat. zapret and GoodbyeDPI use WinDivert, a legitimate packet driver that antivirus programs often flag by mistake. Add the Windows Security exclusion on the Engines page, then install again.";
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(tag = "state", rename_all = "snake_case")]
 pub enum PackageTask {

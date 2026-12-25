@@ -4,63 +4,63 @@ msgstr ""
 "Language: tr\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: ui/app.slint:250
+#: ui/app.slint:257
 msgid "Profiles"
 msgstr "Profiller"
 
-#: ui/app.slint:255
+#: ui/app.slint:262
 msgid "Strategy Lab"
 msgstr "Strateji Laboratuvarı"
 
-#: ui/app.slint:260
+#: ui/app.slint:267
 msgid "Engines"
 msgstr "Motorlar"
 
-#: ui/app.slint:266
+#: ui/app.slint:273
 msgid "Logs"
 msgstr "Kayıtlar"
 
-#: ui/app.slint:272
+#: ui/app.slint:279
 msgid "Settings"
 msgstr "Ayarlar"
 
-#: ui/app.slint:323
+#: ui/app.slint:330
 msgid "Another DPI tool is running: {}. Two tools on the same traffic break connections — close it, or turn DPIMech's profiles off."
 msgstr "Başka bir DPI aracı çalışıyor: {}. Aynı trafikte iki araç bağlantıları bozar — onu kapat ya da DPIMech profillerini kapat."
 
-#: ui/app.slint:331
+#: ui/app.slint:338
 msgid "Hide"
 msgstr "Gizle"
 
-#: ui/app.slint:349
+#: ui/app.slint:356
 msgid "Also running: {}. It can get in the way of DPIMech; if sites do not open, pause or close it and try again."
 msgstr "Ayrıca çalışıyor: {}. DPIMech'in işine karışabilir; siteler açılmazsa onu duraklat ya da kapat ve tekrar dene."
 
-#: ui/app.slint:374
+#: ui/app.slint:381
 msgid "DPIMech {} is ready to install."
 msgstr "DPIMech {} kurulmaya hazır."
 
-#: ui/app.slint:378
+#: ui/app.slint:385
 msgid "Restart and update"
 msgstr "Yeniden başlat ve güncelle"
 
-#: ui/app.slint:400
+#: ui/app.slint:407
 msgid "Background service is not running. Engines can't be started until it is."
 msgstr "Arka plan servisi çalışmıyor. Servis çalışmadan motorlar başlatılamaz."
 
-#: ui/app.slint:413
+#: ui/app.slint:420
 msgid "Starting…"
 msgstr "Başlıyor…"
 
-#: ui/app.slint:413
+#: ui/app.slint:420
 msgid "Start the service"
 msgstr "Servisi başlat"
 
-#: ui/app.slint:438
+#: ui/app.slint:445
 msgid "The background service is not running"
 msgstr "Arka plan servisi çalışmıyor"
 
-#: ui/app.slint:444
+#: ui/app.slint:451
 msgid "Profiles, engines and the Strategy Lab work through it. Start it with the button above; Logs and Settings stay available."
 msgstr "Profiller, motorlar ve Strateji Laboratuvarı onun üzerinden çalışır. Yukarıdaki düğmeyle başlat; Kayıtlar ve Ayarlar açık kalır."
 
@@ -864,11 +864,11 @@ msgstr "DPIMech {} indiriliyor…"
 msgid "Saved the log to {}"
 msgstr "Kayıtlar şuraya kaydedildi: {}"
 
-#: src/bridge.rs:533
+#: src/bridge.rs:535
 msgid "Looking up…"
 msgstr "Aranıyor…"
 
-#: src/bridge.rs:535
+#: src/bridge.rs:537
 msgid "This needs the background service."
 msgstr "Bunun için arka plan servisi gerekli."
 
@@ -1072,6 +1072,10 @@ msgstr "Yapıştır"
 msgid "Select All"
 msgstr "Tümünü seç"
 
+#: src/i18n.rs (EXTRA_TEXTS)
+msgid "Windows Security blocked the files as a threat. zapret and GoodbyeDPI use WinDivert, a legitimate packet driver that antivirus programs often flag by mistake. Add the Windows Security exclusion on the Engines page, then install again."
+msgstr "Windows Güvenliği dosyaları tehdit sayıp engelledi. zapret ve GoodbyeDPI, antivirüs programlarının yanlışlıkla işaretlediği yasal bir paket sürücüsü olan WinDivert'i kullanır. Motorlar sayfasında Windows Güvenliği istisnasını ekleyin, sonra yeniden kurun."
+
 #: src/labui.rs:52
 msgid "ISP not detected"
 msgstr "İnternet sağlayıcısı bulunmadı"
@@ -1228,11 +1232,11 @@ msgstr "Kurulum başlatılamadı: {}"
 msgid "Downloading online lists…"
 msgstr "Çevrimiçi listeler indiriliyor…"
 
-#: src/main.rs:983
+#: src/main.rs:988
 msgid "Your network's own (no change)"
 msgstr "Ağının kendi DNS'i (değiştirme)"
 
-#: src/main.rs:986
+#: src/main.rs:991
 msgid "{} (encrypted)"
 msgstr "{} (şifreli)"
 
