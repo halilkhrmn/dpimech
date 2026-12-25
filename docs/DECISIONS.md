@@ -597,3 +597,17 @@ next to the address everywhere, because coins sent on another network are lost. 
   for up to a minute). With the modem itself set to encrypted DNS, the user saw every DoH service time out
   (the modem seems to stop clients' DoH): the fallback did its job; nothing to change.
 
+
+## 66. Engine downloads sit inside the engine folder; a blocked install shows the exclusion hint (2026-12-25)
+
+- Why: issue #45, Windows 11 with Windows Security on: the first zapret install failed with
+  `os error 225` (ERROR_VIRUS_INFECTED) and nothing was installed. The archive was downloaded to
+  `<data>\downloads`, outside the one folder the opt-in exclusion covers (`<data>\engines`, #30), and the
+  exclusion hint only appeared once zapret or GoodbyeDPI was installed, so the user never saw it.
+- How: `DataDir::downloads_dir` is now `<data>\engines\.downloads`, so the existing exclusion (and the
+  `DefenderStatus` check) covers the zip too; no second exclusion and no change for users who already added
+  it. Error 225 / 226 anywhere in the install's error chain (also inside a zip error) becomes
+  `packages::BLOCKED_BY_ANTIVIRUS`, a translated message that says what to do; the log keeps the system's
+  words. The Engines page shows the exclusion hint after such a failure as well. Still never automatic.
+- Not done: excluding the file before download (Add-MpPreference without the user's click), or bundling
+  our own WinDivert build.

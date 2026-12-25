@@ -48,8 +48,11 @@ impl DataDir {
         self.root.join("lists")
     }
 
+    /// Package archives while they are checked and unpacked. Inside `engines` so that the one
+    /// Windows Security exclusion (defender.rs) covers them too: the zapret zip holds WinDivert
+    /// and is flagged before it is ever unpacked (issue #45).
     pub fn downloads_dir(&self) -> PathBuf {
-        self.root.join("downloads")
+        self.root.join("engines").join(".downloads")
     }
 
     /// Verified DPIMech updates waiting to be installed.

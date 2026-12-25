@@ -6,7 +6,7 @@ use std::time::Duration;
 use dpimech_core::ipc::{Client, Event, Reply, Request};
 use dpimech_core::lab::LabRequest;
 use dpimech_core::model::{EngineKind, LogLevel, LogLine, Profile};
-use dpimech_core::packages::{PackageId, PackageInfo};
+use dpimech_core::packages::{BLOCKED_BY_ANTIVIRUS, PackageId, PackageInfo, PackageTask};
 use slint::{ComponentHandle, ModelRc, SharedString, VecModel, Weak};
 use tokio::sync::mpsc;
 
@@ -504,12 +504,14 @@ async fn refresh_packages(ui: &Weak<AppWindow>, client: &Client) {
 fn apply_packages(ui: &AppWindow, packages: &[PackageInfo]) {
     wizard::on_packages(ui, packages);
     // WinDivert (in zapret's Windows build and GoodbyeDPI) is what antivirus programs flag;
-    // on Linux and macOS there is no Windows Security to warn about.
+    // on Linux and macOS there is no Windows Security to warn about. Also shown when the very
+    // first install was blocked: that user needs the exclusion before anything is installed.
     ui.set_show_defender_note(
         cfg!(windows)
             && packages.iter().any(|p| {
                 matches!(p.id, PackageId::Zapret | PackageId::GoodbyeDpi)
-                    && p.installed_version.is_some()
+                    && (p.installed_version.is_some()
+                        || matches!(&p.task, PackageTask::Failed { message } if message == BLOCKED_BY_ANTIVIRUS))
             }),
     );
     let items: Vec<PackageItem> = packages.iter().map(convert::package_item).collect();

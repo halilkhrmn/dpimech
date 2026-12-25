@@ -121,6 +121,16 @@ Phases are defined in [PLAN.md](PLAN.md). Tick items as they land; add a dated l
 
 ## Work log
 
+### 2026-12-25 — Windows Security blocking the first zapret install (issue #45)
+- Why: a user on Windows 11 (0.5.1) got "zapret install failed: … (os error 225)" from the setup wizard; no
+  engine was installed and the exclusion hint never appeared.
+- Done: downloads moved into `<data>/engines/.downloads` (covered by the existing exclusion), error 225 / 226
+  mapped to a translated message with what to do, the Engines page shows the exclusion hint after a blocked
+  install, a failed download no longer leaves a partial file. DECISIONS #66; message in 5 languages.
+- Verified: core and service tests (new test for the error mapping through `context` and `ZipError::Io`),
+  clippy for Linux (core, service) and the whole workspace for the Windows target. Not run on Windows.
+- Open: try on Windows with real-time protection on (first install blocked → hint → exclusion → install).
+
 ### 2026-12-04 — Donations (USDT TRC20)
 - Done: `.github/FUNDING.yml` (Sponsor button → landing page `#support`), "Support" section with the USDT
   (TRC20) address and QR code on the landing page and in all five READMEs. DECISIONS #62. Same as the Android repo.

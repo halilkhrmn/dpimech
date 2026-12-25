@@ -11,7 +11,9 @@ use std::time::Duration;
 use anyhow::{Context, bail};
 use dpimech_core::ipc::{Event, UpdateFormat};
 use dpimech_core::model::Os;
-use dpimech_core::packages::{ExtractRule, PackageId, PackageInfo, PackageKind, PackageTask};
+use dpimech_core::packages::{
+    BLOCKED_BY_ANTIVIRUS, ExtractRule, PackageId, PackageInfo, PackageKind, PackageTask,
+};
 use dpimech_core::paths::DataDir;
 use futures_util::StreamExt;
 use serde::{Deserialize, Serialize};
@@ -152,11 +154,17 @@ impl Packages {
                     PackageTask::Idle
                 }
                 Err(e) => {
-                    let message = format!("{e:#}");
+                    // The log keeps the system's own words for problem reports; the app gets
+                    // the explanation with what to do.
                     this.logs.error(
                         SOURCE,
-                        format!("{} install failed: {message}", id.display_name()),
+                        format!("{} install failed: {e:#}", id.display_name()),
                     );
+                    let message = if cfg!(windows) && blocked_by_antivirus(&e) {
+                        BLOCKED_BY_ANTIVIRUS.to_owned()
+                    } else {
+                        format!("{e:#}")
+                    };
                     PackageTask::Failed { message }
                 }
             };
@@ -292,7 +300,13 @@ impl Packages {
         let downloads = self.data.downloads_dir();
         tokio::fs::create_dir_all(&downloads).await?;
         let file = downloads.join(&asset.name);
-        let actual = self.download(Some(id), asset, &file).await?;
+        let actual = match self.download(Some(id), asset, &file).await {
+            Ok(actual) => actual,
+            Err(e) => {
+                let _ = tokio::fs::remove_file(&file).await;
+                return Err(e);
+            }
+        };
         if actual != expected {
             let _ = tokio::fs::remove_file(&file).await;
             bail!("checksum mismatch (expected {expected}, got {actual})");
@@ -464,6 +478,21 @@ impl Packages {
         out.flush().await?;
         Ok(hex::encode(hasher.finalize()))
     }
+}
+
+/// Windows' ERROR_VIRUS_INFECTED (225) and ERROR_VIRUS_DELETED (226): an antivirus refused a
+/// file while it was written or opened, here the downloaded archive or an unpacked engine.
+fn blocked_by_antivirus(e: &anyhow::Error) -> bool {
+    e.chain().any(|cause| {
+        let io = cause.downcast_ref::<std::io::Error>().or_else(|| {
+            match cause.downcast_ref::<zip::result::ZipError>() {
+                Some(zip::result::ZipError::Io(io)) => Some(io),
+                _ => None,
+            }
+        });
+        io.and_then(std::io::Error::raw_os_error)
+            .is_some_and(|code| code == 225 || code == 226)
+    })
 }
 
 fn install_archive(
@@ -956,7 +985,21 @@ mod tests {
 
 #[cfg(test)]
 mod msi_tests {
-    use super::msi_error_in;
+    use super::{blocked_by_antivirus, msi_error_in};
+
+    #[test]
+    fn antivirus_refusal_is_recognised_through_context_and_zip() {
+        let infected = anyhow::Error::new(std::io::Error::from_raw_os_error(225))
+            .context("opening the archive");
+        assert!(blocked_by_antivirus(&infected));
+        let zip = anyhow::Error::new(zip::result::ZipError::Io(
+            std::io::Error::from_raw_os_error(226),
+        ));
+        assert!(blocked_by_antivirus(&zip));
+        let other = anyhow::Error::new(std::io::Error::from_raw_os_error(5));
+        assert!(!blocked_by_antivirus(&other));
+        assert!(!blocked_by_antivirus(&anyhow::anyhow!("checksum mismatch")));
+    }
 
     #[test]
     fn msi_log_error_line_is_found() {

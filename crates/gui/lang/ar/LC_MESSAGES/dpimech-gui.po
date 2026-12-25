@@ -4,63 +4,63 @@ msgstr ""
 "Language: ar\n"
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 
-#: ui/app.slint:250
+#: ui/app.slint:257
 msgid "Profiles"
 msgstr "الملفات الشخصية"
 
-#: ui/app.slint:255
+#: ui/app.slint:262
 msgid "Strategy Lab"
 msgstr "مختبر الإستراتيجيات"
 
-#: ui/app.slint:260
+#: ui/app.slint:267
 msgid "Engines"
 msgstr "المحركات"
 
-#: ui/app.slint:266
+#: ui/app.slint:273
 msgid "Logs"
 msgstr "السجلات"
 
-#: ui/app.slint:272
+#: ui/app.slint:279
 msgid "Settings"
 msgstr "الإعدادات"
 
-#: ui/app.slint:323
+#: ui/app.slint:330
 msgid "Another DPI tool is running: {}. Two tools on the same traffic break connections — close it, or turn DPIMech's profiles off."
 msgstr "أداة أخرى لتجاوز DPI قيد التشغيل: {}. أداتان على نفس حركة المرور تُفسدان الاتصالات — أغلقها أو أوقف ملفات DPIMech الشخصية."
 
-#: ui/app.slint:331
+#: ui/app.slint:338
 msgid "Hide"
 msgstr "إخفاء"
 
-#: ui/app.slint:349
+#: ui/app.slint:356
 msgid "Also running: {}. It can get in the way of DPIMech; if sites do not open, pause or close it and try again."
 msgstr "يعمل أيضًا: {}. قد يتعارض مع DPIMech؛ إذا لم تُفتح المواقع فأوقفه مؤقتًا أو أغلقه وحاول مرة أخرى."
 
-#: ui/app.slint:374
+#: ui/app.slint:381
 msgid "DPIMech {} is ready to install."
 msgstr "DPIMech {} جاهز للتثبيت."
 
-#: ui/app.slint:378
+#: ui/app.slint:385
 msgid "Restart and update"
 msgstr "إعادة التشغيل والتحديث"
 
-#: ui/app.slint:400
+#: ui/app.slint:407
 msgid "Background service is not running. Engines can't be started until it is."
 msgstr "خدمة الخلفية لا تعمل. لا يمكن تشغيل المحركات حتى تعمل."
 
-#: ui/app.slint:413
+#: ui/app.slint:420
 msgid "Starting…"
 msgstr "جارٍ البدء…"
 
-#: ui/app.slint:413
+#: ui/app.slint:420
 msgid "Start the service"
 msgstr "تشغيل الخدمة"
 
-#: ui/app.slint:438
+#: ui/app.slint:445
 msgid "The background service is not running"
 msgstr "الخدمة في الخلفية لا تعمل"
 
-#: ui/app.slint:444
+#: ui/app.slint:451
 msgid "Profiles, engines and the Strategy Lab work through it. Start it with the button above; Logs and Settings stay available."
 msgstr "تعمل الملفات الشخصية والمحركات ومختبر الاستراتيجيات من خلالها. شغّلها بالزر أعلاه؛ تبقى السجلات والإعدادات متاحة."
 
@@ -864,11 +864,11 @@ msgstr "جارٍ تنزيل DPIMech {}…"
 msgid "Saved the log to {}"
 msgstr "تم حفظ السجل في {}"
 
-#: src/bridge.rs:533
+#: src/bridge.rs:535
 msgid "Looking up…"
 msgstr "جارٍ البحث…"
 
-#: src/bridge.rs:535
+#: src/bridge.rs:537
 msgid "This needs the background service."
 msgstr "يتطلب هذا خدمة الخلفية."
 
@@ -1072,6 +1072,10 @@ msgstr "لصق"
 msgid "Select All"
 msgstr "تحديد الكل"
 
+#: src/i18n.rs (EXTRA_TEXTS)
+msgid "Windows Security blocked the files as a threat. zapret and GoodbyeDPI use WinDivert, a legitimate packet driver that antivirus programs often flag by mistake. Add the Windows Security exclusion on the Engines page, then install again."
+msgstr "حظر أمن Windows الملفات باعتبارها تهديدًا. يستخدم zapret وGoodbyeDPI برنامج WinDivert، وهو برنامج تشغيل حزم شرعي كثيرًا ما تصنّفه برامج مكافحة الفيروسات خطأً. أضف استثناء أمن Windows في صفحة المحركات، ثم ثبّت مرة أخرى."
+
 #: src/labui.rs:52
 msgid "ISP not detected"
 msgstr "لم يُكتشف مزود الإنترنت"
@@ -1228,11 +1232,11 @@ msgstr "تعذّر تشغيل المثبّت: {}"
 msgid "Downloading online lists…"
 msgstr "جارٍ تنزيل القوائم عبر الإنترنت…"
 
-#: src/main.rs:983
+#: src/main.rs:988
 msgid "Your network's own (no change)"
 msgstr "DNS شبكتك (بدون تغيير)"
 
-#: src/main.rs:986
+#: src/main.rs:991
 msgid "{} (encrypted)"
 msgstr "{} (مشفّر)"
 
